@@ -13,3 +13,7 @@ Note to self
 [[Perl]]
 
 [[Lab]]
+
+[[CentOS6x]]
+
+[[CentOS7x]]
