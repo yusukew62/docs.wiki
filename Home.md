@@ -6,16 +6,28 @@ Note to self
 
 ## Note
 
+### OS
+
+[[CentOS6x]]
+
+[[CentOS7x]]
+
+### Middleware
+
+[[Elasticsearch]]
+
+### Language
+
+[[Perl]]
+
+### Tools
+
 [[Vagrant]]
 
 [[Ansible]]
 
 [[Serverspec]]
 
-[[Perl]]
+### Others
 
 [[Lab]]
-
-[[CentOS6x]]
-
-[[CentOS7x]]
