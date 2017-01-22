@@ -10,6 +10,8 @@ Note to self
 
 [[Ansible]]
 
+[[Serverspec]]
+
 [[Perl]]
 
 [[Lab]]
