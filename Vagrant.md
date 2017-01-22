@@ -1,5 +1,3 @@
-# Vagrant
-
 ## boxからVMを作成する方法
 Vagrantfile 作成
 
