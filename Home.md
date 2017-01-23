@@ -20,6 +20,10 @@ Note to self
 
 [[Perl]]
 
+### Framework
+
+[[Django]]
+
 ### Tools
 
 [[Vagrant]]
