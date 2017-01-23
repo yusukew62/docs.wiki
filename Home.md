@@ -28,6 +28,8 @@ Note to self
 
 [[Serverspec]]
 
+[[Node.js]]
+
 ### Others
 
 [[Lab]]
