@@ -34,6 +34,8 @@ Note to self
 
 [[Node.js]]
 
+[[Pelican]]
+
 ### Others
 
 [[Lab]]
