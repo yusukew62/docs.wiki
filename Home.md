@@ -40,6 +40,8 @@ Note to self
 
 [[objdump]]
 
+[[readelf]]
+
 ### Others
 
 [[Lab]]
