@@ -36,6 +36,10 @@ Note to self
 
 [[Pelican]]
 
+### Command
+
+[[objdump]]
+
 ### Others
 
 [[Lab]]
