@@ -42,6 +42,8 @@ Note to self
 
 [[readelf]]
 
+[[gdb]]
+
 ### Others
 
 [[Lab]]
