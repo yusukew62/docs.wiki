@@ -1,1 +1,7 @@
 * [OSes](https://github.com/yusukew62/docs/wiki#oses)
+* [Middlewares](https://github.com/yusukew62/docs/wiki#middlewares)
+* [Languages](https://github.com/yusukew62/docs/wiki#languages)
+* [Frameworks](https://github.com/yusukew62/docs/wiki#frameworks)
+* [Tools](https://github.com/yusukew62/docs/wiki#tools)
+* [Commands](https://github.com/yusukew62/docs/wiki#commands)
+* [Others](https://github.com/yusukew62/docs/wiki#others)
