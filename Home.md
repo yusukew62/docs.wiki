@@ -6,21 +6,23 @@ Note to self
 
 ## Note
 
-### OS
+### OSes
 
 [[CentOS6x]]
 
 [[CentOS7x]]
 
-### Middleware
+[[Linux Kernel]]
+
+### Middlewares
 
 [[Elasticsearch]]
 
-### Language
+### Languages
 
 [[Perl]]
 
-### Framework
+### Frameworks
 
 [[Django]]
 
@@ -36,7 +38,7 @@ Note to self
 
 [[Pelican]]
 
-### Command
+### Commands
 
 [[objdump]]
 
