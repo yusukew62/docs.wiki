@@ -1,0 +1,1 @@
+* [OSes](https://github.com/yusukew62/docs/wiki#oses)
