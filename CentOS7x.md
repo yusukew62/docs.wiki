@@ -1,3 +1,5 @@
+# CentOS7x
+
 ## 初期構築
 
 hostnameの設定
