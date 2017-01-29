@@ -1,10 +1,11 @@
 ## hexdumpコマンドメモ
 
-```bash
-$ echo "0123456789" | hexdump
-0000000 3130 3332 3534 3736 3938 000a
-000000b
-```
+### オプションなし
+
+１列 2バイトずつ、逆に表示される
+
+0-9 まで表示  
+数字は 3から始まる
 
 ```bash
 $ echo -n "0123456789" | hexdump
@@ -12,12 +13,8 @@ $ echo -n "0123456789" | hexdump
 000000a
 ```
 
-```bash
-$ echo -n "abcdefghijklmnopqrstuvwxyz" | hexdump                                                     
-0000000 6261 6463 6665 6867 6a69 6c6b 6e6d 706f
-0000010 7271 7473 7675 7877 7a79
-000001a
-```
+A-Z まで表示  
+英大文字は 4から始まり５まで入る
 
 ```bash
 $ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump                                                     
@@ -26,17 +23,36 @@ $ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump
 000001a
 ```
 
+a-z まで表示  
+英小文字は 6から始まり７まで入る
+
+```bash
+$ echo -n "abcdefghijklmnopqrstuvwxyz" | hexdump                                                     
+0000000 6261 6463 6665 6867 6a69 6c6b 6e6d 706f
+0000010 7271 7473 7675 7877 7a79
+000001a
+```
+
+### -C オプション
+
+1バイトずつ表示され、ASCIIコードの表示も行われる
+
 ```bash
 $ echo -n "0123456789" | hexdump -C                                                                  
 00000000  30 31 32 33 34 35 36 37  38 39                    |0123456789|
 0000000a
 ```
 
-[root@proxy elf]# echo -n "abcdefghijklmnopqrstuvwxyz" | hexdump -C
+```bash
+$ echo -n "abcdefghijklmnopqrstuvwxyz" | hexdump -C
 00000000  61 62 63 64 65 66 67 68  69 6a 6b 6c 6d 6e 6f 70  |abcdefghijklmnop|
 00000010  71 72 73 74 75 76 77 78  79 7a                    |qrstuvwxyz|
 0000001a
-[root@proxy elf]# echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -C                                                  
+```
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -C                                                  
 00000000  41 42 43 44 45 46 47 48  49 4a 4b 4c 4d 4e 4f 50  |ABCDEFGHIJKLMNOP|
 00000010  51 52 53 54 55 56 57 58  59 5a                    |QRSTUVWXYZ|
 0000001a
+```
