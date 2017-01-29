@@ -35,7 +35,7 @@ $ echo -n "abcdefghijklmnopqrstuvwxyz" | hexdump
 
 ### -C オプション
 
-1バイトずつ表示され、ASCIIコードの表示も行われる
+-C: 16進数とASCII文字で出力する
 
 ```bash
 $ echo -n "0123456789" | hexdump -C                                                                  
@@ -55,4 +55,70 @@ $ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -C
 00000000  41 42 43 44 45 46 47 48  49 4a 4b 4c 4d 4e 4f 50  |ABCDEFGHIJKLMNOP|
 00000010  51 52 53 54 55 56 57 58  59 5a                    |QRSTUVWXYZ|
 0000001a
+```
+
+### -b オプション
+
+-b: 1バイト単位の8進数3桁で出力する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -b
+0000000 101 102 103 104 105 106 107 110 111 112 113 114 115 116 117 120
+0000010 121 122 123 124 125 126 127 130 131 132
+000001a
+```
+
+### -c オプション
+
+-c: 1バイト単位のASCII文字で出力する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -c
+0000000   A   B   C   D   E   F   G   H   I   J   K   L   M   N   O   P
+0000010   Q   R   S   T   U   V   W   X   Y   Z
+000001a
+```
+
+### -d オプション
+
+-d: 2バイト単位の10進数5桁で出力する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -d
+0000000   16961   17475   17989   18503   19017   19531   20045   20559
+0000010   21073   21587   22101   22615   23129
+000001a
+```
+
+### -o オプション
+
+-o: 2バイト単位の8進数6桁で出力する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -o
+0000000  041101  042103  043105  044107  045111  046113  047115  050117
+0000010  051121  052123  053125  054127  055131
+000001a
+```
+
+### -v オプション
+
+-v: すべての入力データを表示する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -v
+0000000 4241 4443 4645 4847 4a49 4c4b 4e4d 504f
+0000010 5251 5453 5655 5857 5a59
+000001a
+```
+
+### -x オプション
+
+-x: 2バイト単位の16進数4桁で出力する
+
+```bash
+$ echo -n "ABCDEFGHIJKLMNOPQRSTUVWXYZ" | hexdump -x
+0000000    4241    4443    4645    4847    4a49    4c4b    4e4d    504f
+0000010    5251    5453    5655    5857    5a59
+000001a
 ```
