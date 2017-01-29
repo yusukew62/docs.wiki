@@ -1,6 +1,8 @@
+# Docs
+
 Welcome to the docs wiki!
 
-# What's this page about?
+## What's this page about?
 
 Note to self
 
