@@ -44,6 +44,8 @@ Note to self
 
 [[gdb]]
 
+[[hexdump]]
+
 ### Others
 
 [[Lab]]
