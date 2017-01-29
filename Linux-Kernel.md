@@ -1,5 +1,11 @@
 # Linux Kernel
 
+## 諸注意
+
+ディスク容量を食うので増設しておく
+
+## 作業手順
+
 以下よりカーネルソースを取得する  
 [kernel.org](https://www.kernel.org/)
 
@@ -28,5 +34,11 @@ $ ls -l .config*
 -rw-r--r--. 1 root root 108107  7月 13 03:39 2016 .config.old
 $ make
 コマンドがない等でmakeが停止した場合は、都度インストールする
+```
 
+カーネルモジュール、カーネルをインストール
+
+```bash
+$ make modules_install
+$ make install
 ```
