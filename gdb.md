@@ -105,6 +105,30 @@ $ file /tmp/core.17018
 
 gdb <プログラムパス> <コアファイル> で実行する  
 
+**作成したプログラムでの場合**
+
+```bash
+$ gdb a.out core.17018
+(gdb) thread apply all bt
+
+Thread 1 (Thread 17018):
+#0  0x00007f3af7099301 in __strlen_sse2 () from /lib64/libc.so.6
+#1  0x00007f3af708099b in puts () from /lib64/libc.so.6
+#2  0x00000000004004d8 in main () at test.c:6
+(gdb) set logging off
+Done logging to out_17018.
+(gdb) quit
+```
+
+```bash
+$ cat out_17018
+
+Thread 1 (Thread 17018):
+#0  0x00007f3af7099301 in __strlen_sse2 () from /lib64/libc.so.6
+#1  0x00007f3af708099b in puts () from /lib64/libc.so.6
+#2  0x00000000004004d8 in main () at test.c:6
+```
+
 **Squid親プロセス(pif:17419)の場合**
 
 ```bash
