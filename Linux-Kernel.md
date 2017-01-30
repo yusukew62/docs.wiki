@@ -50,19 +50,44 @@ make menuconfigを行う
 $ make menuconfig
 ```
 
-コンパイルを実行する
+make、make modules、make modules_install、make install でインストールする
 
 ```bash
-$ ls -l .config*
--rw-r--r--. 1 root root 144434  1月 29 23:40 2017 .config
--rw-r--r--. 1 root root 108107  7月 13 03:39 2016 .config.old
-$ make
-コマンドがない等でmakeが停止した場合は、都度インストールする
+$ time(make&& make modules&& make modules_install&& make install)
 ```
 
-カーネルモジュール、カーネルをインストール
+次回起動時に今のカーネルを読まないようにする
 
 ```bash
-$ make modules_install
-$ make install
+$ vi /boot/grub/grub.conf
+default=0
+```
+
+```diff
+$ cd /boot/grub/
+$ diff -wu grub.conf.org grub.conf
+--- grub.conf.org       2017-01-31 09:19:12.000000000 +0900
++++ grub.conf   2017-01-31 09:27:28.000000000 +0900
+@@ -7,7 +7,7 @@
+ #          kernel /vmlinuz-version ro root=/dev/mapper/vg_test2-lv_root
+ #          initrd /initrd-[generic-]version.img
+ #boot=/dev/sda
+-default=1
++default=0
+ timeout=5
+ splashimage=(hd0,0)/grub/splash.xpm.gz
+ hiddenmenu
+```
+
+再起動する
+
+```bash
+$ reboot
+```
+
+再起動後にカーネルのバージョンが上がっていることを確認する
+
+```bash
+$ uname -a
+Linux test2 4.9.6 #1 SMP Tue Jan 31 09:03:44 JST 2017 x86_64 x86_64 x86_64 GNU/Linux
 ```
