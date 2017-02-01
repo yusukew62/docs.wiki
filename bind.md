@@ -15,6 +15,84 @@ $ host www.nifty.com
 www.nifty.com has address 222.158.213.147
 ```
 
+正引き
+
+```bash
+$ host www.google.com
+www.google.com has address 216.58.197.196
+www.google.com has IPv6 address 2404:6800:4004:817::2004
+```
+
+逆引き
+
+```bash
+$ host 216.58.197.196
+196.197.58.216.in-addr.arpa domain name pointer nrt13s48-in-f4.1e100.net.
+196.197.58.216.in-addr.arpa domain name pointer nrt13s48-in-f196.1e100.net.
+```
+
+MXレコードタイプを指定してレコードを引く
+
+```bash
+$ host -t mx nifty.com
+nifty.com mail is handled by 10 mx2.nifty.com.
+```
+
+DNSサーバ(ns.google.com)を指定してWebサーバ(www.google.com)の名前を引く
+
+```bash
+$ host www.google.com ns.google.com
+Using domain server:
+Name: ns.google.com
+Address: 216.239.32.10#53
+Aliases: 
+
+www.google.com has address 172.217.25.196
+www.google.com has IPv6 address 2404:6800:4004:81a::2004
+```
+
+すべてのレコードタイプを試してみる
+
+```bash
+$ host -t a nifty.com
+nifty.com has address 222.158.213.148
+
+$ host -t ptr nifty.com
+nifty.com has no PTR record
+
+$ host -t ns nifty.com
+nifty.com name server ons1.nifty.ad.jp.
+nifty.com name server ons0.nifty.ad.jp.
+
+$ host -t mx nifty.com
+nifty.com mail is handled by 10 mx2.nifty.com.
+
+$ host -t soa nifty.com
+nifty.com has SOA record ons0.nifty.ad.jp. hostmaster.nifty.ad.jp. 2017020100 3600 900 3600000 900
+
+$ host -t hinfo nifty.com
+nifty.com has no HINFO record
+
+$ host -t axfr nifty.com
+Trying "nifty.com"
+; Transfer failed.
+Trying "nifty.com"
+Host nifty.com not found: 2(SERVFAIL)
+; Transfer failed.
+
+$ host -t txt nifty.com
+nifty.com descriptive text "v=spf1 include:spf-03.nifty.com include:spf-04.nifty.com include:spf-mmta.nifty.com include:ess-spf.cloud.nifty.com ~all"
+
+$ host -t any nifty.com
+nifty.com has SOA record ons0.nifty.ad.jp. hostmaster.nifty.ad.jp. 2017020100 3600 900 3600000 900
+nifty.com name server ons0.nifty.ad.jp.
+nifty.com name server ons1.nifty.ad.jp.
+nifty.com has address 222.158.213.148
+nifty.com mail is handled by 10 mx2.nifty.com.
+nifty.com descriptive text "v=spf1 include:spf-03.nifty.com include:spf-04.nifty.com include:spf-mmta.nifty.com include:ess-spf.cloud.nifty.com ~all"
+nifty.com has SPF record "v=spf1 include:spf-01.nifty.com include:spf-02.nifty.com include:spf-03.nifty.com include:spf-04.nifty.com include:spf-mmta.nifty.com include:ess-spf.cloud.nifty.com ~all"
+```
+
 #### dig
 
 ```bash
