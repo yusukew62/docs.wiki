@@ -232,3 +232,11 @@ reserves the right to modify these terms at any time.
 The Registry database contains ONLY .COM, .NET, .EDU domains and
 Registrars.
 ```
+
+## BINDサーバ
+
+BINDサーバをインストール
+
+```bash
+$ yum install bind bind-chroot
+```
