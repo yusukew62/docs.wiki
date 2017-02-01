@@ -19,6 +19,7 @@ Note to self
 ### Middlewares
 
 [[bind]]
+
 [[Elasticsearch]]
 
 ### Languages
