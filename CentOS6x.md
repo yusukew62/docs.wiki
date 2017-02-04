@@ -228,6 +228,6 @@ iptables再起動
 ## 開発系設定
 
 ビルド環境の整備
-"bash
+```bash
 # yum groupinstall "Development tools"
 ```
