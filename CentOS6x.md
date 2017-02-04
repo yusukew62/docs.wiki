@@ -248,3 +248,88 @@ rpmbuild用ディレクトリの作成(BUILD,RPMS,SOURCES,SPECS,SRPMS)
     ├── SPECS
     └── SRPMS
 ```
+
+yumリポジトリ用httpdサーバ、リポジトリ作成ツールのインストール
+```bash
+# yum install createrepo
+# yum install httpd
+```
+yumリポジトリ作成
+```bash
+# cd /var/www/html
+# createrepo .
+
+Saving Primary metadata
+Saving file lists metadata
+Saving other metadata
+Generating sqlite DBs
+Sqlite DBs complete
+# tree
+.
+└── repodata
+    ├── 401dc19bda88c82c403423fb835844d64345f7e95f5b9835888189c03834cc93-filelists.xml.gz
+    ├── 6bf9672d0862e8ef8b8ff05a2fd0208a922b1f5978e6589d87944c88259cb670-other.xml.gz
+    ├── 77a287c136f4ff47df506229b9ba67d57273aa525f06ddf41a3fef39908d61a7-other.sqlite.bz2
+    ├── 8596812757300b1d87f2682aff7d323fdeb5dd8ee28c11009e5980cb5cd4be14-primary.sqlite.bz2
+    ├── dabe2ce5481d23de1f4f52bdcfee0f9af98316c9e0de2ce8123adeefa0dd08b9-primary.xml.gz
+    ├── f8606d9f21d61a8bf405af7144e16f6d7cb1202becb78ba5fea7d0f1cd06a0b2-filelists.sqlite.bz2
+    └── repomd.xml
+```
+iptablesとhttpdの設定を行い、反映させる（ここでは述べない）
+```bash
+# service iptables reload
+# service httpd reload
+```
+以下のURLへアクセス確認
+```bash
+http://<IPアドレス>/repodata/
+```
+
+ソースRPM用リポジトリの追加
+```bash
+# vi /etc/yum.repos.d/CentOS-Base-Src-6.8.repo
+```
+以下を記載
+```text
+[base-src]
+name=CentOS-6.8 - Base - Source
+baseurl=http://vault.centos.org/6.8/os/Source/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-6
+
+#released updates
+[updates-src]
+name=CentOS-6.8 - Updates - Source
+baseurl=http://vault.centos.org/6.8/updates/Source/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-6
+
+#additional packages that may be useful
+[extras-src]
+name=CentOS-6.8 - Extras - Source
+baseurl=http://vault.centos.org/6.8/extras/Source/
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-6
+```
+リポジトリが追加されたことを確認
+```bash
+# yum repolist
+読み込んだプラグイン:fastestmirror
+Loading mirror speeds from cached hostfile
+ * base: ftp.tsukuba.wide.ad.jp
+ * extras: ftp.tsukuba.wide.ad.jp
+ * updates: ftp.tsukuba.wide.ad.jp
+リポジトリー ID                               リポジトリー名                                              状態
+base                                          CentOS-6 - Base                                             6,696
+base-src                                      CentOS-6.8 - Base - Source                                  2,171
+extras                                        CentOS-6 - Extras                                              63
+extras-src                                    CentOS-6.8 - Extras - Source                                   38
+updates                                       CentOS-6 - Updates                                            814
+updates-src                                   CentOS-6.8 - Updates - Source                                 143
+```
+ソースRPMがダウンロードできることを確認
+```bash
+# yumdownloader --source bind
+# ls -l bind-*src*
+-rw-r--r--. 1 root root 8849624  1月 17 22:13 2017 bind-9.8.2-0.47.rc1.el6_8.4.src.rpm
+```
