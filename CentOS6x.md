@@ -227,7 +227,24 @@ iptables再起動
 
 ## 開発系設定
 
-ビルド環境の整備
+環境ツールのインストール
 ```bash
 # yum groupinstall "Development tools"
+```
+
+rpmbuild環境の構築
+```bash
+# yum install rpmdevtools yum-utils
+```
+rpmbuild用ディレクトリの作成(BUILD,RPMS,SOURCES,SPECS,SRPMS)
+```bash
+# rpmdev-setuptree
+# tree
+.
+└── rpmbuild
+    ├── BUILD
+    ├── RPMS
+    ├── SOURCES
+    ├── SPECS
+    └── SRPMS
 ```
