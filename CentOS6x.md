@@ -1,12 +1,13 @@
 # CentOS6x
 
-## 初期構築
+## 共通設定
 
 hostnameの設定
 ```bash
 # vi /etc/sysconfig/network
 HOSTNAME=<ホスト名を指定>
 ```
+
 NICの設定
 ```bash
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0
@@ -16,16 +17,19 @@ ONBOOT=yes
 IPADDR=<IPアドレスを指定>
 GATEWAY=192.168.1.1
 ```
+
 DNS設定
 ```bash
 # vi /etc/resolv.conf
 nameserver 8.8.8.8
-nameserver 8.8.6.6
+nameserver 8.8.4.4
 ```
+
 パッケージ更新
 ```bash
-# yum -y update
+# yum update
 ```
+
 selinux無効化
 ```bash
 # cp -pi /etc/selinux/config /etc/selinux/config.org
@@ -33,21 +37,22 @@ selinux無効化
 SELINUX=disabledにする
 reboot
 ```
+
 perlをインストール
 ```bash
 # yum install perl
 ```
+
 vmware-tools  
 VMwareESXi上のデータストアにvmwaretoolsのISOを保存  
-vSphere Client からOSにISOをマウント  
-ISOをOSにマウント
+vSphere Client からVMにISOをマウント  
+OSからISOをマウント  
 ```bash
 # mount /dev/cdrom /mnt/
 ```
-vmware-tools インストール
+vmware-toolsのインストール
 ```bash
-# cd /mnt/
-# cp -pi VMwareTools-10.0.0-3000743.tar.gz /var/tmp/
+# cp -pi /mnt/VMwareTools-10.0.0-3000743.tar.gz /var/tmp/
 # cd /var/tmp/
 # tar zxvf VMwareTools-10.0.0-3000743.tar.gz 
 # cd vmware-tools-distrib/
@@ -56,13 +61,15 @@ vmware-tools インストール
 すべてEnterキーを押してよし  
 ISOをアンマウント
 ```bash
-# umont /dev/cdrom
+# umount /dev/cdrom
 ```
-vmtoolsdプロセスの起動を確認
+vSphere Client上でVMからISOをせ切断  
+vmtoolsdプロセスの起動を確認  
 ```bash
 # ps -ef| grep -v grep| grep vmtoolsd
 root      1272     1  0 01:28 ?        00:00:02 /usr/sbin/vmtoolsd
 ```
+
 ntp
 ntpdインストール
 ```bash
@@ -105,6 +112,8 @@ chkconfig登録
 ```bash
 # chkconfig ntpd on
 ```
+
+## 運用系設定
 smtp relay
 postfix, mailコマンド等インストール
 ```bash
@@ -173,6 +182,7 @@ postfixを再起動
 ```bash
 # echo "This mail is test" | mail -s "test mail" -r メールアカウント名@nifty.com メールアカウント名@nifty.com
 ```
+
 zabbix-agent  
 リポジトリ登録
 ```bash
@@ -213,4 +223,11 @@ iptablesで1500の開放
 iptables再起動
 ```bash
 # service iptables restart
+```
+
+## 開発系設定
+
+ビルド環境の整備
+"bash
+# yum groupinstall "Development tools"
 ```
