@@ -453,3 +453,16 @@ channel of the Freenode IRC service.
 Report bugs to <bind9-bugs@isc.org>.
 BIND home page: <https://www.isc.org/downloads/BIND/>.
 ```
+
+```bash
+# ./configure --prefix=/var/named/chroot --enable-threads --with-openssl=yes --enable-openssl-version-check --disable-ipv6
+# make
+```
+
+```bash
+# ls -l bin/tests/system/ifconfig.sh                                                            
+-rwxr-xr-x 1 10292 9901 5208 12月 12 07:05 2016 bin/tests/system/ifconfig.sh
+# bin/tests/system/ifconfig.sh up                                                            
+# make test
+```
+
