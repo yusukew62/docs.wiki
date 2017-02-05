@@ -98,3 +98,47 @@ rpmbuild/
 
 7 directories, 4 files
 ```
+
+### ソースRPMから作成する場合
+
+以下オプションを用いて実行する
+```text
+  --rebuild                     <source package>
+                                を元にバイナリパッケージを作成
+```
+rpmビルドツリーの確認
+```bash
+# tree rpmbuild/
+rpmbuild/
+├── BUILD
+├── BUILDROOT
+├── RPMS
+├── SOURCES
+├── SPECS
+└── SRPMS
+    └── idnkit-1.0-rc1.src.rpm
+
+6 directories, 1 file
+```
+ソースRPMからrpmファイルの作成
+```bash
+# rpmbuild --rebuild --clean rpmbuild/SRPMS/idnkit-1.0-rc1.src.rpm
+```
+rpmビルドツリーの確認
+```bash
+# tree rpmbuild/
+rpmbuild/
+├── BUILD
+├── BUILDROOT
+├── RPMS
+│   └── x86_64
+│       ├── idnkit-1.0-rc1.x86_64.rpm
+│       ├── idnkit-debuginfo-1.0-rc1.x86_64.rpm
+│       └── idnkit-devel-1.0-rc1.x86_64.rpm
+├── SOURCES
+├── SPECS
+└── SRPMS
+    └── idnkit-1.0-rc1.src.rpm
+
+7 directories, 4 files
+```
