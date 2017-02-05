@@ -58,4 +58,6 @@ Note to self
 
 ### Others
 
+[[CentOS6x Minimal]]
+
 [[Lab]]
