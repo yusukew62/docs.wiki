@@ -32,7 +32,7 @@ bind.spec: UTF-8 Unicode English text
 
 ### tarボールから作成する場合
 
-**tarボールにspecファイルが含まれている場合**
+**tarボールにspecファイルが含まれている場合**  
 特に問題なければ以下で一発成功する
 ```bash
 # rpmbuild -ta xxxx.tar.gz
