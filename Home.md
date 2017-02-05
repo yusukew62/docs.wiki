@@ -20,6 +20,8 @@ Note to self
 
 [[bind]]
 
+[[BIND]]
+
 [[Elasticsearch]]
 
 ### Languages
