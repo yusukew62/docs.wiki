@@ -32,15 +32,17 @@ Note to self
 
 ### Tools
 
-[[Vagrant]]
-
 [[Ansible]]
-
-[[Serverspec]]
 
 [[Node.js]]
 
 [[Pelican]]
+
+[[RPMBuild]]
+
+[[Serverspec]]
+
+[[Vagrant]]
 
 ### Commands
 
