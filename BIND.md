@@ -466,3 +466,13 @@ BIND home page: <https://www.isc.org/downloads/BIND/>.
 # make test
 ```
 
+make testで失敗した場合、ソースディレクトリのオーナーを make test実行ユーザと同一にする必要があるらしい？
+
+```bash
+# ls -ld /usr/local/src/bind-9.11.0-P2
+drwxr-xr-x 12 10292 9901 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
+# chown -R root:root /usr/local/src/bind-9.11.0-P2
+# ls -ld /usr/local/src/bind-9.11.0-P2
+drwxr-xr-x 12 root root 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
+# make test
+```
