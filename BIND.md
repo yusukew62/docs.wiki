@@ -481,3 +481,4 @@ drwxr-xr-x 12 root root 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
 
 * [DNSサーバ構築手順(BIND 9.10.1-P1ソースインストール + 内部向けDNSキャッシュサーバ構築)](http://qiita.com/na0AaooQ/items/8fe5fca279449d96e277)
 * [DNSサーバ構築手順(ソースからBIND 9.10.1-P1をインストール + 内部向け権威DNSサーバ構築)](http://qiita.com/na0AaooQ/items/9ed548dd6db2a0c911c4)
+* [DNSサーバ構築手順(BIND 9.10.1-P1で外部向け権威DNSサーバ構築 + お名前.comで取得したドメインの権威DNSサーバにする)](http://qiita.com/na0AaooQ/items/b237ca8b4f06b8b5249f)
