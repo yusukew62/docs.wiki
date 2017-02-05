@@ -453,21 +453,19 @@ channel of the Freenode IRC service.
 Report bugs to <bind9-bugs@isc.org>.
 BIND home page: <https://www.isc.org/downloads/BIND/>.
 ```
-
+configureを実行
 ```bash
 # ./configure --prefix=/var/named/chroot --enable-threads --with-openssl=yes --enable-openssl-version-check --disable-ipv6
 # make
 ```
-
+testを実行
 ```bash
 # ls -l bin/tests/system/ifconfig.sh                                                            
 -rwxr-xr-x 1 10292 9901 5208 12月 12 07:05 2016 bin/tests/system/ifconfig.sh
 # bin/tests/system/ifconfig.sh up                                                            
 # make test
 ```
-
 make testで失敗した場合、ソースディレクトリのオーナーを make test実行ユーザと同一にする必要があるらしい？
-
 ```bash
 # ls -ld /usr/local/src/bind-9.11.0-P2
 drwxr-xr-x 12 10292 9901 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
@@ -483,6 +481,26 @@ I:       2 UNTESTED
 make[3]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests/system' から出ます
 make[2]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests' から出ます
 make[1]: ディレクトリ `/usr/local/src/bind-9.11.0-P2' から出ます
+```
+インストール
+```bash
+# make install
+```
+インストール後確認
+```bash
+# ls -ld /var/named/
+drwxr-x---. 6 root named 4096  2月  6 08:53 2017 /var/named/
+# ls -ld /var/named/chroot/
+drwxr-xr-x 9 root root 4096  2月  6 09:25 2017 /var/named/chroot/
+# ls -l /var/named/chroot/
+合計 28
+drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 bin
+drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 etc
+drwxr-xr-x 12 root root 4096  2月  6 09:25 2017 include
+drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 lib
+drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 sbin
+drwxr-xr-x  3 root root 4096  2月  6 09:25 2017 share
+drwxr-xr-x  3 root root 4096  2月  6 08:53 2017 var
 ```
 
 ## 参考
