@@ -475,6 +475,14 @@ drwxr-xr-x 12 10292 9901 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
 # ls -ld /usr/local/src/bind-9.11.0-P2
 drwxr-xr-x 12 root root 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
 # make test
+(省略)
+I:System test result summary:
+I:      77 PASS
+I:       5 SKIPPED
+I:       2 UNTESTED
+make[3]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests/system' から出ます
+make[2]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests' から出ます
+make[1]: ディレクトリ `/usr/local/src/bind-9.11.0-P2' から出ます
 ```
 
 ## 参考
