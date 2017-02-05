@@ -18,7 +18,7 @@
 | 192.168.1.48 | Jenkins     | jenkins   | CentOS 7 | -       |
 | 192.168.1.51 | zabbix3     | zabbix3   | CentOS 7 | -       |
 | 192.168.1.52 | Postfix     | postfix   | CentOS 6 | -       |
-| 192.168.1.61 | Kernel      | Kernel    | CentOS 6 | -       |
+| 192.168.1.61 | Build       | build     | CentOS 6 | -       |
 | 192.168.1.62 | proxy       | proxy     | CentOS 6 | -       |
 | 192.168.1.63 | kibana      | kibana    | CentOS 6 | -       |
 | 192.168.1.64 | test2       | Centos6   | CentOS 6 | -       |
