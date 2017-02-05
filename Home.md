@@ -18,8 +18,6 @@ Note to self
 
 ### Middlewares
 
-[[bind]]
-
 [[BIND]]
 
 [[Elasticsearch]]
