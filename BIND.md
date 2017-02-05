@@ -501,6 +501,8 @@ drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 lib
 drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 sbin
 drwxr-xr-x  3 root root 4096  2月  6 09:25 2017 share
 drwxr-xr-x  3 root root 4096  2月  6 08:53 2017 var
+# /var/named/chroot/sbin/named -v
+BIND 9.11.0-P2 <id:9713922>
 ```
 
 ## 参考
