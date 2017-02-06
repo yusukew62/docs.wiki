@@ -544,11 +544,11 @@ logging {
 
 include "/etc/rndc.key";
 
-# zone "yusukew62.net" IN {
-#       type master;
-#       file "yusukew62.net";
-#       allow-update { none; };
-# };
+zone "yusukew62.net" IN {
+        type master;
+        file "yusukew62.net.db";
+        allow-update { none; };
+};
 
 zone "1.168.192.in-addr.arpa" IN {
         type master;
@@ -578,6 +578,77 @@ DNSサーバを内部向けキャッシュサーバを設定する
 nameserver 192.168.1.17
 ```
 
+逆引きゾーンファイル
+
+```bash
+# cat /var/named/chroot/var/named/yusukew62.net.db
+$TTL            86400
+@               IN      SOA     yusukew62.net.  root.yusukew62.net.(
+                                              2017120201 ; Serial
+                                              28800      ; Refresh
+                                              14400      ; Retry
+                                              3600000    ; Expire
+                                              86400 )    ; Minimum
+                IN NS    yusukew62.net.
+                IN MX 10 mail.yusukew62.net.
+@               IN A     192.168.1.17
+www             IN A     192.168.1.17
+ftp             IN A     192.168.1.17
+mail            IN A     192.168.1.17
+openstack       IN A     192.168.1.16
+ns1             IN A     192.168.1.17
+ns2             IN A     192.168.1.18
+ns3             IN A     192.168.1.19
+docker2         IN A     192.168.1.23
+zabbix          IN A     192.168.1.29
+redmine         IN A     192.168.1.31
+docker          IN A     192.168.1.34
+jenkins         IN A     192.168.1.48
+zabbix3         IN A     192.168.1.51
+postfix         IN A     192.168.1.52
+build           IN A     192.168.1.61
+proxy           IN A     192.168.1.62
+kibana          IN A     192.168.1.63
+test2           IN A     192.168.1.64
+phpipam         IN A     192.168.1.65
+zabbix2         IN A     192.168.1.66
+```
+
+正引きゾーンファイル
+
+```bash
+# cat /var/named/chroot/var/named/1.168.192.in-addr.arpa.db
+$TTL    86400
+@       IN      SOA     yusukew62.net.  root.yusukew62.net.(
+                                      2017031901 ; Serial
+                                      28800      ; Refresh
+                                      14400      ; Retry
+                                      3600000    ; Expire
+                                      86400 )    ; Minimum
+;
+                IN      NS      yusukew62.net.
+;
+2               IN      PTR     yusukew62.net.
+;
+16              IN      PTR     openstack.yusukew62.net.
+17              IN      PTR     ns1.yusukew62.net.
+18              IN      PTR     ns2.yusukew62.net.
+19              IN      PTR     ns3.yusukew62.net.
+23              IN      PTR     docker2.yusukew62.net.
+29              IN      PTR     zabbix.yusukew62.net.
+31              IN      PTR     redmine.yusukew62.net.
+34              IN      PTR     docker.yusukew62.net.
+48              IN      PTR     jenkins.yusukew62.net.
+51              IN      PTR     zabbix3.yusukew62.net.
+52              IN      PTR     postfix.yusukew62.net.
+61              IN      PTR     build.yusukew62.net.
+62              IN      PTR     proxy.yusukew62.net.
+63              IN      PTR     kibana.yusukew62.net.
+64              IN      PTR     test2.yusukew62.net.
+65              IN      PTR     phpipam.yusukew62.net.
+66              IN      PTR     zabbix2.yusukew62.net.
+```
+
 動作確認
 
 ```bash
@@ -596,6 +667,7 @@ Address:        192.168.1.17#53
 
 ## 参考
 
+* [内部向けDNSサーバー構築(BIND)](https://centossrv.com/bind-lan.shtml)
 * [DNSサーバ構築手順(BIND 9.10.1-P1ソースインストール + 内部向けDNSキャッシュサーバ構築)](http://qiita.com/na0AaooQ/items/8fe5fca279449d96e277)
 * [DNSサーバ構築手順(ソースからBIND 9.10.1-P1をインストール + 内部向け権威DNSサーバ構築)](http://qiita.com/na0AaooQ/items/9ed548dd6db2a0c911c4)
 * [DNSサーバ構築手順(BIND 9.10.1-P1で外部向け権威DNSサーバ構築 + お名前.comで取得したドメインの権威DNSサーバにする)](http://qiita.com/na0AaooQ/items/b237ca8b4f06b8b5249f)
