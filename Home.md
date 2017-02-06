@@ -20,6 +20,8 @@ Note to self
 
 [[BIND]]
 
+[[httpd]]
+
 [[Unbound]]
 
 [[Elasticsearch]]
