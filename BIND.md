@@ -505,6 +505,95 @@ drwxr-xr-x  3 root root 4096  2月  6 08:53 2017 var
 BIND 9.11.0-P2 <id:9713922>
 ```
 
+## 内部向けDNSキャッシュサーバ
+
+### サーバ側設定
+named.confの設定
+
+```bash
+# cat /etc/named.conf
+options {
+        directory "/var/named";
+
+        allow-query {
+                127.0.0.1;
+                192.168.1.0/24;
+        };
+        allow-recursion {
+                127.0.0.1;
+                192.168.1.0/24;
+        };
+        allow-transfer {
+                127.0.0.1;
+                192.168.1.0/24;
+        };
+        forwarders {
+                192.168.1.1;
+                202.219.2.43;
+                202.248.130.123;
+        };
+};
+
+controls {
+        inet 127.0.0.1 allow { 127.0.0.1; } keys { "rndc-key"; };
+};
+
+logging {
+        category lame-servers { null; };
+};
+
+include "/etc/rndc.key";
+
+# zone "yusukew62.net" IN {
+#       type master;
+#       file "yusukew62.net";
+#       allow-update { none; };
+# };
+
+zone "1.168.192.in-addr.arpa" IN {
+        type master;
+        file "1.168.192.in-addr.arpa.db";
+        allow-update { none; };
+};
+```
+
+rndc.keyの設定
+
+```bash
+# cat /etc/rndc.key
+key "rndc-key" {
+        algorithm hmac-md5;
+        secret "tJ7A5Vs+tr63J+fjtn1Eog==";
+};
+```
+
+### クライアント側設定
+
+DNSサーバを内部向けキャッシュサーバを設定する
+
+```bash
+# cat /etc/resolv.conf
+# nameserver 8.8.8.8
+# nameserver 8.8.4.4
+nameserver 192.168.1.17
+```
+
+動作確認
+
+```bash
+# nslookup 192.168.1.17
+Server:         192.168.1.17
+Address:        192.168.1.17#53
+
+17.1.168.192.in-addr.arpa       name = ns1.yusukew62.net.
+
+# nslookup 192.168.1.62
+Server:         192.168.1.17
+Address:        192.168.1.17#53
+
+62.1.168.192.in-addr.arpa       name = proxy.yusukew62.net.
+```
+
 ## 参考
 
 * [DNSサーバ構築手順(BIND 9.10.1-P1ソースインストール + 内部向けDNSキャッシュサーバ構築)](http://qiita.com/na0AaooQ/items/8fe5fca279449d96e277)
