@@ -588,7 +588,7 @@ key "rndc-key" {
 
 ### クライアント側設定
 
-DNSサーバを内部向けキャッシュサーバを設定する
+内部向けDNSサーバを設定する
 
 ```bash
 # cat /etc/resolv.conf
@@ -597,7 +597,7 @@ DNSサーバを内部向けキャッシュサーバを設定する
 nameserver 192.168.1.17
 ```
 
-逆引きゾーンファイル
+正引きゾーンファイル
 
 ```bash
 # cat /var/named/chroot/var/named/yusukew62.net.db
@@ -633,7 +633,7 @@ phpipam         IN A     192.168.1.65
 zabbix2         IN A     192.168.1.66
 ```
 
-正引きゾーンファイル
+逆引きゾーンファイル
 
 ```bash
 # cat /var/named/chroot/var/named/1.168.192.in-addr.arpa.db
