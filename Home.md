@@ -26,6 +26,8 @@ Note to self
 
 [[Elasticsearch]]
 
+[[OpenStack]]
+
 ### Languages
 
 [[Perl]]
