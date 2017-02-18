@@ -26,7 +26,7 @@ Note to self
 
 ### Tools
 
-[[Ansible]], [[Node.js]], [[Pelican]], [[RPMBuild]], [[Serverspec]], [[Vagrant]]
+[[Ansible]], [[Node.js]], [[Pelican]], [[RPMBuild]], [[Serverspec]], [[Yum]], [[Vagrant]]
 
 ### Commands
 
