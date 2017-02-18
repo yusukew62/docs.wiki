@@ -10,23 +10,11 @@ Note to self
 
 ### OSes
 
-[[CentOS6x]]
-
-[[CentOS7x]]
-
-[[Linux Kernel]]
+[[CentOS6x]], [[CentOS7x]], [[Linux Kernel]]
 
 ### Middlewares
 
-[[BIND]]
-
-[[httpd]]
-
-[[Unbound]]
-
-[[Elasticsearch]]
-
-[[OpenStack]]
+[[BIND]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[OpenStack]]
 
 ### Languages
 
@@ -38,30 +26,12 @@ Note to self
 
 ### Tools
 
-[[Ansible]]
-
-[[Node.js]]
-
-[[Pelican]]
-
-[[RPMBuild]]
-
-[[Serverspec]]
-
-[[Vagrant]]
+[[Ansible]], [[Node.js]], [[Pelican]], [[RPMBuild]], [[Serverspec]], [[Vagrant]]
 
 ### Commands
 
-[[objdump]]
-
-[[readelf]]
-
-[[gdb]]
-
-[[hexdump]]
+[[objdump]], [[readelf]], [[gdb]], [[hexdump]]
 
 ### Others
 
-[[CentOS6x Minimal]]
-
-[[Lab]]
+[[CentOS6x Minimal]], [[Lab]]
