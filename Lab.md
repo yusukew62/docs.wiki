@@ -9,6 +9,7 @@
 | 192.168.1.17 | Master DNS  | ns1       | CentOS 6 | -       |
 | 192.168.1.18 | Slave DNS   | ns2       | CentOS 6 | -       |
 | 192.168.1.19 | Cache DNS   | ns3       | CentOS 6 | -       |
+| 192.168.1.20 | Cache DNS   | ns4       | CentOS 6 | -       |
 | 192.168.1.23 | Docker      | docker2   | CentOS 7 | -       |
 | 192.168.1.29 | zabbix      | localhost | CentOS 7 | -       |
 | 192.168.1.31 | redmine     | redmine   | CentOS 7 | -       |
