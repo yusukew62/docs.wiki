@@ -53,12 +53,6 @@
 cat ~/rpmbuild/SPECS/ldns.spec | tr -d \\r > ldns-1.6.17/packaging/fedora/ldns.spec
 ```
 
-作成したspecファイルを rpmbuild/SPECS/ の下に配置
-
-```bash
-# cp -p ldns-1.6.17/packaging/fedora/ldns.spec ~/rpmbuild/SPECS/
-```
-
 tarボールを再作成
 
 ```bash
