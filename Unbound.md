@@ -99,43 +99,60 @@ tarボールをもとにrpmパッケージを作成
 # tar zxvf unbound-1.6.0.tar.gz
 # ls
 # find ./unbound-1.6.0 -name "*spec"
-# vim ldns-1.6.17/packaging/fedora/ldns.spec
+# cp -p unbound-1.6.0/contrib/unbound.spec unbound-1.6.0/contrib/unbound.spec.org
+# vim unbound-1.6.0/contrib/unbound.spec
+# mv unbound-1.6.0.tar.gz unbound-1.6.0.tar.gz.bk
 ```
 
 以下の通り変更した
 
 ```diff
-# diff -wu ldns.spec.org ldns.spec
-```
-
-作成したspecファイルを rpmbuild/SPECS/ の下に配置
-
-```bash
-# cp -p unbound-1.6.0/contrib/unbound.spec unbound-1.6.0/contrib/unbound.spec.org
-# vim unbound-1.6.0/contrib/unbound.spec
+# diff -wu unbound.spec.org unbound.spec
+--- unbound.spec.org    2012-09-27 18:37:04.000000000 +0900
++++ unbound.spec        2017-02-19 00:24:51.330218104 +0900
+@@ -1,6 +1,6 @@
+ Summary: Validating, recursive, and caching DNS resolver
+ Name: unbound
+-Version: 1.4.18
++Version: 1.6.0
+ Release: 1%{?dist}
+ License: BSD
+ Url: http://www.nlnetlabs.nl/unbound/
 ```
 
 tarボールを再作成
 
 ```bash
-# tar zcvf ldns-1.6.17.tar.gz ldns-1.6.17/
+# tar zcf unbound-1.6.0.tar.gz unbound-1.6.0
+```
+
+依存関係のあるパッケージをインストールする
+* ldns-devel
+* expat-devel
+
+```bash
+# rpm -ivh ldns-devel-1.6.17-1.el6.x86_64.rpm
+# yum install expat-devel
 ```
 
 tarボールをもとにrpmパッケージを作成
 
 ```bash
-# rpmbuild -ta ldns-1.6.17.tar.gz
+# rpmbuild -ta unbound-1.6.0.tar.gz
 ```
 
 作成されたことを確認
 
 ```bash
-# tree /root/rpmbuild/RPMS/x86_64/
-/root/rpmbuild/RPMS/x86_64/
-├── ldns-1.6.17-1.el6.x86_64.rpm
-├── ldns-debuginfo-1.6.17-1.el6.x86_64.rpm
-├── ldns-devel-1.6.17-1.el6.x86_64.rpm
-└── ldns-python-1.6.17-1.el6.x86_64.rpm
+# tree rpmbuild/RPMS/
+rpmbuild/RPMS/
+└── x86_64
+    ├── ldns-1.6.17-1.el6.x86_64.rpm
+    ├── ldns-debuginfo-1.6.17-1.el6.x86_64.rpm
+    ├── ldns-devel-1.6.17-1.el6.x86_64.rpm
+    ├── ldns-python-1.6.17-1.el6.x86_64.rpm
+    ├── unbound-1.6.0-1.el6.x86_64.rpm
+    └── unbound-debuginfo-1.6.0-1.el6.x86_64.rpm
 
-0 directories, 4 files
+1 directory, 6 files
 ```
