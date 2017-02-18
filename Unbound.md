@@ -94,8 +94,8 @@ tarボールをもとにrpmパッケージを作成
 # ls
 # find ./unbound-1.6.0 -name "*spec"
 # cp -p unbound-1.6.0/contrib/unbound.spec unbound-1.6.0/contrib/unbound.spec.org
-# vim unbound-1.6.0/contrib/unbound.spec
 # mv unbound-1.6.0.tar.gz unbound-1.6.0.tar.gz.bk
+# vim unbound-1.6.0/contrib/unbound.spec
 ```
 
 以下の通り変更した
