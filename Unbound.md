@@ -6,14 +6,7 @@
 
 [Unbound](http://unbound.net/downloads/)
 
-## ソースのインストール
-
-```bash
-# curl -sO https://www.nlnetlabs.nl/downloads/ldns/ldns-1.7.0.tar.gz
-# curl -sO http://unbound.net/downloads/unbound-1.6.0.tar.gz
-```
-
-## rpmパッケージの作成
+## ldns rpmパッケージ作成
 
 まずは ldnsのtarボールからrpmパッケージが作れるか試す
 
@@ -64,6 +57,62 @@ cat ~/rpmbuild/SPECS/ldns.spec | tr -d \\r > ldns-1.6.17/packaging/fedora/ldns.s
 
 ```bash
 # cp -p ldns-1.6.17/packaging/fedora/ldns.spec ~/rpmbuild/SPECS/
+```
+
+tarボールを再作成
+
+```bash
+# tar zcvf ldns-1.6.17.tar.gz ldns-1.6.17/
+```
+
+tarボールをもとにrpmパッケージを作成
+
+```bash
+# rpmbuild -ta ldns-1.6.17.tar.gz
+```
+
+作成されたことを確認
+
+```bash
+# tree /root/rpmbuild/RPMS/x86_64/
+/root/rpmbuild/RPMS/x86_64/
+├── ldns-1.6.17-1.el6.x86_64.rpm
+├── ldns-debuginfo-1.6.17-1.el6.x86_64.rpm
+├── ldns-devel-1.6.17-1.el6.x86_64.rpm
+└── ldns-python-1.6.17-1.el6.x86_64.rpm
+
+0 directories, 4 files
+```
+
+## unbound rpmパッケージ作成
+
+まずは unboundのtarボールからrpmパッケージが作れるか試す
+
+```bash
+# curl -sO http://unbound.net/downloads/unbound-1.6.0.tar.gz
+# rpmbuild -ta unbound-1.6.0.tar.gz
+```
+
+エラーが出たのでspecファイルを修正して試す
+
+```bash
+# tar zxvf unbound-1.6.0.tar.gz
+# ls
+# find ./unbound-1.6.0 -name "*spec"
+# vim ldns-1.6.17/packaging/fedora/ldns.spec
+```
+
+以下の通り変更した
+
+```diff
+# diff -wu ldns.spec.org ldns.spec
+```
+
+作成したspecファイルを rpmbuild/SPECS/ の下に配置
+
+```bash
+# cp -p unbound-1.6.0/contrib/unbound.spec unbound-1.6.0/contrib/unbound.spec.org
+# vim unbound-1.6.0/contrib/unbound.spec
 ```
 
 tarボールを再作成
