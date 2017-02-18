@@ -13,3 +13,80 @@
 # curl -sO http://unbound.net/downloads/unbound-1.6.0.tar.gz
 ```
 
+## rpmパッケージの作成
+
+まずは ldnsのtarボールからrpmパッケージが作れるか試す
+
+```bash
+# curl -sO https://www.nlnetlabs.nl/downloads/ldns/ldns-1.6.17.tar.gz
+# ls
+# rpmbuild -ta ldns-1.6.17.tar.gz
+```
+
+エラーが出たのでspecファイルを修正して試す
+
+```bash
+# tar zxvf ldns-1.6.17.tar.gz
+# ls
+# find ./ldns-1.6.17 -name "*spec"
+# cp ldns-1.6.17/packaging/fedora/ldns.spec ldns-1.6.17/packaging/fedora/ldns.spec.org
+# vim ldns-1.6.17/packaging/fedora/ldns.spec
+```
+
+以下の通り変更した
+
+```diff
+# diff -wu ldns.spec.org ldns.spec
+--- ldns.spec.org       2017-02-14 10:02:41.661665091 +0900
++++ ldns.spec   2017-02-14 10:06:16.073666542 +0900
+@@ -7,11 +7,11 @@
+
+ Summary: Lowlevel DNS(SEC) library with API
+ Name: ldns
+-Version: 1.6.13
++Version: 1.6.17
+ Release: 1%{?dist}
+ License: BSD
+ Url: http://www.nlnetlabs.nl/%{name}/
+-Source: http://www.nlnetlabs.nl/downloads/%{%name}/%{name}-%{version}.tar.gz
++Source: http://www.nlnetlabs.nl/downloads/%{name}/%{name}-%{version}.tar.gz
+ Group: System Environment/Libraries
+ BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+ BuildRequires: perl, libpcap-devel, openssl-devel , gcc-c++, doxygen,
+```
+
+'\r'があるためでエラーがでていたので、削除して作成を完了とする
+```
+cat ~/rpmbuild/SPECS/ldns.spec | tr -d \\r > ldns-1.6.17/packaging/fedora/ldns.spec
+```
+
+作成したspecファイルを rpmbuild/SPECS/ の下に配置
+
+```bash
+# cp -p ldns-1.6.17/packaging/fedora/ldns.spec ~/rpmbuild/SPECS/
+```
+
+tarボールを再作成
+
+```bash
+# tar zcvf ldns-1.6.17.tar.gz ldns-1.6.17/
+```
+
+tarボールをもとにrpmパッケージを作成
+
+```bash
+# rpmbuild -ta ldns-1.6.17.tar.gz
+```
+
+作成されたことを確認
+
+```bash
+# tree /root/rpmbuild/RPMS/x86_64/
+/root/rpmbuild/RPMS/x86_64/
+├── ldns-1.6.17-1.el6.x86_64.rpm
+├── ldns-debuginfo-1.6.17-1.el6.x86_64.rpm
+├── ldns-devel-1.6.17-1.el6.x86_64.rpm
+└── ldns-python-1.6.17-1.el6.x86_64.rpm
+
+0 directories, 4 files
+```
