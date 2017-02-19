@@ -368,14 +368,102 @@ result: 0 Success
 # numEntries: 1
 ```
 
+## LDAPクライアントの設定
+
 ```bash
-# authconfig --enableldap --enableldapauth --ldapserver=192.168.1.21 --ldapbasedn="dc=yusukew62,dc=net" --update
+# yum install nss-pam-ldapd
+```
+
+設定ファイルのバックアップ
+
+```bash
+# cp -p /etc/openldap/ldap.conf /etc/openldap/ldap.conf.org
+# cp -p /etc/nslcd.conf /etc/nslcd.conf.org
+# cp -p /etc/pam_ldap.conf /etc/pam_ldap.conf.org
+# cp -p /etc/nsswitch.conf /etc/nsswitch.conf.org
+# cp -p /etc/sysconfig/authconfig /etc/sysconfig/authconfig.org
+# cp -p /etc/pam.d/system-auth /etc/pam.d/system-auth.org
+# cp -p /etc/pam.d/password-auth /etc/pam.d/password-auth.org
+```
+
+authconfigでクライアント用のldap認証の設定を行う
+
+```bash
+# authconfig --enableldap --enableldapauth --ldapserver=192.168.1.22 --ldapbasedn="dc=yusukew62,dc=net" --update
+nslcd を起動中:                                            [  OK  ]
 # chkconfig nslcd on
 ```
 
+system-authの設定
+
+```diff
+# diff -wu /etc/pam.d/system-auth.org /etc/pam.d/system-auth
+--- /etc/pam.d/system-auth.org  2017-02-20 17:28:29.536331491 +0900
++++ /etc/pam.d/system-auth      2017-02-20 17:33:26.220331801 +0900
+@@ -23,3 +23,4 @@
+ session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+ session     required      pam_unix.so
+ session     optional      pam_ldap.so
++session     optional      pam_mkhomedir.so skel=/etc/skel umask=022
+```
+
+password-authの設定
+
+```diff
+# diff -wu /etc/pam.d/password-auth.org /etc/pam.d/password-auth
+--- /etc/pam.d/password-auth.org        2017-02-20 17:28:29.543331491 +0900
++++ /etc/pam.d/password-auth    2017-02-20 17:31:31.989331604 +0900
+@@ -23,3 +23,4 @@
+ session     [success=1 default=ignore] pam_succeed_if.so service in crond quiet use_uid
+ session     required      pam_unix.so
+ session     optional      pam_ldap.so
++session     optional      pam_mkhomedir.so skel=/etc/skel umask=022
+```
+
+authconfigのFORCELEGACYをyesに変更
+
 ```bash
-$ ssh testuser@ldap
-testuser@ldap's password:
-Creating directory '/home/testuser'.
-Last login: Mon Feb 20 08:03:11 2017 from 192.168.1.3
+# cp -p /etc/sysconfig/authconfig /etc/sysconfig/authconfig.20170220                                                                  
+# vi /etc/sysconfig/authconfig
+```
+
+authconfigの設定
+
+```
+# diff -wu /etc/sysconfig/authconfig.20170220 /etc/sysconfig/authconfig
+--- /etc/sysconfig/authconfig.20170220  2017-02-20 17:37:33.196851028 +0900
++++ /etc/sysconfig/authconfig   2017-02-20 17:38:05.709851633 +0900
+@@ -7,7 +7,7 @@
+ USEWINBIND=no
+ USESSSD=no
+ PASSWDALGORITHM=sha512
+-FORCELEGACY=no
++FORCELEGACY=yes
+ USEFPRINTD=no
+ USEHESIOD=no
+ FORCESMARTCARD=no
+```
+
+/var/lib/ldapと /etc/openldap のオーナー・グループを ldapにする
+
+```bash
+# chown -R ldap:ldap /var/lib/ldap/
+# chown -R ldap:ldap /etc/openldap/
+```
+
+再起動して設定を反映
+
+```bash
+# reboot
+```
+
+SSH接続時のLDAP認証、ユーザ作成を確認
+
+```bash
+[wmba13@yusukew62 ~]$ ssh yusukew62@ldap2
+yusukew62@ldap2's password:
+Creating directory '/home/yusukew62'.
+$ ls /home/yusukew62/
+$ id yusukew62
+uid=1001(yusukew62) gid=1001(yusukew62group) 所属グループ=1001(yusukew62group)
 ```
