@@ -1,5 +1,7 @@
 # OpenLDAP
 
+## インストールから起動まで
+
 必要なモジュールのインストール
 
 ```bash
@@ -19,17 +21,15 @@
 
 ```bash
 # slappasswd
+New password:
+Re-enter new password:
+{SSHA}7PDtKYQG2ARPPFp7VXgdiBRYb5aGhI1m
 ```
 
-DB_CONFIGのサンプルをコピーする
+DB_CONFIG と slapd.conf のサンプルをコピーする
 
 ```bash
 # cp -p  /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/
-```
-
-slapd.confのサンプルをコピーする
-
-```bash
 # cp -p /usr/share/openldap-servers/slapd.conf.obsolete /etc/openldap/slapd.conf
 ```
 
@@ -39,28 +39,10 @@ slapd.confのサンプルをコピーする
 # chown -R ldap:ldap /var/lib/ldap/*
 ```
 
-slaptestでslapd.confの構文チェックを行う
-
-```bash
-# slaptest -u -v -f /etc/openldap/slapd.conf
-config file testing succeeded
-```
-
-slapdの起動確認をする
-
-```bash
-# service slapd start
-# chkconfig slapd on
-```
-
-```bash
-# mkdir -p /etc/openldap/tmp
-# chown ldap:ldap tmp/
-```
-
 slapd.confを修正する
 
 ```diff
+# diff /etc/openldap/slapd.conf.org /etc/openldap/slapd.conf
 --- /etc/openldap/slapd.conf.org        2016-05-11 08:32:50.000000000 +0900
 +++ /etc/openldap/slapd.conf    2017-02-20 07:37:22.971556615 +0900
 @@ -63,9 +63,12 @@
@@ -132,10 +114,72 @@ slapd.confを修正する
  # should only be accessible by the slapd and slap tools.
 ```
 
+slaptestでslapd.confの構文チェックを行う
 
 ```bash
-# vim /etc/base.ldif
+# slaptest -u -v -f /etc/openldap/slapd.conf
+config file testing succeeded
 ```
+
+slapdの起動確認をする
+
+```bash
+# service slapd start
+# chkconfig slapd on
+```
+
+## ベースLDIFの作成
+
+ldif配置用ディレクトリの作成
+
+```bash
+# mkdir -p /etc/openldap/tmp
+# chown ldap:ldap /etc/openldap/tmp
+```
+
+base.ldifの作成
+
+```bash
+# vi /etc/openldap/tmp/base.ldif
+```
+
+以下の通り作成した
+
+```bash
+# cat /etc/openldap/tmp/base.ldif
+#-----------------------------------------------------------
+# Domain
+#-----------------------------------------------------------
+dn: dc=yusukew62,dc=net
+objectClass: dcObject
+objectClass: organization
+dc: yusukew62
+o: Yusukew62 Net.
+
+#-----------------------------------------------------------
+# Manager
+#-----------------------------------------------------------
+dn: cn=Manager,dc=yusukew62,dc=net
+objectClass: organizationalRole
+cn: Manager
+description: Directory Manager
+
+#-----------------------------------------------------------
+# People
+#-----------------------------------------------------------
+dn: ou=People,dc=yusukew62,dc=net
+objectClass: organizationalUnit
+ou: People
+
+#-----------------------------------------------------------
+# Group
+#-----------------------------------------------------------
+dn: ou=Group,dc=yusukew62,dc=net
+objectClass: organizationalUnit
+ou: Group
+```
+
+ベースLDIFファイルを登録する
 
 ```bash
 # ldapadd -x -D "cn=Manager,dc=yusukew62,dc=net" -W -f /etc/openldap/tmp/base.ldif
@@ -148,6 +192,8 @@ adding new entry "ou=People,dc=yusukew62,dc=net"
 
 adding new entry "ou=Group,dc=yusukew62,dc=net"
 ```
+
+## グループLDIFの作成
 
 ```bash
 # vim /etc/openldap/tmp/create_group_ldif.sh
