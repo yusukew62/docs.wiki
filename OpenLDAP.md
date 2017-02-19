@@ -195,39 +195,170 @@ adding new entry "ou=Group,dc=yusukew62,dc=net"
 
 ## グループLDIFの作成
 
-```bash
-# vim /etc/openldap/tmp/create_group_ldif.sh
-```
-```bash
-# /etc/openldap/tmp/create_group_ldif.sh > /etc/openldap/tmp/group.ldif                                                                                
-ベースDN(例:dc=example,dc=com) : dc=yusukew62,dc=net
-グループ名(例:testgroup)       : testgroup
-グループID(例:1001)            : 1001
-[root@ldap ~]# less /etc/openldap/tmp/group.ldif
-[root@ldap ~]# ldapadd -x -D "cn=Manager,dc=example,dc=com" -W -f /etc/openldap/tmp/group.ldif
-Enter LDAP Password:
-ldap_bind: Server is unwilling to perform (53)
-        additional info: unauthenticated bind (DN with no password) disallowed
-[root@ldap ~]# ^C
-[root@ldap ~]# ldapadd -x -D "cn=Manager,dc=yusukew62,dc=net" -W -f /etc/openldap/tmp/group.ldif
-Enter LDAP Password:
-adding new entry "cn=testgroup,ou=Group,dc=yusukew62,dc=net"
+グループ追加用LDIF作成スクリプトを用意する
 
-[root@ldap ~]# ldapsearch  -x -b 'dc=yusukew62,dc=net' 'cn=testgroup'
+```bash
+# touch /etc/openldap/tmp/create_group_ldif.sh
+# chmod 700 /etc/openldap/tmp/create_group_ldif.sh
+# vi /etc/openldap/tmp/create_group_ldif.sh
+```
+
+作成したスクリプトは以下の内容
+
+```bash
+# cat /etc/openldap/tmp/create_group_ldif.sh
+#!/bin/sh
+
+read -p "ベースDN(例:dc=example,dc=com) : " BASE_DN_NAME
+read -p "グループ名(例:testgroup)       : " GROUP_NAME
+read -p "グループID(例:1001)            : " GROUP_ID
+
+echo "
+dn: cn=${GROUP_NAME},ou=Group,${BASE_DN_NAME}
+objectClass: posixGroup
+objectClass: top
+cn: ${GROUP_NAME}
+gidNumber: ${GROUP_ID}
+"
+```
+
+グループ追加用LDIFファイル作成
+
+```bash
+# /etc/openldap/tmp/create_group_ldif.sh > /etc/openldap/tmp/group.ldif
+ベースDN(例:dc=example,dc=com) : dc=yusukew62,dc=net
+グループ名(例:testgroup)       : yusukew62group
+グループID(例:1001)            : 1001
+```
+
+グループ追加用LDIFファイルを登録
+
+```bash
+# ldapadd -x -D "cn=Manager,dc=yusukew62,dc=net" -W -f /etc/openldap/tmp/group.ldif
+Enter LDAP Password:
+adding new entry "cn=yusukew62group,ou=Group,dc=yusukew62,dc=net"
+```
+
+登録情報を確認
+
+```bash
+# ldapsearch  -x -b 'dc=yusukew62,dc=net' 'cn=yusukew62group'
 # extended LDIF
 #
 # LDAPv3
 # base <dc=yusukew62,dc=net> with scope subtree
-# filter: cn=testgroup
+# filter: cn=yusukew62group
 # requesting: ALL
 #
 
-# testgroup, Group, yusukew62.net
-dn: cn=testgroup,ou=Group,dc=yusukew62,dc=net
+# yusukew62group, Group, yusukew62.net
+dn: cn=yusukew62group,ou=Group,dc=yusukew62,dc=net
 objectClass: posixGroup
 objectClass: top
-cn: testgroup
+cn: yusukew62group
 gidNumber: 1001
+
+# search result
+search: 2
+result: 0 Success
+
+# numResponses: 2
+# numEntries: 1
+```
+
+## ユーザLDIFの作成
+
+ユーザ追加用LDIFファイル作成スクリプトの作成
+
+```bash
+# touch /etc/openldap/tmp/create_user_ldif.sh
+# chmod 700 /etc/openldap/tmp/create_user_ldif.sh
+# vi /etc/openldap/tmp/create_user_ldif.sh
+```
+
+作成したスクリプトは以下の内容
+
+```bash
+# cat /etc/openldap/tmp/create_user_ldif.sh
+#!/bin/sh
+
+read -p "ベースDN(例:dc=example,dc=com) : " BASE_DN_NAME
+read -p "ユーザー名(例:testuser)        : " USER_NAME
+read -p "ユーザーID(例:1001)            : " USER_ID
+read -p "グループID(例:1001)            : " GROUP_ID
+read -p "ユーザーパスワード(例:pass)    : " USER_PASSWORD
+read -p "Home Directory(/home/testuser) : " USER_DIRECTORY
+
+PASSWORD=$(slappasswd -s "${USER_PASSWORD}")
+
+echo "
+dn: uid=${USER_NAME},ou=People,${BASE_DN_NAME}
+uid: ${USER_NAME}
+cn: ${USER_NAME}
+objectClass: account
+objectClass: posixAccount
+objectClass: top
+objectClass: shadowAccount
+userPassword: ${PASSWORD}
+shadowLastChange: 15862
+shadowMin: 0
+shadowMax: 99999
+shadowWarning: 7
+loginShell: /bin/bash
+uidNumber: ${USER_ID}
+gidNumber: ${GROUP_ID}
+homeDirectory: ${USER_DIRECTORY}
+"
+```
+
+ユーザ追加用LDIFファイル作成
+
+```bash
+# /etc/openldap/tmp/create_user_ldif.sh > /etc/openldap/tmp/user.ldif
+ベースDN(例:dc=example,dc=com) : dc=yusukew62,dc=net
+ユーザー名(例:testuser)        : yusukew62
+ユーザーID(例:1001)            : 1001
+グループID(例:1001)            : 1001
+ユーザーパスワード(例:pass)    : password
+Home Directory(/home/testuser) : /home/yusukew62 
+```
+
+ユーザ追加用LDIFファイルの登録
+
+```bash
+# ldapadd -x -D "cn=Manager,dc=yusukew62,dc=net" -W -f /etc/openldap/tmp/user.ldif
+Enter LDAP Password:
+adding new entry "uid=yusukew62,ou=People,dc=yusukew62,dc=net"
+```
+
+登録情報を確認
+
+```bash
+# ldapsearch  -x -b 'dc=yusukew62,dc=net' 'uid=yusukew62'
+# extended LDIF
+#
+# LDAPv3
+# base <dc=yusukew62,dc=net> with scope subtree
+# filter: uid=yusukew62
+# requesting: ALL
+#
+
+# yusukew62, People, yusukew62.net
+dn: uid=yusukew62,ou=People,dc=yusukew62,dc=net
+uid: yusukew62
+cn: yusukew62
+objectClass: account
+objectClass: posixAccount
+objectClass: top
+objectClass: shadowAccount
+shadowLastChange: 15862
+shadowMin: 0
+shadowMax: 99999
+shadowWarning: 7
+loginShell: /bin/bash
+uidNumber: 1001
+gidNumber: 1001
+homeDirectory: /home/yusukew62
 
 # search result
 search: 2
