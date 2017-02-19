@@ -153,6 +153,15 @@ gpgcheck=0
 * 作成したリポジトリID、リポジトリ名が表示されること  
 * 状態にリポジトリに含めたRPMパッケージ数が表示されること
 
+## 外部リポジトリ
+
+### EPEL
+
+```bash
+# wget http://ftp-srv2.kddilabs.jp/Linux/distributions/fedora/epel/6/x86_64/epel-release-6-8.noarch.rpm
+# yum localinstall epel-release-6-8.noarch.rpm
+```
+
 ## 参考
 
 * [GitHubに自作yumリポジトリを公開する方法](http://qiita.com/yusukew62/items/ceacdbed4ef4a91d275d)
