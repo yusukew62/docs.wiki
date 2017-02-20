@@ -107,6 +107,16 @@ unbound.confの設定
 +       forward-addr: 8.8.8.8
 ```
 
+特定ドメインをフォワードする場合は forward-zoneに設定を記載する  
+例） yusukew62.netドメインは 192.168.1.17のDNSサーバで訊く  
+この場合、正引き・逆引きともに "yusukew62.net" の設定はコメントアウトしておくこと  
+
+```bash
+forward-zone:
+       name: "yusukew62.net"
+       forward-addr: 192.168.1.17
+```
+
 
 iptablesの設定
 ```bash
