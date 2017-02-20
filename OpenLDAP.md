@@ -625,6 +625,46 @@ ldapsで接続可能か確認
 ldap       1977      1  0 18:21 ?        00:00:00 /usr/sbin/slapd -h  ldap:/// ldaps:/// ldapi:/// -u ldap
 ```
 
+## デバッグ
+
+ldapsで接続できない場合などは -d で詳細情報を表示する
+
+```bash
+# ldapsearch -x -d -1 -H "ldaps://localhost"
+ldap_url_parse_ext(ldaps://localhost)
+ldap_create
+ldap_url_parse_ext(ldaps://localhost:636/??base)
+ldap_sasl_bind
+ldap_send_initial_request
+ldap_new_connection 1 1 0
+ldap_int_open_connection
+ldap_connect_to_host: TCP localhost:636
+ldap_new_socket: 3
+ldap_prepare_socket: 3
+ldap_connect_to_host: Trying ::1 636
+ldap_pvt_connect: fd: 3 tm: -1 async: 0
+attempting to connect:
+connect success
+TLS: certdb config: configDir='/etc/openldap/cacerts' tokenDescription='ldap(0)' certPrefix='' keyPrefix='' flags=readOnly
+TLS: cannot open certdb '/etc/openldap/cacerts', error -8018:Unknown PKCS #11 error.
+tls_write: want=137, written=137
+  0000:  16 03 01 00 84 01 00 00  80 03 03 4e 4c 91 37 ec   ...........NL.7.
+  0010:  bf 91 aa f1 5c b8 66 4c  ca 4c cd 84 17 60 89 f6   ....\.fL.L...`..
+  0020:  ef 8a f0 9d 8f d0 38 57  f2 23 50 00 00 26 c0 0a   ......8W.#P..&..
+  0030:  c0 14 00 39 00 6b 00 38  00 35 00 3d c0 09 c0 13   ...9.k.8.5.=....
+  0040:  00 33 00 67 00 32 00 2f  00 3c 00 05 00 04 00 16   .3.g.2./.<......
+  0050:  00 13 00 0a 01 00 00 31  ff 01 00 01 00 00 0a 00   .......1........
+  0060:  08 00 06 00 17 00 18 00  19 00 0b 00 02 01 00 00   ................
+  0070:  0d 00 16 00 14 04 01 05  01 06 01 02 01 04 03 05   ................
+  0080:  03 06 03 02 03 04 02 02  02                        .........
+tls_read: want=5, got=0
+
+TLS: error: connect - force handshake failure: errno 0 - moznss error -5938
+TLS: can't connect: TLS error -5938:Encountered end of file.
+ldap_err2string
+ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
+```
+
 ## 参考
 
 * [【LDAP環境構築:1】 openldap-servers インストールから起動まで](http://qiita.com/mykysyk@github/items/25e6adbfdb313afaf339)
