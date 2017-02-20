@@ -10,7 +10,7 @@ Note to self
 
 ### OSes
 
-[[CentOS6x]], [[CentOS7x]], [[Linux Kernel]]
+[[CentOS6x]], [[CentOS7x]], [[Linux Kernel]], [[Vyos]]
 
 ### Middlewares
 
