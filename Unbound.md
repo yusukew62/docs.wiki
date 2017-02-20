@@ -17,10 +17,7 @@ unbound.confの設定
 以下のとおり変更した
 
 ```diff
-
-
-
-[root@ns4 ~]# diff -wu /etc/unbound/unbound.conf.org /etc/unbound/unbound.conf| head -n20
+# diff -wu /etc/unbound/unbound.conf.org /etc/unbound/unbound.conf| head -n20
 --- /etc/unbound/unbound.conf.org       2016-01-08 00:42:14.000000000 +0900
 +++ /etc/unbound/unbound.conf   2017-02-21 01:09:23.620216778 +0900
 @@ -46,6 +46,7 @@
@@ -117,7 +114,6 @@ forward-zone:
        forward-addr: 192.168.1.17
 ```
 
-
 iptablesの設定
 ```bash
 # cp -p /etc/sysconfig/iptables /etc/sysconfig/iptables.org
@@ -141,10 +137,11 @@ iptablesの設定確認
  COMMIT
 ```
 
+unboundの再起動
+
 ```
 # service unbound start
 ```
-
 
 ## ldns rpmパッケージ作成
 
