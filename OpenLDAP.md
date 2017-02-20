@@ -467,3 +467,164 @@ $ ls /home/yusukew62/
 $ id yusukew62
 uid=1001(yusukew62) gid=1001(yusukew62group) 所属グループ=1001(yusukew62group)
 ```
+
+## SSL対応
+
+サーバの秘密鍵を作成
+
+```bash
+# openssl genrsa -rand /dev/urandom -des3 -out /etc/openldap/tmp/server.pem 2048
+2048 semi-random bytes loaded
+Generating RSA private key, 2048 bit long modulus
+............+++
+...................................+++
+e is 65537 (0x10001)
+Enter pass phrase for /etc/openldap/tmp/server.pem:
+Verifying - Enter pass phrase for /etc/openldap/tmp/server.pem:
+```
+
+サーバの秘密鍵からパスフレーズを削除
+
+```
+# openssl rsa -in /etc/openldap/tmp/server.pem -out /etc/openldap/tmp/server.key
+Enter pass phrase for /etc/openldap/tmp/server.pem:
+writing RSA key
+# chmod 400 /etc/openldap/tmp/server.key
+# chown ldap:ldap /etc/openldap/tmp/server.key
+```
+
+サーバ証明書の作成
+
+```bash
+# openssl req -new -days 3650 -key /etc/openldap/tmp/server.key -out /etc/openldap/tmp/server.csr
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [XX]:JP
+State or Province Name (full name) []:Tokyo
+Locality Name (eg, city) [Default City]:^C
+[root@ldap2 ~]# openssl req -new -days 3650 -key /etc/openldap/tmp/server.key -out /etc/openldap/tmp/server.csr
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [XX]:JP
+State or Province Name (full name) []:Saitama
+Locality Name (eg, city) [Default City]:Tokorozawa
+Organization Name (eg, company) [Default Company Ltd]:Yusukew62
+Organizational Unit Name (eg, section) []:Engineering
+Common Name (eg, your name or your server's hostname) []:yusukew62
+Email Address []:yusuke.w62@gmail.com
+
+Please enter the following 'extra' attributes
+to be sent with your certificate request
+A challenge password []:    
+An optional company name []:
+```
+
+```bash
+# chmod 444 /etc/openldap/tmp/server.csr
+# chown ldap:ldap /etc/openldap/tmp/server.csr
+```
+
+```bash
+# grep TLS /etc/openldap/slapd.conf
+# The next three lines allow use of TLS for encrypting connections using a
+# TLSCACertificatePath /etc/openldap/certs
+# TLSCertificateFile "\"OpenLDAP Server\""
+# TLSCertificateKeyFile /etc/openldap/certs/password
+# TLSCACertificatePath /etc/openldap/cacerts/cacert.pem
+TLSCertificateFile /etc/openldap/certs/server.csr
+TLSCertificateKeyFile /etc/openldap/certs/server.key
+```
+
+鍵と証明書を設置パスへコピー
+
+```bash
+# cp -p /etc/openldap/tmp/server.csr /etc/openldap/certs/server.csr
+# cp -p /etc/openldap/tmp/server.key /etc/openldap/certs/server.key
+```
+
+slapdの再起動
+
+```bash
+# service slapd restart
+slapd を停止中:                                            [  OK  ]
+slapd を起動中:                                            [  OK  ]
+```
+
+オレオレ証明書の妥当性を確認しないようldap.confに設定を追加
+
+```diff
+# diff -wu /etc/openldap/ldap.conf.20170220 /etc/openldap/ldap.conf
+--- /etc/openldap/ldap.conf.20170220    2017-02-20 17:28:29.523331489 +0900
++++ /etc/openldap/ldap.conf     2017-02-20 18:00:27.729051955 +0900
+@@ -15,3 +15,4 @@
+ TLS_CACERTDIR /etc/openldap/cacerts
+ URI ldap://192.168.1.22/
+ BASE dc=yusukew62,dc=net
++TLS_REQCERT     never
+```
+
+slapdを再起動
+
+```bash
+# service slapd restart
+slapd を停止中:                                            [  OK  ]
+slapd を起動中:                                            [  OK  ]
+```
+
+バックアップを作成
+
+```bash
+# cp -p /etc/sysconfig/ldap /etc/sysconfig/ldap.org
+```
+
+/etc/sysconfig/ldap で起動時に ldapsで接続できるよう設定
+
+```bash
+# vi /etc/sysconfig/ldap
+```
+
+ldapの設定を確認
+
+```diff
+# diff -wu /etc/sysconfig/ldap.org /etc/sysconfig/ldap
+--- /etc/sysconfig/ldap.org     2016-05-11 08:32:50.000000000 +0900
++++ /etc/sysconfig/ldap 2017-02-20 18:20:50.607050044 +0900
+@@ -13,7 +13,7 @@
+
+ # Run slapd with -h "... ldaps:/// ..."
+ #   yes/no, default: no
+-SLAPD_LDAPS=no
++SLAPD_LDAPS=yes
+
+ # Run slapd with -h "... $SLAPD_URLS ..."
+ # This option could be used instead of previous three ones, but:
+```
+
+slapdを再起動
+
+```bash
+# service slapd restart
+slapd を停止中:                                            [  OK  ]
+slapd を起動中:                                            [  OK  ]
+```
+
+ldapsで接続可能か確認
+
+```bash
+# ps -ef| grep -v grep | grep slapd
+ldap       1977      1  0 18:21 ?        00:00:00 /usr/sbin/slapd -h  ldap:/// ldaps:/// ldapi:/// -u ldap
+```
+
+## 参考
+
+* [【LDAP環境構築:1】 openldap-servers インストールから起動まで](http://qiita.com/mykysyk@github/items/25e6adbfdb313afaf339)
