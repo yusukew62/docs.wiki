@@ -1,10 +1,140 @@
 # Unbound
 
-## ダウンロードリンク
+## インストールから動作確認まで
 
-[ldns](https://www.nlnetlabs.nl/downloads/ldns/)
+```bash
+# yum install unbound
+```
 
-[Unbound](http://unbound.net/downloads/)
+unbound.confの設定
+
+```bash
+# cd /etc/unbound/
+# cp -p unbound.conf unbound.conf.org
+# vi unbound.conf
+```
+
+以下のとおり変更した
+
+```diff
+
+
+
+[root@ns4 ~]# diff -wu /etc/unbound/unbound.conf.org /etc/unbound/unbound.conf| head -n20
+--- /etc/unbound/unbound.conf.org       2016-01-08 00:42:14.000000000 +0900
++++ /etc/unbound/unbound.conf   2017-02-21 01:09:23.620216778 +0900
+@@ -46,6 +46,7 @@
+        # interface: ::0@443
+        # interface: 0.0.0.0@80
+        # interface: ::0@80
++       interface: 0.0.0.0
+
+        # enable this feature to copy the source address of queries to reply.
+        # Socket options are not supported on all platforms. experimental.
+@@ -152,6 +153,7 @@
+
+        # Enable IPv6, "yes" or "no".
+        # do-ip6: yes
++       do-ip6: no
+
+        # Enable UDP, "yes" or "no".
+        # NOTE: if setting up an unbound on tls443 for public use, you might want to
+@@ -178,6 +180,7 @@
+        # access-control: ::0/0 refuse
+        # access-control: ::1 allow
+        # access-control: ::ffff:127.0.0.1 allow
++       access-control: 192.168.1.0/24 allow
+
+        # if given, a chroot(2) is done to the given directory.
+        # i.e. you can chroot to the working directory, for example,
+@@ -468,6 +471,50 @@
+        # You can also add PTR records using local-data directly, but then
+        # you need to do the reverse notation yourself.
+        # local-data-ptr: "192.0.2.3 www.example.com"
++       local-zone: "yusukew62.net" static
++
++        local-data: "openstack.yusukew62.net. IN A 192.168.1.16"
++        local-data: "ns-in.yusukew62.net.     IN A 192.168.1.17"
++        local-data: "ns-out.yusukew62.net.    IN A 192.168.1.18"
++        local-data: "ns-cache.yusukew62.net.  IN A 192.168.1.19"
++        local-data: "ns-cache2.yusukew62.net. IN A 192.168.1.20"
++        local-data: "ldap.yusukew62.net.      IN A 192.168.1.21"
++        local-data: "ldap2.yusukew62.net.     IN A 192.168.1.22"
++        local-data: "docker2.yusukew62.net.   IN A 192.168.1.23"
++        local-data: "zabbix.yusukew62.net.    IN A 192.168.1.29"
++        local-data: "redmine.yusukew62.net.   IN A 192.168.1.31"
++        local-data: "docker.yusukew62.net.    IN A 192.168.1.34"
++        local-data: "jenkins.yusukew62.net.   IN A 192.168.1.48"
++        local-data: "zabbix3.yusukew62.net.   IN A 192.168.1.51"
++        local-data: "postfix.yusukew62.net.   IN A 192.168.1.52"
++        local-data: "build.yusukew62.net.     IN A 192.168.1.61"
++        local-data: "proxy.yusukew62.net.     IN A 192.168.1.62"
++        local-data: "kibana.yusukew62.net.    IN A 192.168.1.63"
++        local-data: "test2.yusukew62.net.     IN A 192.168.1.64"
++        local-data: "phpipam.yusukew62.net.   IN A 192.168.1.65"
++        local-data: "zabbix2.yusukew62.net.   IN A 192.168.1.66"
++
++        local-data-ptr: "192.168.1.16 openstack.yusukew62.net."
++        local-data-ptr: "192.168.1.17 ns-in.yusukew62.net."
++        local-data-ptr: "192.168.1.18 ns-out.yusukew62.net."
++        local-data-ptr: "192.168.1.19 ns-cache.yusukew62.net."
++        local-data-ptr: "192.168.1.20 ns-cache2.yusukew62.net."
++        local-data-ptr: "192.168.1.21 ldap.yusukew62.net."
++        local-data-ptr: "192.168.1.22 ldap2.yusukew62.net."
++        local-data-ptr: "192.168.1.23 docker2.yusukew62.net."
++        local-data-ptr: "192.168.1.29 zabbix.yusukew62.net."
++        local-data-ptr: "192.168.1.31 redmine.yusukew62.net."
++        local-data-ptr: "192.168.1.34 docker.yusukew62.net."
++        local-data-ptr: "192.168.1.48 jenkins.yusukew62.net."
++        local-data-ptr: "192.168.1.51 zabbix3.yusukew62.net."
++        local-data-ptr: "192.168.1.52 postfix.yusukew62.net."
++        local-data-ptr: "192.168.1.61 build.yusukew62.net."
++        local-data-ptr: "192.168.1.62 proxy.yusukew62.net."
++        local-data-ptr: "192.168.1.63 kibana.yusukew62.net."
++        local-data-ptr: "192.168.1.64 test2.yusukew62.net."
++        local-data-ptr: "192.168.1.65 phpipam.yusukew62.net."
++        local-data-ptr: "192.168.1.66 zabbix2.yusukew62.net."
++
+
+        include: /etc/unbound/local.d/*.conf
+
+@@ -556,3 +603,6 @@
+ # You can now also dynamically create and delete forward-zone's using
+ # unbound-control forward_add domain.com 1.2.3.4 5.6.7.8
+ # unbound-control forward_remove domain.com 1.2.3.4 5.6.7.8
++forward-zone:
++       name: "."
++       forward-addr: 8.8.8.8
+```
+
+
+iptablesの設定
+```bash
+# cp -p /etc/sysconfig/iptables /etc/sysconfig/iptables.org
+# vi /etc/sysconfig/iptables
+```
+
+iptablesの設定確認
+
+```diff
+# diff -wu /etc/sysconfig/iptables.org /etc/sysconfig/iptables
+--- /etc/sysconfig/iptables.org 2017-02-19 02:19:06.878999825 +0900
++++ /etc/sysconfig/iptables     2017-02-19 05:07:34.867586069 +0900
+@@ -8,6 +8,8 @@
+ -A INPUT -p icmp -j ACCEPT
+ -A INPUT -i lo -j ACCEPT
+ -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 53 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 53 -j ACCEPT
+ -A INPUT -j REJECT --reject-with icmp-host-prohibited
+ -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+ COMMIT
+```
+
+```
+# service unbound start
+```
+
 
 ## ldns rpmパッケージ作成
 
@@ -150,3 +280,9 @@ rpmbuild/RPMS/
 
 1 directory, 6 files
 ```
+
+## 参照
+
+* ダウンロードリンク
+ - [ldns](https://www.nlnetlabs.nl/downloads/ldns/)
+ - [Unbound](http://unbound.net/downloads/)
