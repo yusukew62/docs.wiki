@@ -468,6 +468,76 @@ $ id yusukew62
 uid=1001(yusukew62) gid=1001(yusukew62group) 所属グループ=1001(yusukew62group)
 ```
 
+## phpldapadmin
+
+epelリポジトリが有効の状態でyumからインストール
+
+```bash
+# yum install phpldapadmin
+```
+
+httpdのphpldapadmin.confのバックアップを行う
+
+```bash
+# cd /etc/httpd/conf.d
+# cp -p phpldapadmin.conf phpldapadmin.conf.org
+```
+
+phpldapadminのアクセス許可を行う
+
+```bash
+# vi phpldapadmin.conf
+```
+
+設定を確認
+
+```diff
+# diff -wu phpldapadmin.conf.org phpldapadmin.conf
+--- phpldapadmin.conf.org       2016-09-23 04:01:07.000000000 +0900
++++ phpldapadmin.conf   2017-02-20 20:08:07.134436253 +0900
+@@ -8,7 +8,7 @@
+ <Directory /usr/share/phpldapadmin/htdocs>
+   Order Deny,Allow
+   Deny from all
+-  Allow from 127.0.0.1
++  Allow from 127.0.0.1 192.168.1.0/24
+   Allow from ::1
+ </Directory>
+```
+
+httpdを起動
+
+```bash
+# service httpd start
+```
+
+80ポートを開放
+
+```bash
+# cp -p /etc/sysconfig/iptables /etc/sysconfig/iptables.org
+# vi /etc/sysconfig/iptables
+```
+
+```bash
+# service iptables restart
+```
+
+Webブラウザから以下にアクセス
+
+```text
+http://phpldapadminのIPアドレス/ldapadmin/index.php
+```
+
+phpldapadminの画面が表示されたら、ログインを押下し、ログインする
+
+```text
+UserName: cn=Manager,dc=yusukew62,dc=net
+Password: slapdの管理パスワード
+Anonymous: checked
+```
+
+ログインできたことを確認
+
 ## SSL対応
 
 サーバの秘密鍵を作成
