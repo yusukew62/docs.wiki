@@ -739,3 +739,4 @@ ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
 
 * [【LDAP環境構築:1】 openldap-servers インストールから起動まで](http://qiita.com/mykysyk@github/items/25e6adbfdb313afaf339)
 * [phpldapadmin](http://phpldapadmin.sourceforge.net/wiki/index.php/Config.php)
+* [そろそろLDAPにしてみないか？](http://gihyo.jp/admin/serial/01/ldap?start=20)
