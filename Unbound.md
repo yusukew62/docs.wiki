@@ -50,46 +50,56 @@ unbound.confの設定
         # local-data-ptr: "192.0.2.3 www.example.com"
 +       local-zone: "yusukew62.net" static
 +
-+        local-data: "openstack.yusukew62.net. IN A 192.168.1.16"
-+        local-data: "ns-in.yusukew62.net.     IN A 192.168.1.17"
-+        local-data: "ns-out.yusukew62.net.    IN A 192.168.1.18"
-+        local-data: "ns-cache.yusukew62.net.  IN A 192.168.1.19"
-+        local-data: "ns-cache2.yusukew62.net. IN A 192.168.1.20"
-+        local-data: "ldap.yusukew62.net.      IN A 192.168.1.21"
-+        local-data: "ldap2.yusukew62.net.     IN A 192.168.1.22"
++        local-data: "openstack01.yusukew62.net. IN A 192.168.1.16"
++        local-data: "ns-in01.yusukew62.net.     IN A 192.168.1.17"
++        local-data: "ns-in02.yusukew62.net.    IN A 192.168.1.18"
++        local-data: "ns-out01.yusukew62.net.  IN A 192.168.1.19"
++        local-data: "unbound01.yusukew62.net. IN A 192.168.1.20"
++        local-data: "ldap01.yusukew62.net.      IN A 192.168.1.21"
++        local-data: "ldap02.yusukew62.net.     IN A 192.168.1.22"
 +        local-data: "docker2.yusukew62.net.   IN A 192.168.1.23"
++        local-data: "httpd01.yusukew62.net.   IN A 192.168.1.25"
 +        local-data: "zabbix.yusukew62.net.    IN A 192.168.1.29"
-+        local-data: "redmine.yusukew62.net.   IN A 192.168.1.31"
++        local-data: "unbound02.yusukew62.net.   IN A 192.168.1.30"
++        local-data: "redmine01.yusukew62.net.   IN A 192.168.1.31"
 +        local-data: "docker.yusukew62.net.    IN A 192.168.1.34"
-+        local-data: "jenkins.yusukew62.net.   IN A 192.168.1.48"
++        local-data: "dhcp01.yusukew62.net.    IN A 192.168.1.36"
++        local-data: "vyos01.yusukew62.net.    IN A 192.168.1.38"
++        local-data: "samba01.yusukew62.net.    IN A 192.168.1.39"
++        local-data: "jenkins01.yusukew62.net.   IN A 192.168.1.48"
 +        local-data: "zabbix3.yusukew62.net.   IN A 192.168.1.51"
-+        local-data: "postfix.yusukew62.net.   IN A 192.168.1.52"
-+        local-data: "build.yusukew62.net.     IN A 192.168.1.61"
-+        local-data: "proxy.yusukew62.net.     IN A 192.168.1.62"
-+        local-data: "kibana.yusukew62.net.    IN A 192.168.1.63"
++        local-data: "postfix01.yusukew62.net.   IN A 192.168.1.52"
++        local-data: "build01.yusukew62.net.     IN A 192.168.1.61"
++        local-data: "proxy01.yusukew62.net.     IN A 192.168.1.62"
++        local-data: "kibana01.yusukew62.net.    IN A 192.168.1.63"
 +        local-data: "test2.yusukew62.net.     IN A 192.168.1.64"
-+        local-data: "phpipam.yusukew62.net.   IN A 192.168.1.65"
++        local-data: "phpipam01.yusukew62.net.   IN A 192.168.1.65"
 +        local-data: "zabbix2.yusukew62.net.   IN A 192.168.1.66"
 +
-+        local-data-ptr: "192.168.1.16 openstack.yusukew62.net."
-+        local-data-ptr: "192.168.1.17 ns-in.yusukew62.net."
-+        local-data-ptr: "192.168.1.18 ns-out.yusukew62.net."
-+        local-data-ptr: "192.168.1.19 ns-cache.yusukew62.net."
-+        local-data-ptr: "192.168.1.20 ns-cache2.yusukew62.net."
-+        local-data-ptr: "192.168.1.21 ldap.yusukew62.net."
-+        local-data-ptr: "192.168.1.22 ldap2.yusukew62.net."
++        local-data-ptr: "192.168.1.16 openstack01.yusukew62.net."
++        local-data-ptr: "192.168.1.17 ns-in01.yusukew62.net."
++        local-data-ptr: "192.168.1.18 ns-in02.yusukew62.net."
++        local-data-ptr: "192.168.1.19 ns-out01.yusukew62.net."
++        local-data-ptr: "192.168.1.20 unbound01.yusukew62.net."
++        local-data-ptr: "192.168.1.21 ldap01.yusukew62.net."
++        local-data-ptr: "192.168.1.22 ldap02.yusukew62.net."
 +        local-data-ptr: "192.168.1.23 docker2.yusukew62.net."
 +        local-data-ptr: "192.168.1.29 zabbix.yusukew62.net."
-+        local-data-ptr: "192.168.1.31 redmine.yusukew62.net."
++        local-data-ptr: "192.168.1.30 unbound02.yusukew62.net."
++        local-data-ptr: "192.168.1.31 redmine01.yusukew62.net."
 +        local-data-ptr: "192.168.1.34 docker.yusukew62.net."
-+        local-data-ptr: "192.168.1.48 jenkins.yusukew62.net."
++        local-data-ptr: "192.168.1.36 dhcp01.yusukew62.net."
++        local-data-ptr: "192.168.1.38 vyos01.yusukew62.net."
++        local-data-ptr: "192.168.1.39 samba01.yusukew62.net."
++        local-data-ptr: "192.168.1.48 jenkins01.yusukew62.net."
++        local-data-ptr: "192.168.1.49 samba02.yusukew62.net."
 +        local-data-ptr: "192.168.1.51 zabbix3.yusukew62.net."
-+        local-data-ptr: "192.168.1.52 postfix.yusukew62.net."
-+        local-data-ptr: "192.168.1.61 build.yusukew62.net."
-+        local-data-ptr: "192.168.1.62 proxy.yusukew62.net."
-+        local-data-ptr: "192.168.1.63 kibana.yusukew62.net."
++        local-data-ptr: "192.168.1.52 postfix01.yusukew62.net."
++        local-data-ptr: "192.168.1.61 build01.yusukew62.net."
++        local-data-ptr: "192.168.1.62 proxy01.yusukew62.net."
++        local-data-ptr: "192.168.1.63 kibana01.yusukew62.net."
 +        local-data-ptr: "192.168.1.64 test2.yusukew62.net."
-+        local-data-ptr: "192.168.1.65 phpipam.yusukew62.net."
++        local-data-ptr: "192.168.1.65 phpipam01.yusukew62.net."
 +        local-data-ptr: "192.168.1.66 zabbix2.yusukew62.net."
 +
 
@@ -102,16 +112,7 @@ unbound.confの設定
 +forward-zone:
 +       name: "."
 +       forward-addr: 8.8.8.8
-```
-
-特定ドメインをフォワードする場合は forward-zoneに設定を記載する  
-例） yusukew62.netドメインは 192.168.1.17のDNSサーバで訊く  
-この場合、正引き・逆引きともに "yusukew62.net" の設定はコメントアウトしておくこと  
-
-```bash
-forward-zone:
-       name: "yusukew62.net"
-       forward-addr: 192.168.1.17
++       forward-addr: 8.8.4.4
 ```
 
 iptablesの設定
@@ -141,6 +142,158 @@ unboundの再起動
 
 ```
 # service unbound start
+```
+
+## フォワード設定
+
+特定ドメインをフォワードする場合は forward-zoneに設定を記載する  
+yusukew62.netはUnboundで定義し、Unbound(192.168.1.20)へ訊きに行く  
+yusukew62.comはfoward先のBINDで定義し、BIND(192.168.1.17)へ訊きに行く  
+
+```diff
+@@ -556,3 +613,11 @@
+ # You can now also dynamically create and delete forward-zone's using
+ # unbound-control forward_add domain.com 1.2.3.4 5.6.7.8
+ # unbound-control forward_remove domain.com 1.2.3.4 5.6.7.8
++forward-zone:
++       name: "yusukew62.com"
++       forward-addr: 192.168.1.17
++
++forward-zone:
++       name: "."
++       forward-addr: 8.8.8.8
++       forward-addr: 8.8.4.4
+```
+
+Unbound(192.168.1.20)で定義している内部向けDNSの動作確認
+
+```bash
+# nslookup proxy01.yusukew62.net
+Server:         192.168.1.20
+Address:        192.168.1.20#53
+
+Name:   proxy01.yusukew62.net
+Address: 192.168.1.62
+```
+
+foward先BIND(192.168.1.17)の動作確認
+
+```bash
+# nslookup proxy01.yusukew62.com
+Server:         192.168.1.20
+Address:        192.168.1.20#53
+
+Non-authoritative answer:
+Name:   proxy01.yusukew62.com
+Address: 192.168.2.62
+```
+
+BINDには以下の通り設定して実験した
+
+```bash
+# ls -l /var/named/chroot/var/named/
+合計 20
+-rw-r--r--. 1 root root 1324  2月 21 08:31 2017 1.168.192.in-addr.arpa.db
+-rw-r--r--. 1 root root 1324  2月 21 08:31 2017 2.168.192.in-addr.arpa.db
+-rw-r--r--. 1 root root 1707  2月  7 07:01 2017 named.ca
+-rw-r--r--. 1 root root 1334  2月 21 08:30 2017 yusukew62.com.db
+-rw-r--r--. 1 root root 1334  2月 21 08:30 2017 yusukew62.net.db
+```
+
+```bash
+# head -n20 1.168.192.in-addr.arpa.db
+$TTL    86400
+@       IN      SOA     yusukew62.net.  root.yusukew62.net.(
+                                      2017022023 ; Serial
+                                      28800      ; Refresh
+                                      14400      ; Retry
+                                      3600000    ; Expire
+                                      86400 )    ; Minimum
+;
+                IN      NS      yusukew62.net.
+;
+2               IN      PTR     yusukew62.net.
+;
+16              IN      PTR     openstack01.yusukew62.net.
+17              IN      PTR     ns-in01.yusukew62.net.
+18              IN      PTR     ns-in02.yusukew62.net.
+19              IN      PTR     ns-out01.yusukew62.net.
+20              IN      PTR     unbound01.yusukew62.net.
+21              IN      PTR     ldap01.yusukew62.net.
+22              IN      PTR     ldap02.yusukew62.net.
+23              IN      PTR     docker2.yusukew62.net.
+```
+
+```bash
+# head -n20 2.168.192.in-addr.arpa.db
+$TTL    86400
+@       IN      SOA     yusukew62.com.  root.yusukew62.com.(
+                                      2017022023 ; Serial
+                                      28800      ; Refresh
+                                      14400      ; Retry
+                                      3600000    ; Expire
+                                      86400 )    ; Minimum
+;
+                IN      NS      yusukew62.com.
+;
+2               IN      PTR     yusukew62.com.
+;
+16              IN      PTR     openstack01.yusukew62.com.
+17              IN      PTR     ns-in01.yusukew62.com.
+18              IN      PTR     ns-in02.yusukew62.com.
+19              IN      PTR     ns-out01.yusukew62.com.
+20              IN      PTR     unbound01.yusukew62.com.
+21              IN      PTR     ldap01.yusukew62.com.
+22              IN      PTR     ldap02.yusukew62.com.
+23              IN      PTR     docker2.yusukew62.com.
+```
+
+```bash
+# head -n20 yusukew62.net.db
+$TTL            86400
+@               IN      SOA     yusukew62.net.  root.yusukew62.net.(
+                                              2017022023 ; Serial
+                                              28800      ; Refresh
+                                              14400      ; Retry
+                                              3600000    ; Expire
+                                              86400 )    ; Minimum
+                IN NS    yusukew62.net.
+                IN MX 10 mail.yusukew62.net.
+@               IN A     192.168.1.17
+www             IN A     192.168.1.17
+ftp             IN A     192.168.1.17
+mail            IN A     192.168.1.17
+openstack01     IN A     192.168.1.16
+ns-in01         IN A     192.168.1.17
+ns-in02         IN A     192.168.1.18
+ns-out01        IN A     192.168.1.19
+unbound01       IN A     192.168.1.20
+ldap01          IN A     192.168.1.21
+ldap02          IN A     192.168.1.22
+```
+
+```bash
+# head -n20 yusukew62.com.db
+$TTL            86400
+@               IN      SOA     yusukew62.com.  root.yusukew62.com.(
+                                              2017022023 ; Serial
+                                              28800      ; Refresh
+                                              14400      ; Retry
+                                              3600000    ; Expire
+                                              86400 )    ; Minimum
+                IN NS    yusukew62.com.
+                IN MX 10 mail.yusukew62.com.
+@               IN A     192.168.2.17
+www             IN A     192.168.2.17
+ftp             IN A     192.168.2.17
+mail            IN A     192.168.2.17
+openstack01     IN A     192.168.2.16
+ns-in01         IN A     192.168.2.17
+ns-in02         IN A     192.168.2.18
+ns-out01        IN A     192.168.2.19
+unbound01       IN A     192.168.2.20
+ldap01          IN A     192.168.2.21
+ldap02          IN A     192.168.2.22
 ```
 
 ## ldns rpmパッケージ作成
