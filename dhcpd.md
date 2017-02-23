@@ -1,6 +1,6 @@
 # dhcpd
 
-## 導入手順
+## dhcpサーバ設定
 
 dhcpサーバのインストール
 
@@ -14,6 +14,7 @@ dhcpd.confのサンプルコンフィグファイルをコピー
 # cp -p /usr/share/doc/dhcp-4.1.1/dhcpd.conf.sample /etc/dhcp/
 ```
 
+172.16.1.x/24のネットワーク帯をDHCPで払い出すようにする
 
 ```diff
 # diff -wu dhcpd.conf.org dhcpd.conf
@@ -30,7 +31,17 @@ dhcpd.confのサンプルコンフィグファイルをコピー
 +}
 ```
 
-インタフェース設定ファイルの記述
+サービス起動、chkconfig設定
+
+```bash
+# service dhcpd start
+# chkconfig dhcp on
+```
+
+## dhcpクライアント設定
+
+インタフェース設定ファイルの記述  
+eth1のインタフェースにDHCPでアドレスを割り当てる
 
 ```bash
 # cat /etc/sysconfig/network-scripts/ifcfg-eth1
@@ -40,11 +51,15 @@ ONBOOT=yes
 BOOTPROTO=dhcp
 ```
 
+eth1のインタフェースを立ち上げる
+
 ```bash
 # ifup eth1
 
 eth1 のIP情報を検出中... 完了。
 ```
+
+eth1の情報を確認
 
 ```bash
 # ifconfig eth1
@@ -57,4 +72,25 @@ eth1      Link encap:Ethernet  HWaddr 00:0C:29:79:90:9F
           TX packets:11 errors:0 dropped:0 overruns:0 carrier:0
           collisions:0 txqueuelen:1000
           RX bytes:1838 (1.7 KiB)  TX bytes:1354 (1.3 KiB)
+
+# ethtool eth1
+Settings for eth1:
+        Supported ports: [ TP ]
+        Supported link modes:   1000baseT/Full
+                                10000baseT/Full
+        Supported pause frame use: No
+        Supports auto-negotiation: No
+        Advertised link modes:  Not reported
+        Advertised pause frame use: No
+        Advertised auto-negotiation: No
+        Speed: 10000Mb/s
+        Duplex: Full
+        Port: Twisted Pair
+        PHYAD: 0
+        Transceiver: internal
+        Auto-negotiation: off
+        MDI-X: Unknown
+        Supports Wake-on: uag
+        Wake-on: d
+        Link detected: yes
 ```
