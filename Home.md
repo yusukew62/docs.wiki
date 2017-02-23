@@ -18,7 +18,7 @@ Note to self
 
 ### Languages
 
-[[Perl]]
+[[C]], [[Perl]]
 
 ### Frameworks
 
