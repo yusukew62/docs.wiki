@@ -99,6 +99,36 @@ Settings for eth1:
 
 ### サーバログ
 
+DHCPリース情報  
+dhcpd.leasesにリース情報が記載されている  
+
+```bash
+# cat /var/lib/dhcpd/dhcpd.leases
+# The format of this file is documented in the dhcpd.leases(5) manual page.
+# This lease file was written by isc-dhcp-4.1.1-P1
+
+server-duid "\000\001\000\001 A\310Q\000\014)V\257\344";
+
+lease 172.16.1.4 {
+  starts 4 2017/02/23 16:29:27;
+  ends 5 2017/02/24 04:29:27;
+  cltt 4 2017/02/23 16:29:27;
+  binding state active;
+  next binding state free;
+  hardware ethernet 00:0c:29:79:90:9f;
+  client-hostname "test2";
+}
+lease 172.16.1.4 {
+  starts 4 2017/02/23 16:29:27;
+  ends 5 2017/02/24 04:29:27;
+  cltt 4 2017/02/23 16:29:27;
+  binding state active;
+  next binding state free;
+  hardware ethernet 00:0c:29:79:90:9f;
+  client-hostname "test2";
+}
+```
+
 DHCPクライアントへのIPアドレス払い出しログ
 
 ```bash
