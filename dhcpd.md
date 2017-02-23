@@ -14,7 +14,8 @@ dhcpd.confのサンプルコンフィグファイルをコピー
 # cp -p /usr/share/doc/dhcp-4.1.1/dhcpd.conf.sample /etc/dhcp/
 ```
 
-172.16.1.x/24のネットワーク帯をDHCPで払い出すようにする
+172.16.1.x/24のネットワーク帯をDHCPで払い出すようにする  
+00:0C:29:79:90:9FのNICには固定で172.16.1.30を払い出す
 
 ```diff
 # diff -wu dhcpd.conf.org dhcpd.conf
@@ -31,10 +32,10 @@ dhcpd.confのサンプルコンフィグファイルをコピー
 +    option routers 172.16.1.1;
 +    option domain-name-servers 172.16.1.1;
 +
-+    host test2 {
++    host test {
 +        hardware ethernet 00:0C:29:79:90:9F;
 +        fixed-address 172.16.1.30;
-+        option host-name "test2";
++        option host-name "test";
 +    }
 +}
 ```
