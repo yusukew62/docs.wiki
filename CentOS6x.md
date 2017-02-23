@@ -8,7 +8,8 @@ hostnameの設定
 HOSTNAME=<ホスト名を指定>
 ```
 
-NICの設定
+NICの設定(static)
+
 ```bash
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0
 DEVICE=eth0
@@ -16,6 +17,18 @@ TYPE=Ethernet
 ONBOOT=yes
 IPADDR=<IPアドレスを指定>
 GATEWAY=192.168.1.1
+DEFROUTE=<優先するNICを"yes"、それ以外は"no">
+```
+
+NICの設定(dhcp)
+
+```bash
+# vi /etc/sysconfig/network-scripts/ifcfg-eth1
+DEVICE=eth1
+TYPE=Ethernet
+ONBOOT=yes
+BOOTPROTO=dhcp
+DEFROUTE=<優先するNICを"yes"、それ以外は"no">
 ```
 
 DNS設定
