@@ -171,3 +171,10 @@ Feb 24 01:29:27 test2 dhclient[65429]: bound to 172.16.1.4 -- renewal in 19069 s
 Feb 24 03:19:29 test2 dhclient[66083]: DHCPREQUEST on eth1 to 172.16.1.3 port 67 (xid=0x6c193061)
 Feb 24 03:19:29 test2 dhclient[66083]: DHCPACK from 172.16.1.3 (xid=0x6c193061)
 ```
+
+## 参考
+
+* [dhcpd](https://linuxjm.osdn.jp/html/dhcp2/man8/dhcpd.8.html)
+* [dhcpd.conf](https://linuxjm.osdn.jp/html/dhcp2/man5/dhcpd.conf.5.html)
+* [dhcp-options](https://linuxjm.osdn.jp/html/dhcp2/man5/dhcp-options.5.html)
+* [dhcpd.leases](https://linuxjm.osdn.jp/html/dhcp2/man5/dhcpd.leases.5.html)
