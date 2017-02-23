@@ -141,6 +141,14 @@ Feb 24 01:29:27 dhcp01 dhcpd: DHCPREQUEST for 172.16.1.4 (172.16.1.3) from 00:0c
 Feb 24 01:29:27 dhcp01 dhcpd: DHCPACK on 172.16.1.4 to 00:0c:29:79:90:9f (test2) via eth0
 ```
 
+リース期間延長のレスポンス
+
+```bash
+# cat /var/log/messages
+Feb 24 03:19:30 dhcp01 dhcpd: DHCPREQUEST for 172.16.1.4 from 00:0c:29:79:90:9f (test2) via eth1
+Feb 24 03:19:30 dhcp01 dhcpd: DHCPACK on 172.16.1.4 to 00:0c:29:79:90:9f (test2) via eth1
+```
+
 ### クライアントログ
 
 DHCPサーバへのIPアドレス払い出し依頼ログ
@@ -154,4 +162,12 @@ Feb 24 01:29:25 test2 dhclient[65429]: DHCPNAK from 192.168.1.1 (xid=0x1711051c)
 Feb 24 01:29:25 test2 dhclient[65429]: DHCPACK from 172.16.1.3 (xid=0x1711051c)
 Feb 24 01:29:27 test2 NET[65474]: /sbin/dhclient-script : updated /etc/resolv.conf
 Feb 24 01:29:27 test2 dhclient[65429]: bound to 172.16.1.4 -- renewal in 19069 seconds.
+```
+
+リース期間延長のリクエスト
+
+```bash
+# cat /var/log/messages
+Feb 24 03:19:29 test2 dhclient[66083]: DHCPREQUEST on eth1 to 172.16.1.3 port 67 (xid=0x6c193061)
+Feb 24 03:19:29 test2 dhclient[66083]: DHCPACK from 172.16.1.3 (xid=0x6c193061)
 ```
