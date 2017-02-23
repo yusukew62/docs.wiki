@@ -62,7 +62,7 @@ Press enter to see a dump of your service definitions
         browseable = No
 ```
 
--vで詳細確認を行う
+-vでデフォルトのパラメータを含めた詳細表示を行う
 
 ```bash
 # testparm -v
