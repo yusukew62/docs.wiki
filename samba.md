@@ -62,6 +62,111 @@ Press enter to see a dump of your service definitions
         browseable = No
 ```
 
+共有用フォルダ"share"の設定
+
+```diff
+# diff -wu smb.conf.org smb.conf
+--- smb.conf.org        2016-08-24 03:58:38.000000000 +0900
++++ smb.conf    2017-02-24 08:24:32.208742544 +0900
+@@ -71,13 +71,16 @@
+ # Hosts Allow/Hosts Deny lets you restrict who can connect, and you can
+ # specifiy it as a per share option as well
+ #
+-       workgroup = MYGROUP
++;       workgroup = MYGROUP
++       workgroup = WORKGROUP
+        server string = Samba Server Version %v
+
+ ;      netbios name = MYSERVER
+
+ ;      interfaces = lo eth0 192.168.12.2/24 192.168.13.2/24
++       interfaces = lo eth0
+ ;      hosts allow = 127. 192.168.12. 192.168.13.
++       hosts allow = 127. 192.168.1.
+
+ # --------------------------- Logging Options -----------------------------
+ #
+@@ -286,3 +289,13 @@
+ ;      writable = yes
+ ;      printable = no
+ ;      write list = +staff
++
++[share]
++        comment = Share
++        path = /home/common
++        security = share
++        user = common
++        only user = yes
++        map to guest = Bad user
++        guest ok = yes
++        guest only = yes
+```
+
+共有ユーザ用のcommonユーザを作成
+
+```bash
+# useradd common
+# ls /home/common
+# pdbedit -a common
+new password:
+retype new password:
+Unix username:        common
+NT username:
+Account Flags:        [U          ]
+User SID:             S-1-5-21-2608082048-2068348215-1402104619-1000
+Primary Group SID:    S-1-5-21-2608082048-2068348215-1402104619-513
+Full Name:
+Home Directory:       \\samba01\common
+HomeDir Drive:
+Logon Script:
+Profile Path:         \\samba01\common\profile
+Domain:               SAMBA01
+Account desc:
+Workstations:
+Munged dial:
+Logon time:           0
+Logoff time:          木, 07  2月 2036 00:06:39 JST
+Kickoff time:         木, 07  2月 2036 00:06:39 JST
+Password last set:    金, 24  2月 2017 08:28:53 JST
+Password can change:  金, 24  2月 2017 08:28:53 JST
+Password must change: never
+Last bad password   : 0
+Bad password count  : 0
+Logon hours         : FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+```
+
+## パケット
+
+### nmbd(137/udp)
+
+クライアント(Windows7)からネットワーク探査時のパケット  
+nmbd(137/udp)は名前解決とブラウジングを行う  
+
+```bash
+# tcpdump -i eth0 -nn port 137
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), capture size 65535 bytes
+07:51:15.857599 IP 192.168.1.8.137 > 192.168.1.255.137: NBT UDP PACKET(137): QUERY; REQUEST; BROADCAST
+07:51:15.922985 IP 192.168.1.39.137 > 192.168.1.3.64639: NBT UDP PACKET(137): QUERY; POSITIVE; RESPONSE; UNICAST
+07:51:16.620244 IP 192.168.1.8.137 > 192.168.1.255.137: NBT UDP PACKET(137): QUERY; REQUEST; BROADCAST
+07:51:17.384625 IP 192.168.1.8.137 > 192.168.1.255.137: NBT UDP PACKET(137): QUERY; REQUEST; BROADCAST
+```
+
+### nmbd(138/udp)
+
+```bash
+# tcpdump -i eth0 -nn port 138
+tcpdump: verbose output suppressed, use -v or -vv for full protocol decode
+listening on eth0, link-type EN10MB (Ethernet), capture size 65535 bytes
+07:57:57.487363 IP 192.168.1.8.138 > 192.168.1.255.138: NBT UDP PACKET(138)
+07:57:57.632389 IP 192.168.1.8.138 > 192.168.1.255.138: NBT UDP PACKET(138)
+07:57:58.245592 IP 192.168.1.8.138 > 192.168.1.255.138: NBT UDP PACKET(138)
+```
+
+## 参考
+
+## testparam -v
+
 -vでデフォルトのパラメータを含めた詳細表示を行う
 
 ```bash
