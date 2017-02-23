@@ -94,3 +94,9 @@ Settings for eth1:
         Wake-on: d
         Link detected: yes
 ```
+
+## ログ
+
+サーバログ
+
+クライアントログ
