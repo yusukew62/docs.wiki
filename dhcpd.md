@@ -97,6 +97,31 @@ Settings for eth1:
 
 ## ログ
 
-サーバログ
+### サーバログ
 
-クライアントログ
+DHCPクライアントへのIPアドレス払い出しログ
+
+```bash
+# cat /var/log/messages
+Feb 24 01:29:26 dhcp01 dhcpd: DHCPDISCOVER from 00:0c:29:79:90:9f via eth1
+Feb 24 01:29:27 dhcp01 dhcpd: DHCPOFFER on 172.16.1.4 to 00:0c:29:79:90:9f (test2) via eth1
+Feb 24 01:29:27 dhcp01 dhcpd: DHCPREQUEST for 172.16.1.4 (172.16.1.3) from 00:0c:29:79:90:9f (test2) via eth1
+Feb 24 01:29:27 dhcp01 dhcpd: DHCPACK on 172.16.1.4 to 00:0c:29:79:90:9f (test2) via eth1
+Feb 24 01:29:27 dhcp01 dhcpd: DHCPREQUEST for 172.16.1.4 (172.16.1.3) from 00:0c:29:79:90:9f (test2) via eth0
+Feb 24 01:29:27 dhcp01 dhcpd: DHCPACK on 172.16.1.4 to 00:0c:29:79:90:9f (test2) via eth0
+```
+
+### クライアントログ
+
+DHCPサーバへのIPアドレス払い出し依頼ログ
+
+```bash
+# cat /var/log/messages
+Feb 24 01:29:25 test2 dhclient[65429]: DHCPDISCOVER on eth1 to 255.255.255.255 port 67 interval 3 (xid=0x1711051c)
+Feb 24 01:29:25 test2 dhclient[65429]: DHCPOFFER from 172.16.1.3
+Feb 24 01:29:25 test2 dhclient[65429]: DHCPREQUEST on eth1 to 255.255.255.255 port 67 (xid=0x1711051c)
+Feb 24 01:29:25 test2 dhclient[65429]: DHCPNAK from 192.168.1.1 (xid=0x1711051c)
+Feb 24 01:29:25 test2 dhclient[65429]: DHCPACK from 172.16.1.3 (xid=0x1711051c)
+Feb 24 01:29:27 test2 NET[65474]: /sbin/dhclient-script : updated /etc/resolv.conf
+Feb 24 01:29:27 test2 dhclient[65429]: bound to 172.16.1.4 -- renewal in 19069 seconds.
+```
