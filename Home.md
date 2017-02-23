@@ -14,7 +14,7 @@ Note to self
 
 ### Middlewares
 
-[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[OpenStack]], [[OpenLDAP]]
+[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[OpenStack]], [[OpenLDAP]], [[samba]]
 
 ### Languages
 
