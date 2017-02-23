@@ -10,11 +10,11 @@ Note to self
 
 ### OSes
 
-[[CentOS6x]], [[CentOS7x]], [[Linux Kernel]], [[VyOS]], [[dhcpd]]
+[[CentOS6x]], [[CentOS7x]], [[Linux Kernel]], [[VyOS]]
 
 ### Middlewares
 
-[[BIND]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[OpenStack]], [[OpenLDAP]]
+[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[OpenStack]], [[OpenLDAP]]
 
 ### Languages
 
