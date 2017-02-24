@@ -1,6 +1,6 @@
-# samba
+# Samba
 
-## samba3
+## Samba3
 
 インストール
 
