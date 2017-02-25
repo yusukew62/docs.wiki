@@ -2,6 +2,29 @@
 
 ## C実践プログラミング
 
+**2章**
+
+* man は -k オプションでキーワード検索できる
+
+```bash
+# man -k <キーワード>
+```
+
+例としてlibpcapを含むmanページ一覧を表示
+
+```bash
+# man -k libpcap
+pcap-config          (1)  - write libpcap compiler and linker flags to standard output
+pcap_geterr          (3pcap)  - get or print libpcap error message text
+pcap_geterr [pcap_perror] (3pcap)  - get or print libpcap error message text
+pcap_lib_version     (3pcap)  - get the version information for libpcap
+pcap-linktype        (7)  - link-layer header types supported by libpcap
+pcap_perror          (3pcap)  - get or print libpcap error message text
+pcap_perror [pcap_geterr] (3pcap)  - get or print libpcap error message text
+pcap-savefile        (5)  - libpcap savefile format
+pcap-tstamp          (7)  - packet time stamps in libpcap
+```
+
 **5章**
 
 * Cには組み込みの文字列型は用意されていないため、文字列は文字配列として作り上げる
@@ -45,29 +68,4 @@ sqrtが呼べて平方根を求められた
 Enter x, y on pointA: 1 1
 Enter x, y on pointB: 2 2
 2.000000 1.414214
-```
-
-## ヘルプ
-
-### man
-
-キーワード検索
-
-```bash
-# man -k <キーワード>
-```
-
-例としてlibpcapを含むmanページ一覧を表示
-
-```bash
-# man -k libpcap
-pcap-config          (1)  - write libpcap compiler and linker flags to standard output
-pcap_geterr          (3pcap)  - get or print libpcap error message text
-pcap_geterr [pcap_perror] (3pcap)  - get or print libpcap error message text
-pcap_lib_version     (3pcap)  - get the version information for libpcap
-pcap-linktype        (7)  - link-layer header types supported by libpcap
-pcap_perror          (3pcap)  - get or print libpcap error message text
-pcap_perror [pcap_geterr] (3pcap)  - get or print libpcap error message text
-pcap-savefile        (5)  - libpcap savefile format
-pcap-tstamp          (7)  - packet time stamps in libpcap
 ```
