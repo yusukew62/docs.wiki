@@ -34,4 +34,4 @@ Note to self
 
 ### Others
 
-[[CentOS6x Minimal]], [[Lab]]
+[[CentOS6x Minimal]], [[Translation]], [[Lab]]
