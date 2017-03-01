@@ -43,8 +43,8 @@ slapd.confを修正する
 
 ```diff
 # diff /etc/openldap/slapd.conf.org /etc/openldap/slapd.conf
---- /etc/openldap/slapd.conf.org        2016-05-11 08:32:50.000000000 +0900
-+++ /etc/openldap/slapd.conf    2017-02-20 07:37:22.971556615 +0900
+--- slapd.conf.org      2016-05-11 08:32:50.000000000 +0900
++++ slapd.conf  2017-03-02 11:00:24.034991683 +0900
 @@ -63,9 +63,12 @@
  # dummy test certificate which you can generate by running
  # /usr/libexec/openldap/generate-server-cert.sh. Your client software may balk
@@ -112,6 +112,11 @@ slapd.confを修正する
 
  # The database directory MUST exist prior to running slapd AND
  # should only be accessible by the slapd and slap tools.
+@@ -138,3 +153,4 @@
+ #replica host=ldap-1.example.com:389 starttls=critical
+ #     bindmethod=sasl saslmech=GSSAPI
+ #     authcId=host/ldap-master.example.com@EXAMPLE.COM
++loglevel 192
 ```
 
 slaptestでslapd.confの構文チェックを行う
@@ -126,6 +131,26 @@ slapdの起動確認をする
 ```bash
 # service slapd start
 # chkconfig slapd on
+```
+
+## ログ設定
+
+syslogを通じてlocal4に出力される  
+出力先ログファイルを指定する
+
+```diff
+# diff -wu rsyslog.conf.org rsyslog.conf
+--- rsyslog.conf.org    2014-12-10 19:05:22.000000000 +0900
++++ rsyslog.conf        2017-03-02 11:01:12.160991417 +0900
+@@ -60,6 +60,8 @@
+ # Save boot messages also to boot.log
+ local7.*                                                /var/log/boot.log
+
++# Save ldap messages also to ldap.log
++local4.*                                                -/var/log/ldap.log
+
+ # ### begin forwarding rule ###
+ # The statement between the begin ... end define a SINGLE forwarding
 ```
 
 ## ベースLDIFの作成
@@ -454,7 +479,7 @@ authconfigの設定
 再起動して設定を反映
 
 ```bash
-# reboot
+# shutdown -r now
 ```
 
 SSH接続時のLDAP認証、ユーザ作成を確認
