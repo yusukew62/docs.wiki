@@ -17,7 +17,7 @@ source ブランチへ切り替え
 # make html
 ```
 
-gh-pagesにhtmlファイルが作成
+gh-pagesにhtmlファイルが作成  
 CNAMEファイルを作成
 
 ```bash
@@ -26,7 +26,7 @@ CNAMEファイルを作成
 blog.yusukew62.net
 ```
 
-ローカルリポジトリにコミット
+ローカルリポジトリにコミット  
 作成した記事をリモートリポジトリへpush
 
 ```bash
@@ -34,7 +34,7 @@ blog.yusukew62.net
 # git push -f gh-pages:master
 ```
 
-sourceブランチ内のファイルがrstファイルの原稿となる
+sourceブランチ内のファイルがrstファイルの原稿となる  
 原稿もリモートリポジトリのsouceブランチにpushする
 
 ```bash
