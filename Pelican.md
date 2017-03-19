@@ -17,8 +17,28 @@ source ブランチへ切り替え
 # make html
 ```
 
-gh-pagesにhtmlファイルが作成  
-CNAMEファイルを作成
+作成した記事をローカルリポジトリにpush
+
+```bash
+# git add .
+# git commit -m 'Added 20170313.rst'
+```
+
+sourceブランチ内のファイルがrstファイルの原稿となる  
+原稿もリモートリポジトリのsouceブランチにpushする
+
+```bash
+# git push -f origin source:source
+```
+
+gh-pagesにhtmlファイルを出力する
+
+```bash
+# ghp-import output
+```
+
+gh-pagesブランチへブランチ変更  
+CNAMEファイルが消えてしまうため再作成
 
 ```bash
 # git checkout gh-pages
@@ -31,14 +51,7 @@ blog.yusukew62.net
 
 ```bash
 # git commit -m'Added new post'
-# git push -f gh-pages:master
-```
-
-sourceブランチ内のファイルがrstファイルの原稿となる  
-原稿もリモートリポジトリのsouceブランチにpushする
-
-```bash
-# git push -f origin source:source
+# git push -f origin gh-pages:master
 ```
 
 ## 投稿した記事
