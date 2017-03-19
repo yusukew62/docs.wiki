@@ -16,6 +16,10 @@ Note to self
 
 [[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[ftp]], [[OpenStack]], [[OpenLDAP]], [[Samba]], [[Squid]]
 
+### Devices
+
+[[Catalyst]]
+
 ### Languages
 
 [[C]], [[Perl]]
