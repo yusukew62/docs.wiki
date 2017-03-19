@@ -20,4 +20,33 @@ ip default-gateway 192.168.1.1
 exit
 ```
 
-### 
+### telnetでリモート接続
+
+```text
+enable
+configure terminal
+hostname SW1
+line vty 0 4
+password <password>
+login
+exit
+enable password <password>
+exit
+```
+
+MacOSXのターミナルからtelnet接続
+
+```bash
+$ telnet 192.168.1.80
+Trying 192.168.1.80...
+Connected to 192.168.1.80.
+Escape character is '^]'.
+
+
+User Access Verification
+
+Password: Kerberos:     No default realm defined for Kerberos!
+
+Password:
+SW1>
+```
