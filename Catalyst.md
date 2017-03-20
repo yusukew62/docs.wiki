@@ -146,6 +146,11 @@ Enter configuration commands, one per line.  End with CNTL/Z.
 SW1(config)#interface fastEthernet 0/2
 SW1(config-if)#speed 100
 SW1(config-if)#duplex auto
+```
+
+設定を確認
+
+```
 SW1(config-if)#do show interface status
 
 Port      Name               Status       Vlan       Duplex  Speed Type
