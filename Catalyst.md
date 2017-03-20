@@ -102,3 +102,247 @@ Model number: WS-C2940-8TT-S
 System serial number: FHK0813Y10Q
 Configuration register is 0xF
 ```
+
+### running-configの確認
+
+```text
+SW1#show running-config 
+Building configuration...
+
+Current configuration : 820 bytes
+!
+version 12.1
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+no service password-encryption
+!
+hostname SW1
+!
+enable password password
+!
+username yusukew62 password 0 password
+ip subnet-zero
+!
+ip domain-name yusukew62.net
+!
+spanning-tree mode pvst
+no spanning-tree optimize bpdu transmission
+spanning-tree extend system-id
+!
+!
+!
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface GigabitEthernet0/1
+!
+interface Vlan1
+ ip address 192.168.1.80 255.255.255.0
+ no ip route-cache
+!
+ip default-gateway 192.168.1.1
+ip http server
+!
+line con 0
+line vty 0 4
+ password password
+ login
+line vty 5 15
+ login
+!
+!
+end
+```
+
+### startup-configの確認
+
+```text
+SW1#show startup-config
+Using 820 out of 32768 bytes
+!
+version 12.1
+no service pad
+service timestamps debug uptime
+service timestamps log uptime
+no service password-encryption
+!
+hostname SW1
+!
+enable password password
+!
+username yusukew62 password 0 password
+ip subnet-zero
+!
+ip domain-name yusukew62.net
+!
+spanning-tree mode pvst
+no spanning-tree optimize bpdu transmission
+spanning-tree extend system-id
+!
+!
+!
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/3
+!
+interface FastEthernet0/4
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface GigabitEthernet0/1
+!
+interface Vlan1
+ ip address 192.168.1.80 255.255.255.0
+ no ip route-cache
+!         
+ip default-gateway 192.168.1.1
+ip http server
+!
+line con 0
+line vty 0 4
+ password password
+ login
+line vty 5 15
+ login
+!
+!
+end
+```
+
+### 詳細なインタフェース情報の表示
+
+管理用インタフェース有効(VLAN1)
+BBルータに結線(FE0/1)
+PCに結線(FE0/2)
+結線なし(FE0/3)
+
+```text
+SW1#show interfaces 
+Vlan1 is up, line protocol is up 
+  Hardware is CPU Interface, address is 000f.8f5e.8c00 (bia 000f.8f5e.8c00)
+  Internet address is 192.168.1.80/24
+  MTU 1500 bytes, BW 1000000 Kbit, DLY 10 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:00:00, output never, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 2000 bits/sec, 4 packets/sec
+  5 minute output rate 1000 bits/sec, 3 packets/sec
+     63500 packets input, 17876494 bytes, 0 no buffer
+     Received 8887 broadcasts (0 IP multicast)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 438 ignored
+     85499 packets output, 4859408 bytes, 0 underruns
+     0 output errors, 4 interface resets
+     0 output buffer failures, 0 output buffers swapped out
+FastEthernet0/1 is up, line protocol is up (connected)
+  Hardware is Fast Ethernet, address is 000f.8f5e.8c01 (bia 000f.8f5e.8c01)
+  MTU 1500 bytes, BW 100000 Kbit, DLY 1000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 100Mb/s
+  input flow-control is unsupported output flow-control is unsupported 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input never, output 00:00:01, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 2000 bits/sec, 4 packets/sec
+  5 minute output rate 1000 bits/sec, 2 packets/sec
+     92383 packets input, 24585690 bytes, 0 no buffer
+     Received 64203 broadcasts (0 multicast)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog, 57256 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     75814 packets output, 10436391 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier, 0 PAUSE output
+     0 output buffer failures, 0 output buffers swapped out
+FastEthernet0/2 is up, line protocol is up (connected)
+  Hardware is Fast Ethernet, address is 000f.8f5e.8c02 (bia 000f.8f5e.8c02)
+  MTU 1500 bytes, BW 10000 Kbit, DLY 1000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, 10Mb/s
+  input flow-control is unsupported output flow-control is unsupported 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input never, output 00:00:00, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 1000 bits/sec, 2 packets/sec
+     29119 packets input, 7048081 bytes, 0 no buffer
+     Received 6384 broadcasts (0 multicast)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog, 4444 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     104871 packets output, 20791069 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier, 0 PAUSE output
+     0 output buffer failures, 0 output buffers swapped out
+FastEthernet0/3 is down, line protocol is down (notconnect)
+  Hardware is Fast Ethernet, address is 000f.8f5e.8c03 (bia 000f.8f5e.8c03)
+  MTU 1500 bytes, BW 10000 Kbit, DLY 1000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Auto-duplex, Auto-speed
+  input flow-control is unsupported output flow-control is unsupported 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input never, output 1d04h, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     1 packets input, 64 bytes, 0 no buffer
+     Received 0 broadcasts (0 multicast)
+     0 runts, 0 giants, 0 throttles
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 watchdog, 0 multicast, 0 pause input
+     0 input packets with dribble condition detected
+     1 packets output, 64 bytes, 0 underruns
+     0 output errors, 0 collisions, 2 interface resets
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier, 0 PAUSE output
+     0 output buffer failures, 0 output buffers swapped out
+ --More-- 
+```
