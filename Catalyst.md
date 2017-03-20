@@ -64,6 +64,58 @@ Building configuration...
 [OK]
 ```
 
+### スタティックMACアドレスの登録／削除
+
+スタティックMACアドレスの登録  
+MACアドレスはダミーで登録時間(YYYY.mmdd.HHMM)とした
+
+```text
+SW1#configure terminal 
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
+SW1(config)#exit
+```
+
+スタティックMACアドレスが登録されたことを確認
+
+```text
+SW1#show mac-address-table static 
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    000f.8f5e.8c00    STATIC      CPU
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0100.0cdd.dddd    STATIC      CPU
+   2    2017.0320.1750    STATIC      Fa0/3 
+Total Mac Addresses for this criterion: 5
+```
+
+スタティックMACアドレスの削除
+
+```text
+SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
+SW1(config)#exit
+```
+
+削除されたことを確認
+
+```text
+SW1#show mac-address-table static
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    000f.8f5e.8c00    STATIC      CPU
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0100.0cdd.dddd    STATIC      CPU
+Total Mac Addresses for this criterion: 4
+```
+
 ## 表示
 
 ### スイッチ本体情報の表示
@@ -233,7 +285,7 @@ line vty 5 15
 end
 ```
 
-### 詳細なインタフェース情報の表示
+### スイッチポートの詳細情報を表示
 
 * 管理用インタフェース有効(VLAN1)
 * BBルータに結線(FE0/1)
@@ -345,4 +397,60 @@ FastEthernet0/3 is down, line protocol is down (notconnect)
      0 lost carrier, 0 no carrier, 0 PAUSE output
      0 output buffer failures, 0 output buffers swapped out
  --More-- 
+```
+
+### スイッチポートの要約情報の表示
+
+```text
+SW1#show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
+Fa0/2                        connected    1          a-full   a-10 10/100BaseTX
+Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
+Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+SW1#
+```
+
+### MACアドレステーブルの表示
+
+```text
+SW1#show mac-address-table 
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    000f.8f5e.8c00    STATIC      CPU
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0100.0cdd.dddd    STATIC      CPU
+   1    000c.294a.3754    DYNAMIC     Fa0/1
+   1    000c.2979.9095    DYNAMIC     Fa0/1
+   1    000c.2979.909f    DYNAMIC     Fa0/1
+   1    000c.298d.fc0e    DYNAMIC     Fa0/1
+   1    0012.e270.d2a0    DYNAMIC     Fa0/1
+   1    0025.3672.d877    DYNAMIC     Fa0/1
+   1    0050.5684.43ba    DYNAMIC     Fa0/1
+   1    1008.c1f0.575c    DYNAMIC     Fa0/1
+   1    5855.caf8.2acf    DYNAMIC     Fa0/1
+   1    901b.0e04.7a64    DYNAMIC     Fa0/1
+   1    c0cc.f8a7.595b    DYNAMIC     Fa0/1
+   1    e49a.791b.4f14    DYNAMIC     Fa0/1
+Total Mac Addresses for this criterion: 16
+```
+
+### MACアドレステーブルのエージングタイム
+
+```text
+SW1#show mac-address-table aging-time 
+Vlan    Aging Time
+----    ----------
+   1     300
+   2     300
 ```
