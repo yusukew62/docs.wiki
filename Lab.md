@@ -34,3 +34,5 @@
 | 192.168.1.64 | Test        | test2     | CentOS 6 | -       |
 | 192.168.1.65 | IPAM        | phpipam01 | CentOS 6 | -       |
 | 192.168.1.66 | Zabbix      | zabbix2   | CentOS 6 | -       |
+| 192.168.1.80 | L2 Switch   | SW1       | IOS 12.1 | C2940   |
+| 192.168.1.xx | L3 Switch   | xx        | IOS xx.x | C3560   |
