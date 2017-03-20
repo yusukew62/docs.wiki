@@ -165,6 +165,48 @@ Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
 Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
 ```
 
+### Auto MDI/MDIXの設定
+
+設定前の確認
+
+```text
+SW1(config-if)#do show interface status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
+Fa0/2                        connected    1          a-full    100 10/100BaseTX
+Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
+Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+```
+
+Auto MDIXを設定
+
+```text
+SW1(config-if)#mdix auto
+```
+
+設定後の確認
+
+```text
+SW1(config-if)#do show interface status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
+Fa0/2                        connected    1          a-full    100 10/100BaseTX
+Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
+Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+```
+
 ## 表示
 
 ### スイッチ本体情報の表示
