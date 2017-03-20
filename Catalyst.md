@@ -116,6 +116,50 @@ Vlan    Mac Address       Type        Ports
 Total Mac Addresses for this criterion: 4
 ```
 
+### 二重モードと速度の設定
+
+設定変更前の確認
+
+```text
+SW1#show interfaces status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
+Fa0/2                        connected    1          a-full   a-10 10/100BaseTX
+Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
+Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+```
+
+Fa0/2の設定を変更する  
+speed を 100Mbps  
+duplex を auto
+
+```text
+SW1#enable
+SW1#configure terminal 
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#interface fastEthernet 0/2
+SW1(config-if)#speed 100
+SW1(config-if)#duplex auto
+SW1(config-if)#do show interface status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
+Fa0/2                        notconnect   1            auto    100 10/100BaseTX
+Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
+Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
+Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+```
+
 ## 表示
 
 ### スイッチ本体情報の表示
