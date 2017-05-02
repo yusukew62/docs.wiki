@@ -29,10 +29,13 @@ Webブラウザで以下へアクセス
 127.0.0.1:8080
 ```
 
-作成した記事をローカルリポジトリにpush
+作成した記事をローカルリポジトリにpush  
+sourceリポジトリは主にrstファイルのみ管理するため、htmlやpycファイルは管理対象外とする
 
 ```bash
-# git add .
+# git add content/20170313.rst
+# git rm --cached __pycache__/pelicanconf.cpython-35.pyc
+# git rm --cached -r output/
 # git commit -m 'Added 20170313.rst'
 ```
 
