@@ -493,6 +493,49 @@ $ id yusukew62
 uid=1001(yusukew62) gid=1001(yusukew62group) 所属グループ=1001(yusukew62group)
 ```
 
+## SASL認証
+
+SASLの起動
+
+```bash
+# service saslauthd start
+```
+
+SASLの利用可能な認証方法を調べる
+
+```bash
+# saslauthd -v
+saslauthd 2.1.23
+authentication mechanisms: getpwent kerberos5 pam rimap shadow ldap  
+```
+
+自動起動を有効にする
+
+```bash
+# chkconfig saslauthd on
+```
+
+SASL認証ユーザを追加する  
+レルム(SASLのグループの役割)を yusukew62.net、ユーザ名を yusukew62 として作成
+
+```bash
+# saslpasswd2 -u yusukew62.net yusukew62
+```
+
+SASL認証ユーザを確認  
+ユーザ名@レルムの形式で誤りがないか確認
+
+```bash
+# sasldblistusers2
+yusukew62@yusukew62.net: userPassword
+```
+
+SASLの変更を有効にする
+
+```bash
+# service saslauthd restart
+```
+
 ## phpldapadmin
 
 epelリポジトリが有効の状態でyumからインストール
