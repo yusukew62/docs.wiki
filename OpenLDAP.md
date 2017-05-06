@@ -833,7 +833,7 @@ ldap       1977      1  0 18:21 ?        00:00:00 /usr/sbin/slapd -h  ldap:/// l
 
 マスターをプロバイダ、スレーブをコンシューマという  
 
-プロバイダ側の設定
+#### プロバイダ側の設定
 
 cn=module,cn=configというエントリを作成し読み込むモジュールを定義する
 
@@ -854,9 +854,57 @@ ldap_add: Invalid syntax (21)
         additional info: objectClass: value #1 invalid per syntax
 ```
 
-コンシューマ側の設定
+#### コンシューマ側の設定
 
+プロバイダLDAPサーバと同様の設定をしておく（LDIFのインポートは不要）  
+以下は何も入れていないため空の状態
 
+```bash
+# ldapsearch -x -W -D 'cn=Manager,dc=yusukew62,dc=net' -b 'dc=yusukew62,dc=net'
+Enter LDAP Password:
+# extended LDIF
+#
+# LDAPv3
+# base <dc=yusukew62,dc=net> with scope subtree
+# filter: (objectclass=*)
+# requesting: ALL
+#
+
+# search result
+search: 2
+result: 32 No such object
+
+# numResponses: 1
+```
+
+プロバイダへの接続方法、同期方法、複製するデータに関する設定を行う  
+設定用のLDIFファイル
+
+```bash
+# cat syncrepl.ldif
+dn: olcDatabase={2}bdb,cn=config
+changetype: modify
+add: olcSyncRepl
+olcSyncRepl: rid=001
+  provider=ldap://ldap01.yusukew62.net/
+  bindmethod=simple
+  binddn="cn=Manager,dc=yusukew62,dc=net"
+  credentials=password
+  type=refreshAndPersist
+  interval=00:00:05:00
+  searchbase="dc=yusukew62,dc=net"
+  scope=sub
+  retry="60 10 300 3"
+```
+
+ldapmodifyでエントリの更新
+
+```bash
+# ldapmodify -x -W -D 'cn=Manager,dc=yusukew62,dc=net' -f syncrepl.ldif
+Enter LDAP Password:
+modifying entry "olcDatabase={2}bdb,cn=config"
+ldap_modify: Insufficient access (50)
+```
 
 ## デバッグ
 
@@ -899,6 +947,23 @@ ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
 ```
 
 ## 参考
+
+### メモ
+
+各設定ファイルの違いのメモ
+
+|用途                       |パス                     |
+|:--------------------------|:-----------------------|
+|/etc/openldap/slapd.conf   |LDAPサーバーとしての設定ファイル|
+|/etc/openldap/ldap.conf    |ldapsearch を実行する際に -x のみを指定すると他に必要なパラメータはこのファイルから読みこまれる。
+|/etc/ldap.conf             |pam_ldap、nss_ldap から参照され、nsswitch.conf で 「ldap」 を設定すると、このファイルをみて処理される|
+|/etc/nsswitch.conf         |名前サービスの解決順序を設定するファイル|
+|/etc/nslcd.conf            |LDAPサーバーに問い合わせるデーモンの設定ファイル|
+|/etc/pam.d/system-auth-ac  |pamモジュールの設定       |
+|/etc/pam.d/password-auth-ac|pamモジュールの設定       |
+|/etc/pam_ldap.conf         |pamモジュールの設定       |
+
+### リンク集
 
 * [OpenLDAPで始めるディレクトリサーバ構築](http://www.atmarkit.co.jp/ait/articles/0807/17/news132.html)
 * [【LDAP環境構築:1】 openldap-servers インストールから起動まで](http://qiita.com/mykysyk@github/items/25e6adbfdb313afaf339)
