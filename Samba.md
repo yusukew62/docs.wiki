@@ -13,7 +13,6 @@ chkconfig smb、nmbをonにする
 ```bash
 # chkconfig smb on
 # chkconfig nmb on
-# chkconfig winbind on
 ```
 
 ### セキュリティ
