@@ -184,7 +184,7 @@ slaptestで/etc/openldap/slapd.d/を更新する
 
 ```bash
 # slaptest -f /etc/openldap/slapd.conf -F /etc/openldap/slapd.d/
-# ls -l slapd.d/
+# ls -l /etc/openldap/slapd.d/
 合計 8
 drwxr-x--- 3 ldap ldap 4096  5月  6 16:18 2017 cn=config
 -rw------- 1 ldap ldap 1090  5月  6 16:18 2017 cn=config.ldif
