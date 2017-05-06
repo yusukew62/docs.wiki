@@ -2,6 +2,49 @@
 
 ## インストールから起動まで
 
+### ソースからインストールする場合
+
+ソースからインストールする場合2.4系はBDBのバージョンアップが必要  
+Oracle社のサイトからBDBのソースをダウンロードしておく
+
+BDBのインストール
+
+```bash
+# mv /var/tmp/db-5.0.32.tar.gz /usr/local/src/
+# cd /usr/local/src
+# tar zxvf db-5.0.32.tar.gz
+# cd db-5.0.32/build_unix/
+# ../dist/configure
+# make
+# make install
+# export LD_LIBRARY_PATH=/usr/local/BerkeleyDB.5.0/lib
+```
+OpenLDAPのインストール  
+make instal前に make testでテストを実施できるが時間がかかるため割愛
+
+```bash
+# mv /var/tmp/openldap-2.4.44.tgz /usr/local/src/
+# cd /usr/local/src/
+# tar zxvf openldap-2.4.44.tgz
+# cd openldap-2.4.44
+# CPPFLAGS=-I/usr/local/BerkeleyDB.5.0/include LDFLAGS=-L/usr/local/BerkeleyDB.5.0/lib ./configure --prefix=/usr/local/src/openldap-2.4.44/
+# make depend
+# make
+# make install
+```
+
+インストールしたBDBが参照されているか確認  
+ldapユーザとldapグループを追加
+
+```bash
+# ldd /usr/local/src/openldap-2.4.44/libexec/slapd | grep Berkeley
+# id ldap
+# groupadd ldap
+# useradd -g ldap -s /bin/false ldap
+```
+
+### パッケージからインストールする場合
+
 必要なモジュールのインストール
 
 ```bash
@@ -805,6 +848,7 @@ ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
 
 ## 参考
 
+* [OpenLDAPで始めるディレクトリサーバ構築](http://www.atmarkit.co.jp/ait/articles/0807/17/news132.html)
 * [【LDAP環境構築:1】 openldap-servers インストールから起動まで](http://qiita.com/mykysyk@github/items/25e6adbfdb313afaf339)
 * [phpldapadmin](http://phpldapadmin.sourceforge.net/wiki/index.php/Config.php)
 * [そろそろLDAPにしてみないか？](http://gihyo.jp/admin/serial/01/ldap?start=20)
