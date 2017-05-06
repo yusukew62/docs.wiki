@@ -27,7 +27,16 @@ LDAP認証の設定を入れる
 ```diff
 # diff -wu httpd.conf.org httpd.conf
 --- httpd.conf.org      2016-12-13 18:27:11.000000000 +0900
-+++ httpd.conf  2017-03-02 08:56:00.077707723 +0900
++++ httpd.conf  2017-05-07 05:29:44.387808267 +0900
+@@ -273,7 +273,7 @@
+ # You will have to access it by its address anyway, and this will make
+ # redirections work in a sensible way.
+ #
+-#ServerName www.example.com:80
++ServerName www.yusukew62.net:80
+
+ #
+ # UseCanonicalName: Determines how Apache constructs self-referencing
 @@ -345,6 +345,13 @@
 
  </Directory>
@@ -36,7 +45,7 @@ LDAP認証の設定を入れる
 +    AuthType Basic
 +    AuthBasicProvider ldap
 +    AuthName "Require Auth"
-+    AuthLDAPURL ldap://192.168.1.22:389/dc=yusukew62,dc=net
++    AuthLDAPURL ldap://ldap01.yusukew62.net:389/dc=yusukew62,dc=net
 +    Require valid-user
 +</Directory>
  #
