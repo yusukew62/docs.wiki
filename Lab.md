@@ -26,7 +26,7 @@
 | 192.168.1.38 | VyOS        | vyos01    | VyOS     | -       |
 | 192.168.1.39 | Samba       | samba01   | CentOS 6 | -       |
 | 192.168.1.48 | Jenkins     | jenkins01 | CentOS 7 | -       |
-| 192.168.1.49 | Samba       | samba02   | CentOS 6 | -       |
+| 192.168.1.49 | Samba       | samba02   | CentOS 7 | -       |
 | 192.168.1.51 | Zabbix      | zabbix3   | CentOS 7 | -       |
 | 192.168.1.52 | Postfix     | postfix01 | CentOS 6 | -       |
 | 192.168.1.61 | Build       | build01   | CentOS 6 | -       |
