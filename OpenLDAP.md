@@ -37,7 +37,13 @@ make instal前に make testでテストを実施できるが時間がかかる�
 ldapユーザとldapグループを追加
 
 ```bash
-# ldd /usr/local/src/openldap-2.4.44/libexec/slapd | grep Berkeley
+# ldd /usr/local/src/openldap-2.4.44/libexec/slapd
+        linux-vdso.so.1 =>  (0x00007ffdb1b49000)
+        libdb-5.0.so => /usr/local/BerkeleyDB.5.0/lib/libdb-5.0.so (0x00007f2cfd9e4000)
+        libpthread.so.0 => /lib64/libpthread.so.0 (0x00007f2cfd7bf000)
+        libresolv.so.2 => /lib64/libresolv.so.2 (0x00007f2cfd5a5000)
+        libc.so.6 => /lib64/libc.so.6 (0x00007f2cfd211000)
+        /lib64/ld-linux-x86-64.so.2 (0x00007f2cfdd6d000)
 # id ldap
 # groupadd ldap
 # useradd -g ldap -s /bin/false ldap
