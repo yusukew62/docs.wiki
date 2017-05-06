@@ -51,7 +51,9 @@ ldapユーザとldapグループを追加
 # yum install openldap openldap-servers openldap-clients
 ```
 
-### インストール後から起動まで（パッケージからインストールの続き）
+## インストール後から起動まで
+
+### パッケージからインストールの続き
 
 不要な定義ファイルを削除する
 
