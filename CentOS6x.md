@@ -2,14 +2,17 @@
 
 ## 共通設定
 
-hostnameの設定
+### ホスト名
+
+ホスト名の設定
 ```bash
 # vi /etc/sysconfig/network
 HOSTNAME=<ホスト名を指定>
 ```
 
-NICの設定(static)
+### ネットワーク
 
+NICの設定(static)
 ```bash
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0
 DEVICE=eth0
@@ -21,7 +24,6 @@ DEFROUTE=<優先するNICを"yes"、それ以外は"no">
 ```
 
 NICの設定(dhcp)
-
 ```bash
 # vi /etc/sysconfig/network-scripts/ifcfg-eth1
 DEVICE=eth1
@@ -31,6 +33,8 @@ BOOTPROTO=dhcp
 DEFROUTE=<優先するNICを"yes"、それ以外は"no">
 ```
 
+### DNS
+
 DNS設定
 ```bash
 # vi /etc/resolv.conf
@@ -38,10 +42,14 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
+### パッケージ更新
+
 パッケージ更新
 ```bash
 # yum update
 ```
+
+### セキュリティ
 
 selinux無効化
 ```bash
@@ -50,6 +58,8 @@ selinux無効化
 SELINUX=disabledにする
 reboot
 ```
+
+### vmware-tools
 
 perlをインストール
 ```bash
@@ -63,6 +73,7 @@ OSからISOをマウント
 ```bash
 # mount /dev/cdrom /mnt/
 ```
+
 vmware-toolsのインストール
 ```bash
 # cp -pi /mnt/VMwareTools-10.0.0-3000743.tar.gz /var/tmp/
@@ -71,11 +82,13 @@ vmware-toolsのインストール
 # cd vmware-tools-distrib/
 # ./vmware-install.pl
 ```
+
 すべてEnterキーを押してよし  
 ISOをアンマウント
 ```bash
 # umount /dev/cdrom
 ```
+
 vSphere Client上でVMからISOをせ切断  
 vmtoolsdプロセスの起動を確認  
 ```bash
@@ -83,15 +96,18 @@ vmtoolsdプロセスの起動を確認
 root      1272     1  0 01:28 ?        00:00:02 /usr/sbin/vmtoolsd
 ```
 
-ntp
+### ntp
+
 ntpdインストール
 ```bash
 # yum install ntp
 ```
+
 時刻を一気に合わせる
 ```bash
 # ntpdate ntp.nict.jp
 ```
+
 ntpd.confを修正する
 ```diff
 # diff -wu /etc/ntp.conf.org /etc/ntp.conf
@@ -117,21 +133,27 @@ ntpd.confを修正する
  #broadcast 192.168.1.255 autokey       # broadcast server
  #broadcastclient                       # broadcast client
 ```
+
 ntpdサービス起動
 ```bash
 # service ntpd start
 ```
+
 chkconfig登録
 ```bash
 # chkconfig ntpd on
 ```
 
 ## 運用系設定
+
+### メール配送
+
 smtp relay
 postfix, mailコマンド等インストール
 ```bash
 # yum install postfix cyrus-sasl-plain mailx
 ```
+
 main.cfの設定
 ```diff
 # diff -wu /etc/postfix/main.cf.org /etc/postfix/main.cf
@@ -160,20 +182,24 @@ main.cfの設定
 +smtp_sasl_tls_security_options = noanonymous
 +smtp_use_tls = yes
 ```
+
 パスワード設定ファイルを作成
 ```bash
 # cat /etc/postfix/nifty_passwd
 [smtp.nifty.com]:587 メールアカウント名@nifty.com:パスワード
 ```
+
 パスワードファイルをBerkeley DB化
 ```bash
 # postmap /etc/postfix/nifty_passwd
 ```
+
 DBファイル確認
 ```bash
 # file /etc/postfix/nifty_passwd.db 
 /etc/postfix/nifty_passwd.db: Berkeley DB (Hash, version 9, native byte-order)
 ```
+
 DBファイル内確認
 ```bash
 # db_dump -p /etc/postfix/nifty_passwd.db 
@@ -187,29 +213,37 @@ HEADER=END
  メールアカウント名@nifty.com:パスワード\00
 DATA=END
 ```
+
 postfixを再起動
 ```bash
 # service postfix restart
 ```
+
 テストメールを送信
 ```bash
 # echo "This mail is test" | mail -s "test mail" -r メールアカウント名@nifty.com メールアカウント名@nifty.com
 ```
+
+### 監視
 
 zabbix-agent  
 リポジトリ登録
 ```bash
 # rpm -ivh http://repo.zabbix.com/zabbix/3.0/rhel/6/x86_64/zabbix-release-3.0-1.el6.noarch.rpm
 ```
+
 zabbix agentインストール
 ```bash
 # yum install zabbix-agent
 ```
+
 ※ 2.0リポジトリでzabbix-agentをインストール後、3.0リポジトリに入れ替えたが2.0を引きに行っていた  
 ※ 一度 vi /etc/yum.repo/zabbix の gpgを0で無効化した後、引きにいったら3.0が引けた、その後 gpgを1に戻しても問題なかった
+
 ```bash
 # cp -pi /etc/zabbix/zabbix_agent.conf /etc/zabbix/zabbix_agent.conf.org
 ```
+
 zabbix_agent.confの設定
 ```bash
 # vi /etc/zabbix/zabbix_agent.conf
@@ -219,20 +253,24 @@ ServerActive=<ZabbixサーバのIPアドレス>
 HostnameItem=system.hostname
 HostMetadataItem=system.uname
 ```
+
 サービス設定
 ```bash
 # chkconfig zabbix-agent on
 # service zabbix-agent start
 ```
+
 zabbix-agentのポート開放
 ```bash
 # vi /etc/sysconfig/iptables
 ```
+
 iptablesで1500の開放
 ```bash
 # vi /etc/sysconfig/iptables
 1500開放
 ```
+
 iptables再起動
 ```bash
 # service iptables restart
@@ -240,15 +278,20 @@ iptables再起動
 
 ## 開発系設定
 
-環境ツールのインストール
+### 環境ツール
+
+開発ツールのインストール
 ```bash
 # yum groupinstall "Development tools"
 ```
 
-rpmbuild環境の構築
+### rpmbuild
+
+rpmbuildのインストール
 ```bash
 # yum install rpmdevtools yum-utils
 ```
+
 rpmbuild用ディレクトリの作成(BUILD,RPMS,SOURCES,SPECS,SRPMS)
 ```bash
 # rpmdev-setuptree
@@ -262,11 +305,14 @@ rpmbuild用ディレクトリの作成(BUILD,RPMS,SOURCES,SPECS,SRPMS)
     └── SRPMS
 ```
 
+### yumリポジトリ
+
 yumリポジトリ用httpdサーバ、リポジトリ作成ツールのインストール
 ```bash
 # yum install createrepo
 # yum install httpd
 ```
+
 yumリポジトリ作成
 ```bash
 # cd /var/www/html
@@ -288,11 +334,13 @@ Sqlite DBs complete
     ├── f8606d9f21d61a8bf405af7144e16f6d7cb1202becb78ba5fea7d0f1cd06a0b2-filelists.sqlite.bz2
     └── repomd.xml
 ```
+
 iptablesとhttpdの設定を行い、反映させる（ここでは述べない）
 ```bash
 # service iptables reload
 # service httpd reload
 ```
+
 以下のURLへアクセス確認
 ```bash
 http://<IPアドレス>/repodata/
@@ -324,6 +372,7 @@ baseurl=http://vault.centos.org/6.8/extras/Source/
 gpgcheck=1
 gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-CentOS-6
 ```
+
 リポジトリが追加されたことを確認
 ```bash
 # yum repolist
@@ -340,6 +389,7 @@ extras-src                                    CentOS-6.8 - Extras - Source      
 updates                                       CentOS-6 - Updates                                            814
 updates-src                                   CentOS-6.8 - Updates - Source                                 143
 ```
+
 ソースRPMがダウンロードできることを確認
 ```bash
 # yumdownloader --source bind
