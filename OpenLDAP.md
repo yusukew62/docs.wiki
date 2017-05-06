@@ -957,11 +957,10 @@ ldap_sasl_bind(SIMPLE): Can't contact LDAP server (-1)
 |/etc/openldap/slapd.conf   |LDAPサーバーとしての設定ファイル|
 |/etc/openldap/ldap.conf    |ldapsearch を実行する際に -x のみを指定すると他に必要なパラメータはこのファイルから読みこまれる。
 |/etc/ldap.conf             |pam_ldap、nss_ldap から参照され、nsswitch.conf で 「ldap」 を設定すると、このファイルをみて処理される|
-|/etc/nsswitch.conf         |名前サービスの解決順序を設定するファイル|
+|/etc/nsswitch.conf         |名前サービス(NSS)の解決順序を設定するファイル。NSSからLDAPを参照するように設定する。|
+|/etc/pam_ldap.conf         |NSSが参照するLDAPサーバの設定を行う。接続先LDAPサーバなど。|
+|/etc/pam.d/system-auth-ac  |pamがLDAPサーバを参照するように設定する。|
 |/etc/nslcd.conf            |LDAPサーバーに問い合わせるデーモンの設定ファイル|
-|/etc/pam.d/system-auth-ac  |pamモジュールの設定       |
-|/etc/pam.d/password-auth-ac|pamモジュールの設定       |
-|/etc/pam_ldap.conf         |pamモジュールの設定       |
 
 ### リンク集
 
