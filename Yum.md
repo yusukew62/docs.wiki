@@ -162,6 +162,18 @@ gpgcheck=0
 # yum localinstall epel-release-6-8.noarch.rpm
 ```
 
+## リポジトリ優先度
+
+### yum-plugin-priorities
+
+yum-plugin-priorities でリポジトリに優先度をつけることが可能
+
+```bash
+# yum install yum-plugin-priorities
+```
+
+インストール後 /etc/yum.repo.d/ のリポジトリ定義に priorityパラメータを記載することで優先度がつけられる
+
 ## 参考
 
 * [GitHubに自作yumリポジトリを公開する方法](http://qiita.com/yusukew62/items/ceacdbed4ef4a91d275d)
