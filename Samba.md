@@ -1,8 +1,24 @@
 # Samba
 
+## Samba4
+
+### インストール
+
+```bash
+# yum install samba4 samba4-client
+```
+
+chkconfig smb、nmbをonにする
+
+```bash
+# chkconfig smb on
+# chkconfig nmb on
+# chkconfig winbind on
+```
+
 ## Samba3
 
-インストール
+### インストール
 
 ```bash
 # yum install samba samba-client
