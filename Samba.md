@@ -16,6 +16,27 @@ chkconfig smb、nmbをonにする
 # chkconfig winbind on
 ```
 
+### セキュリティ
+
+```diff
+# diff -wu iptables.org iptables
+--- iptables.org        2017-05-07 04:10:37.431999973 +0900
++++ iptables    2017-05-07 04:27:18.899165795 +0900
+@@ -8,6 +8,10 @@
+ -A INPUT -p icmp -j ACCEPT
+ -A INPUT -i lo -j ACCEPT
+ -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 137 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 138 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 139 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 445 -j ACCEPT
+ -A INPUT -j REJECT --reject-with icmp-host-prohibited
+ -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+ COMMIT
+```
+
+### 動作確認
+
 ## Samba3
 
 ### インストール
@@ -32,16 +53,26 @@ chkconfig smb、nmb、winbindをonにする
 # chkconfig winbind on
 ```
 
-chkconfig 確認
+### セキュリティ
 
-```bash
-# chkconfig --list smb
-smb             0:off   1:off   2:on    3:on    4:on    5:on    6:off
-# chkconfig --list nmb
-nmb             0:off   1:off   2:on    3:on    4:on    5:on    6:off
-# chkconfig --list winbind
-winbind         0:off   1:off   2:on    3:on    4:on    5:on    6:off
+```diff
+# diff -wu iptables.org iptables
+--- iptables.org        2017-05-07 04:10:37.431999973 +0900
++++ iptables    2017-05-07 04:27:18.899165795 +0900
+@@ -8,6 +8,10 @@
+ -A INPUT -p icmp -j ACCEPT
+ -A INPUT -i lo -j ACCEPT
+ -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 137 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 138 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 139 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 445 -j ACCEPT
+ -A INPUT -j REJECT --reject-with icmp-host-prohibited
+ -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+ COMMIT
 ```
+
+### 動作確認
 
 設定確認  
 testparamコマンドで smb.confの文法チェックを行う
