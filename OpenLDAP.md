@@ -82,14 +82,15 @@ Re-enter new password:
 DB_CONFIG と slapd.conf のサンプルをコピーする
 
 ```bash
-# cp -p  /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/
+# cp -p  /usr/share/openldap-servers/DB_CONFIG.example /var/lib/ldap/DB_CONFIG
 # cp -p /usr/share/openldap-servers/slapd.conf.obsolete /etc/openldap/slapd.conf
 ```
 
 パーミッションを ldap:ldapとする
 
 ```bash
-# chown -R ldap:ldap /var/lib/ldap/*
+# chown -R ldap:ldap /var/lib/ldap/
+# chown -R ldap:ldap /etc/openldap/
 ```
 
 slapd.confを修正する
@@ -177,6 +178,16 @@ slaptestでslapd.confの構文チェックを行う
 ```bash
 # slaptest -u -v -f /etc/openldap/slapd.conf
 config file testing succeeded
+```
+
+slaptestで/etc/openldap/slapd.d/を更新する
+
+```bash
+# slaptest -f /etc/openldap/slapd.conf -F /etc/openldap/slapd.d/
+# ls -l slapd.d/
+合計 8
+drwxr-x--- 3 ldap ldap 4096  5月  6 16:18 2017 cn=config
+-rw------- 1 ldap ldap 1090  5月  6 16:18 2017 cn=config.ldif
 ```
 
 slapdの起動確認をする
@@ -815,6 +826,37 @@ ldapsで接続可能か確認
 # ps -ef| grep -v grep | grep slapd
 ldap       1977      1  0 18:21 ?        00:00:00 /usr/sbin/slapd -h  ldap:/// ldaps:/// ldapi:/// -u ldap
 ```
+
+## レプリケーション
+
+### syncrepl
+
+マスターをプロバイダ、スレーブをコンシューマという  
+
+プロバイダ側の設定
+
+cn=module,cn=configというエントリを作成し読み込むモジュールを定義する
+
+```bash
+# ldapadd -x -W -H 'ldap://ldap01.yusukew62.net' -D 'cn=Manager,dc=yusukew62,dc=net' -f syncprov-module.ldif
+Enter LDAP Password:
+adding new entry "cn=module,cn=config"
+ldap_add: Insufficient access (50)
+```
+
+データベースの設定エントリの配下にプロバイダ設定用のエントリを追加
+
+```bash
+# ldapadd -x -W -H 'ldap://ldap01.yusukew62.net' -D 'cn=Manager,dc=yusukew62,dc=net' -f syncprov.ldif
+Enter LDAP Password:
+adding new entry "olcOverlay=syncprov,olcDatabase={2}bdb,cn=config"
+ldap_add: Invalid syntax (21)
+        additional info: objectClass: value #1 invalid per syntax
+```
+
+コンシューマ側の設定
+
+
 
 ## デバッグ
 
