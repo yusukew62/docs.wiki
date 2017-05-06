@@ -12,7 +12,6 @@
 | 192.168.1.20 | Cache DNS   | unbound01 | CentOS 6 | -       |
 | 192.168.1.21 | LDAP        | ldap01    | CentOS 6 | -       |
 | 192.168.1.22 | LDAP        | ldap02    | CentOS 6 | -       |
-| 192.168.1.23 | Docker      | docker2   | CentOS 7 | -       |
 | 192.168.1.24 | WinSv2012   | winsv2012 | Windows Server 2012 | -       |
 | 192.168.1.25 | Web         | httpd01   | CentOS 6 | -       |
 | 192.168.1.29 | Zabbix      | localhost | CentOS 7 | -       |
