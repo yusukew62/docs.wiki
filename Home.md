@@ -38,4 +38,4 @@ Note to self
 
 ### Others
 
-[[CentOS6x Minimal]], [[Translation]], [[Lab]]
+[[CentOS6x Minimal]], [[Translation]], [[Lab]], [[Work-Style]]
