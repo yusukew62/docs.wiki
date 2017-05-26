@@ -53,7 +53,9 @@ Jenkinsインストール
 
 firewalld設定
 ```bash
-# firewall-cmd --zone=public --permanent --add-port=443/tcp
+# firewall-cmd --zone=public --add-port=443/tcp --permanent
+# firewall-cmd --zone=public --add-port=8080/tcp --permanent
+# 
 # firewall-cmd --reload
 ```
 
