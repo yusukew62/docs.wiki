@@ -16,6 +16,7 @@
 | 192.168.1.24 | WinSv2012   | winsv2012 | Windows Server 2012 | -       |
 | 192.168.1.25 | Web         | httpd01   | CentOS 6 | -       |
 | 192.168.1.26 | GitLab      | gitlab01  | CentOS 6 | -       |
+| 192.168.1.28 | EFK Stack   | efk01     | CentOS 6 | -       |
 | 192.168.1.29 | Zabbix      | localhost | CentOS 7 | -       |
 | 192.168.1.30 | Cache DNS   | unbound02 | CentOS 6 | -       |
 | 192.168.1.31 | Redmine     | redmine01 | CentOS 7 | -       |
