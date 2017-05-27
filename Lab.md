@@ -20,7 +20,6 @@
 | 192.168.1.31 | Redmine     | redmine01 | CentOS 7 | -       |
 | 192.168.1.32 | VMware ESXi | -         | -        | -       |
 | 192.168.1.33 | vCenter     | -         | -        | -       | 
-| 192.168.1.34 | Docker      | docker    | CentOS 6 | -       | 
 | 192.168.1.35 | FTP         | ftp01     | CentOS 6 | -       | 
 | 192.168.1.36 | DHCP        | dhcp01    | CentOS 6 | -       |
 | 192.168.1.38 | VyOS        | vyos01    | VyOS     | -       |
