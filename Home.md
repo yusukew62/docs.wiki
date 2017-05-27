@@ -14,7 +14,8 @@ Note to self
 
 ### Middlewares
 
-[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]], [[ftp]], [[OpenStack]], [[OpenLDAP]], [[Samba]], [[Squid]]
+[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]],  
+[[ftp]], [[OpenStack]], [[OpenLDAP]], [[Samba]], [[Squid]]
 
 ### Devices
 
@@ -30,7 +31,7 @@ Note to self
 
 ### Tools
 
-[[Ansible]], [[Docker]], [[GitLab]], [[Jenkins]], [[Node.js]],
+[[Ansible]], [[Docker]], [[GitLab]], [[Jenkins]], [[Node.js]],  
 [[Pelican]], [[RPMBuild]], [[Serverspec]], [[Yum]], [[Vagrant]]
 
 ### Commands
