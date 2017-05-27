@@ -10,7 +10,7 @@ Note to self
 
 ### OSes
 
-[[CentOS6]], [[CentOS7x]], [[Linux Kernel]], [[Windows Server]], [[VyOS]]
+[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]]
 
 ### Middlewares
 
