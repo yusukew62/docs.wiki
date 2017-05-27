@@ -30,7 +30,8 @@ Note to self
 
 ### Tools
 
-[[Ansible]], [[Docker]], [[Jenkins]], [[Node.js]], [[Pelican]], [[RPMBuild]], [[Serverspec]], [[Yum]], [[Vagrant]]
+[[Ansible]], [[Docker]], [[GitLab]], [[Jenkins]], [[Node.js]],
+[[Pelican]], [[RPMBuild]], [[Serverspec]], [[Yum]], [[Vagrant]]
 
 ### Commands
 
