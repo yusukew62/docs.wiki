@@ -33,7 +33,6 @@
 | 192.168.1.52 | Postfix     | postfix01 | CentOS 6 | -       |
 | 192.168.1.61 | Build       | build01   | CentOS 6 | -       |
 | 192.168.1.62 | Proxy       | proxy01   | CentOS 6 | -       |
-| 192.168.1.63 | Kibana      | kibana01  | CentOS 6 | -       |
 | 192.168.1.64 | Test        | test2     | CentOS 6 | -       |
 | 192.168.1.65 | IPAM        | phpipam01 | CentOS 6 | -       |
 | 192.168.1.66 | Zabbix      | zabbix2   | CentOS 6 | -       |
