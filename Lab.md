@@ -5,7 +5,6 @@
 | IPアドレス     | 役割        | ホスト名    | OS       | 備考    |
 |:-------------|:------------|:----------|:---------|:--------|
 | 192.168.1.1  | BBルータ     | -         | -        | -       |
-| 192.168.1.16 | openstack   | openstack01 | CentOS 7 | -       |
 | 192.168.1.17 | Master DNS  | ns-in01   | CentOS 6 | -       |
 | 192.168.1.18 | Slave DNS   | ns-in02   | CentOS 6 | -       |
 | 192.168.1.19 | Cache DNS   | ns-out01  | CentOS 6 | -       |
@@ -17,7 +16,6 @@
 | 192.168.1.25 | Web         | httpd01   | CentOS 6 | -       |
 | 192.168.1.26 | GitLab      | gitlab01  | CentOS 6 | -       |
 | 192.168.1.28 | EFK Stack   | efk01     | CentOS 6 | -       |
-| 192.168.1.29 | Zabbix      | localhost | CentOS 7 | -       |
 | 192.168.1.30 | Cache DNS   | unbound02 | CentOS 6 | -       |
 | 192.168.1.31 | Redmine     | redmine01 | CentOS 7 | -       |
 | 192.168.1.32 | VMware ESXi | -         | -        | -       |
