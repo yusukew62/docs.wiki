@@ -2,97 +2,149 @@
 
 ## 環境構築
 
+公式サイトの[Elasticsearch](https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html)のインストール手順をもとに行う
+
 リポジトリ設定
+
 ```bash
-# rpm key inport
-# rpm --import https://packages.elastic.co/GPG-KEY-elasticsearch
+# rpm --import https://artifacts.elastic.co/GPG-KEY-elasticsearch
 ```
+
 リポジトリ作成
+
 ```bash
-# touch /etc/yum.repos.d/elasticsearch.repo
-# cat /etc/yum.repos.d/elasticsearch.repo
-[elasticsearch-2.x]
-name=Elasticsearch repository for 2.x packages
-baseurl=https://packages.elastic.co/elasticsearch/2.x/centos
+# cd /etc/yum.repo.d/
+# cat > elasticsearch.repo <<EOF
+[elasticsearch-5.x]
+name=Elasticsearch repository for 5.x packages
+baseurl=https://artifacts.elastic.co/packages/5.x/yum
 gpgcheck=1
-gpgkey=https://packages.elastic.co/GPG-KEY-elasticsearch
+gpgkey=https://artifacts.elastic.co/GPG-KEY-elasticsearch
 enabled=1
-[kibana-4.4]
-name=Kibana repository for 4.4.x packages
-baseurl=http://packages.elastic.co/kibana/4.4/centos
-gpgcheck=1
-gpgkey=http://packages.elastic.co/GPG-KEY-elasticsearch
-enabled=1
+autorefresh=1
+type=rpm-md
+EOF
 ```
-パッケージインストール
+
+Elasticsearchインストール
+
 ```bash
 # yum install elasticsearch
 ```
-OpenJDK
+
+OpenJDKインストール
+
 ```bash
 # yum install java-1.8.0-openjdk-devel
 ```
-バインドするアドレス設定  
-ここでは例として 192.168.1.63 とする
-```bash
-# vi /etc/elasticsearch/elasticsearch.yml
-network.host: 192.168.1.63
+
+バインドするアドレスとポート設定  
+
+```diff
+# diff -wu elasticsearch.yml.org elasticsearch.yml
+--- elasticsearch.yml.org       2017-04-29 02:45:56.000000000 +0900
++++ elasticsearch.yml   2017-05-28 12:23:13.094975141 +0900
+@@ -53,6 +53,7 @@
+ # Set the bind address to a specific IP (IPv4 or IPv6):
+ #
+ #network.host: 192.168.0.1
++network.host: localhost
+ #
+ # Set a custom port for HTTP:
+ #
 ```
+
 サービス登録
+
 ```bash
 # chkconfig --add elasticsearch
 # chkconfig elasticsearch on
 ```
+
 サービス起動
+
 ```bash
 # service elasticsearch start
 ```
-起動確認
+
+## 動作確認
+
+### GET
+
 ```bash
-# curl localhost:9200
+# curl -XGET localhost:9200
 {
-"name" : "Geb",
-"cluster_name" : "elasticsearch",
-"version" : {
-"number" : "2.3.5",
-"build_hash" : "90f439ff60a3c0f497f91663701e64ccd01edbb4",
-"build_timestamp" : "2016-07-27T10:36:52Z",
-"build_snapshot" : false,
-"lucene_version" : "5.5.0"
-},
-"tagline" : "You Know, for Search"
+  "name" : "VIcrV6f",
+  "cluster_name" : "elasticsearch",
+  "cluster_uuid" : "oAtHZZyYQn67FGroxQUtnw",
+  "version" : {
+    "number" : "5.4.0",
+    "build_hash" : "780f8c4",
+    "build_date" : "2017-04-28T17:43:27.229Z",
+    "build_snapshot" : false,
+    "lucene_version" : "6.5.0"
+  },
+  "tagline" : "You Know, for Search"
 }
 ```
+
+### POST
+
 サンプルのインデックス作成
+
 ```bash
-# curl -XPOST 'http://192.168.1.63:9200/sample_index/type01/' -d '{
-"user" : "test",
-"@timestamp" : "2016-08-28T18:00:00+0900",
-"action" : "login"
-}'
+# curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
+> "user": "yusukew62",
+> "email": "yusuke.w62@gmail.com",
+> "@timestamp": "2017-05-28T12:35:00+0900",
+> "action": "login"
+> }'
 ```
-下記出力が表示されることを確認
+
+下記が出力されること
+
+```json
+{"_index":"sample_index","_type":"sample_type","_id":"AVxNH1Imrf3mmCnVeq5H","_version":1,"result":"created","_shards":{"total":2,"successful":1,"failed":0},"created":true}
+```
+
+### DELETE
+
 ```bash
+# curl -XDELETE localhost:9200/sample_index/
+```
+
+下記が出力されること
+
+```json
 {"acknowledged":true}
 ```
+
+### プラグイン
+
 プラグインのインストール
+
 ```bash
 # /usr/share/elasticsearch/bin/plugin install lmenezes/elasticsearch-kopf
 ```
 
-## 動作確認
-インデックス作成(PUT)/削除(DELETE)/参照(GET)
+### Squid
+
+
 ```text
 インデックス名： suqid_index
 タイプ名： access_log
 ```
+
 senseより
+
 ```http
 PUT squid_index
 DELETE squid_index
 GET squid_index
 ```
+
 curlより
+
 ```bash
 $ curl -XPUT 192.168.1.63:9200/squid_index
 $ curl -XDELETE 192.168.1.63:9200/squid_index
@@ -102,6 +154,7 @@ $ curl -XGET 192.168.1.63:9200/squid_index
 データの取り込み  
 senseより
 データの取り込みリクエスト  
+
 ```json
 PUT squid_index/access_log/1
 {
@@ -119,7 +172,9 @@ PUT squid_index/access_log/1
   "content_type": "application/ocsp-response"
 }
 ```
+
 取り込み結果
+
 ```json
 {
   "_index": "squid_index",
@@ -134,11 +189,15 @@ PUT squid_index/access_log/1
   "created": true
 }
 ```
+
 取り込み結果確認レスポンス  
+
 ```json
 GET squid_index/access_log/1
 ```
+
 レスポンス
+
 ```json
 {
   "_index": "squid_index",
@@ -162,7 +221,9 @@ GET squid_index/access_log/1
   }
 }
 ```
+
 マッピング
+
 ```json
 {
   "squid_index": {
@@ -211,7 +272,9 @@ GET squid_index/access_log/1
   }
 }
 ```
+
 senseでの検索方法
+
 ```json
 GET squid_index/_search 
 {
@@ -222,7 +285,9 @@ GET squid_index/_search
   }
 }
 ```
+
 マッチング成功結果
+
 ```json
 {
   "took": 2,
@@ -259,8 +324,11 @@ GET squid_index/_search
     ]
   }
 }
+
 ```
+
 マッチング失敗結果
+
 ```json
 {
   "took": 3,
@@ -276,9 +344,12 @@ GET squid_index/_search
     "hits": []
   }
 }
+
 ```
+
 サンプルデータ２つめ  
 インプット結果
+
 ```json
 PUT squid_index/access_log/2
 {
@@ -296,7 +367,9 @@ PUT squid_index/access_log/2
   "content_type": "application/ocsp-response"
 }
 ```
+
 レスポンス結果
+
 ```json
 {
   "_index": "squid_index",
@@ -311,6 +384,7 @@ PUT squid_index/access_log/2
   "created": true
 }
 ```
+n
 リクエスト
 ```json
 GET squid_index/_search 
