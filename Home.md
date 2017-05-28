@@ -8,37 +8,34 @@ Note to self
 
 ## Note
 
-### OSes
-
-[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]]
-
-### Middlewares
-
-[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[Elasticsearch]],  
-[[ftp]], [[OpenStack]], [[OpenLDAP]], [[Samba]], [[Squid]],  
-[[Zabbix]]
-
-### Devices
+### 1.Device
 
 [[Catalyst]]
 
-### Languages
+### 2.OS
 
-[[C]], [[Perl]]
+[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]]
 
-### Frameworks
+### 3.Virtualization
 
-[[Django]]
+[[Docker]], [[OpenStack]], [[Vagrant]]
 
-### Tools
+### 4.Middleware
 
-[[Ansible]], [[Docker]], [[GitLab]], [[Jenkins]], [[Node.js]],  
-[[Pelican]], [[RPMBuild]], [[Serverspec]], [[Yum]], [[Vagrant]]
+[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]]
 
-### Commands
+### 5.System-Tool
+
+[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+
+### 6.Language / Framework
+
+[[C]], [[Django]], [[Node.js]], [[Perl]], [[Pelican]]
+
+### 7.Command
 
 [[objdump]], [[readelf]], [[gdb]], [[hexdump]]
 
-### Others
+### 8.Other
 
 [[CentOS6x Minimal]], [[Translation]], [[Lab]], [[Work-Style]], [[ITIL]]
