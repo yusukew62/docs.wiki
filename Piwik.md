@@ -2,8 +2,6 @@
 
 ## 環境構築
 
-Piwikのインストール
-
 phpとmysqlのインストール
 
 ```bash
