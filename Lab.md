@@ -5,10 +5,11 @@
 | IPアドレス     | 役割        | ホスト名    | OS       | 備考    |
 |:-------------|:------------|:----------|:---------|:--------|
 | 192.168.1.1  | BBルータ     | -         | -        | -       |
-| 192.168.1.17 | Master DNS  | ns-in01   | CentOS 6 | -       |
-| 192.168.1.18 | Slave DNS   | ns-in02   | CentOS 6 | -       |
-| 192.168.1.19 | Cache DNS   | ns-out01  | CentOS 6 | -       |
-| 192.168.1.20 | Cache DNS   | unbound01 | CentOS 6 | -       |
+| 192.168.1.16 | Master DNS  | ns-in01   | CentOS 6 | -       |
+| 192.168.1.17 | Slave DNS   | ns-in02   | CentOS 6 | -       |
+| 192.168.1.18 | Cache DNS   | ns-out01  | CentOS 6 | -       |
+| 192.168.1.19 | Cache DNS   | unbound01 | CentOS 6 | -       |
+| 192.168.1.20 | Cache DNS   | unbound02 | CentOS 6 | -       |
 | 192.168.1.21 | Master LDAP | ldap01    | CentOS 6 | RPM     |
 | 192.168.1.22 | Slave LDAP  | ldap02    | CentOS 6 | PRM     |
 | 192.168.1.23 | Master LDAP | ldap03    | CentOS 6 | Source  |
@@ -16,7 +17,6 @@
 | 192.168.1.25 | Web         | httpd01   | CentOS 6 | -       |
 | 192.168.1.26 | GitLab      | gitlab01  | CentOS 6 | -       |
 | 192.168.1.28 | EFK Stack   | efk01     | CentOS 6 | -       |
-| 192.168.1.30 | Cache DNS   | unbound02 | CentOS 6 | -       |
 | 192.168.1.31 | Redmine     | redmine01 | CentOS 7 | -       |
 | 192.168.1.32 | VMware ESXi | -         | -        | -       |
 | 192.168.1.33 | vCenter     | -         | -        | -       | 
