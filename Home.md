@@ -26,7 +26,7 @@ Note to self
 
 ### 5.System-Tool
 
-[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Piwik]], [[Redmine]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Piwik]], [[Redmine]], [[RPMBuild]], [[Serverspec]], [[Yum]]
 
 ### 6.Language / Framework
 
