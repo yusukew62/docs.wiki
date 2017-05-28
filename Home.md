@@ -38,4 +38,4 @@ Note to self
 
 ### 8.Other
 
-[[CentOS6x Minimal]], [[Translation]], [[Lab]], [[Work-Style]], [[ITIL]]
+[[CentOS6 Minimal]], [[Translation]], [[Lab]], [[Work-Style]], [[ITIL]]
