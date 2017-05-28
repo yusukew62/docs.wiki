@@ -67,6 +67,31 @@ OpenJDKインストール
 # service elasticsearch start
 ```
 
+## 補助ツール
+
+jqインストール
+
+```bash
+# curl -L http://stedolan.github.io/jq/download/linux64/jq -o /usr/local/bin/jq
+# chmod 755 -R /usr/local/bin/
+```
+
+/usr/local/binのPATHを通す
+
+```diff
+# diff -wu /etc/profile.org /etc/profile
+--- /etc/profile.org    2017-03-22 06:56:32.000000000 +0900
++++ /etc/profile        2017-05-28 13:44:20.594187333 +0900
+@@ -52,6 +52,7 @@
+     export HISTCONTROL=ignoredups
+ fi
+
++PATH=$PATH:/usr/local/bin
+ export PATH USER LOGNAME MAIL HOSTNAME HISTSIZE HISTCONTROL
+
+ # By default, we want umask to get set. This sets it for login shell
+```
+
 ## 動作確認
 
 ### GET
@@ -90,15 +115,13 @@ OpenJDKインストール
 
 ### POST
 
-サンプルのインデックス作成
-
 ```bash
 # curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
-> "user": "yusukew62",
-> "email": "yusuke.w62@gmail.com",
-> "@timestamp": "2017-05-28T12:35:00+0900",
-> "action": "login"
-> }'
+"user": "yusukew62",
+"email": "yusuke.w62@gmail.com",
+"@timestamp": "2017-05-28T12:35:00+0900",
+"action": "login"
+}'
 ```
 
 下記が出力されること
@@ -106,6 +129,36 @@ OpenJDKインストール
 ```json
 {"_index":"sample_index","_type":"sample_type","_id":"AVxNH1Imrf3mmCnVeq5H","_version":1,"result":"created","_shards":{"total":2,"successful":1,"failed":0},"created":true}
 ```
+
+またはjqコマンドに渡して
+
+```bash
+curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
+"user": "yusukew62",
+"email": "yusuke.w62@gmail.com",
+"@timestamp": "2017-05-28T12:35:00+0900",
+"action": "login"
+}' 2>/dev/null | jq .
+```
+
+出力例
+
+```json
+{
+  "_index": "sample_index",
+  "_type": "sample_type",
+  "_id": "AVxNfEfcx5Qj0H2D-Dov",
+  "_version": 1,
+  "result": "created",
+  "_shards": {
+    "total": 2,
+    "successful": 1,
+    "failed": 0
+  },
+  "created": true
+}
+```
+
 
 ### DELETE
 
@@ -117,6 +170,20 @@ OpenJDKインストール
 
 ```json
 {"acknowledged":true}
+```
+
+またはjqコマンドに渡して
+
+```bash
+# curl -XDELETE localhost:9200/sample_index/ 2>/dev/null | jq .
+```
+
+出力例
+
+```json
+{
+  "acknowledged": true
+}
 ```
 
 ### プラグイン
