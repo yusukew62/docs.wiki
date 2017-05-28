@@ -1,4 +1,4 @@
-# CentOS6x Minimal
+# CentOS6 Minimal
 
 ## Default Modules
 
