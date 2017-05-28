@@ -384,8 +384,9 @@ PUT squid_index/access_log/2
   "created": true
 }
 ```
-n
+
 リクエスト
+
 ```json
 GET squid_index/_search 
 {
@@ -396,7 +397,9 @@ GET squid_index/_search
   }
 }
 ```
+
 データ出力結果
+
 ```json
 {
   "took": 2,
