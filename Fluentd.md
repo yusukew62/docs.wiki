@@ -279,5 +279,8 @@ posファイルができていることを確認
 
 ```bash
 # ls /var/log/fluent/access.log.*
-
 ```
+
+## その他
+
+* 構文チェックは[fluentular](http://fluentular.herokuapp.com/)で行う
