@@ -186,7 +186,12 @@ curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
 }
 ```
 
-### プラグイン
+### テンプレート
+
+```bash
+```
+
+## プラグイン
 
 プラグインのインストール
 
