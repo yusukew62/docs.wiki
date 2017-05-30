@@ -186,9 +186,69 @@ curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
 }
 ```
 
-### テンプレート
+### インデックス／テンプレート
+
+インデックスの作成
 
 ```bash
+# curl -XPUT localhost:9200/sample_index -d '
+{
+  "mappings": {
+    "user": {
+      "_all": { "enabled": false },
+      "properties": {
+        "name": { "type": "text" },
+        "sex": { "type": "text" },
+        "age": { "type": "integer" },
+        "hobby": { "type": "text" },
+        "date": { "type": "date", "format": "yyyy-MM-dd" }
+      }
+    }
+  }
+}
+'
+```
+
+テンプレートの作成
+
+```bash
+# curl -XPUT localhost:9200/_template/sample_index -d '
+{
+  "template": "sample_*",
+  "mappings": {
+    "user": {
+      "_all": { "enabled": false },
+      "properties": {
+        "name": { "type": "text" },
+        "sex": { "type": "text" },
+        "age": { "type": "integer" },
+        "hobby": { "type": "text" },
+        "date": { "type": "date", "format": "yyyy-MM-dd" }
+      }
+    }
+  }
+}
+'
+```
+
+サンプルデータ投入
+
+```bash
+# curl -XPOST localhost:9200/sample_index/sample_type/$i -d '{"name":"yusuke","sex":"m","age":"29","hobby":"baseball","date":"2017-5-30"}'
+```
+
+search APIで動作確認
+
+```bash
+# curl -XGET localhost:9200/sample_index/sample_type/_search -d '
+{
+  "query": {
+    "query_string": {
+      "query": "age:29"
+    }
+  }
+}
+'
 ```
 
 ## プラグイン
@@ -199,28 +259,13 @@ curl -XPOST localhost:9200/sample_index/sample_type/ -d '{
 # /usr/share/elasticsearch/bin/plugin install lmenezes/elasticsearch-kopf
 ```
 
-### Squid
+## インデックス
 
+### Squid
 
 ```text
 インデックス名： suqid_index
 タイプ名： access_log
-```
-
-senseより
-
-```http
-PUT squid_index
-DELETE squid_index
-GET squid_index
-```
-
-curlより
-
-```bash
-$ curl -XPUT 192.168.1.63:9200/squid_index
-$ curl -XDELETE 192.168.1.63:9200/squid_index
-$ curl -XGET 192.168.1.63:9200/squid_index
 ```
 
 データの取り込み  
