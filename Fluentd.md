@@ -108,14 +108,14 @@
 ```
 
 例としてSquidのaccess.logの転送で試す  
-簡略のためformat noneとして動作確認してもよい  
+簡略のためformat noneとして動作確認  
 他のフォーマットは本ページの「フォーマット」を参照
 
 ```bash
 # cat proxy.conf
 <source>
   @type tail
-  format /^(?<src_ip>[\d.]+) (?<user_name_ident>-) (?<user_name>-) (?<local_time>\[\w.+\]) (?:")(?<request_method>\w.+) (?<request_url>\w.+) (?<request_protocol_version>\w.+)(?:") (?<status_code>\d+) (?<total_size_of_request>\d+) (?:")(?<referer>-)(?:") (?:")(?<user_agent>.+)(?:") (?:")(?<squid_request_status>.+)(?::)(?<squid_hierarchy_status>.+)(?:") (?:")(?<x_forwarded_for>-)(?:")/
+  format none
   path /var/log/squid/access.log
   pos_file /var/log/td-agent/squid-access.log.pos
   tag squid.access
