@@ -1,12 +1,12 @@
 # Fluentd
 
-## 環境構築
+## 1.環境構築
 
 ```bash
 # curl -L https://toolbelt.treasuredata.com/sh/install-redhat-td-agent2.sh | sh
 ```
 
-## エージェント側
+## 1-1.エージェント側
 
 ```bash
 # mkdir -p /etc/td-agent/conf.d/
@@ -149,7 +149,7 @@ posファイルができていることを確認
 # ls -l /var/log/td-agent/squid-access.log.pos
 ```
 
-## サーバ側
+## 1-2.サーバ側
 
 ```bash
 # mkdir -p /etc/td-agent/conf.d/
@@ -283,9 +283,9 @@ posファイルができていることを確認
 # ls /var/log/fluent/squid/access.log.*
 ```
 
-## フォーマット
+## 2.フォーマット
 
-### Squid
+### 2-1.Squid
 
 squid.confのlogformat
 
@@ -373,7 +373,7 @@ fluentdの設定ファイル
 2017-05-30T05:45:21+09:00       squid.access    {"src_ip":"192.168.1.4","user_name_ident":"-","user_name":"-","local_time":"[30/May/2017:05:45:21 +0900]","request_method":"CONNECT","request_url":"www.nifty.com:443","request_protocol_version":"HTTP/1.1","status_code":"200","total_size_of_request":"560396","referer":"-","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:53.0) Gecko/20100101 Firefox/53.0","squid_request_status":"TCP_TUNNEL","squid_hierarchy_status":"HIER_DIRECT","x_forwarded_for":"-"}
 ```
 
-### ifilter
+### 2-2.ifilter
 
 ifilterの[logformat](http://www.pa-solution.net/daj/bs/faq/Detail.aspx?id=e4c45666856354361516d4e474c6a5170676e3144652f58764438713978395955542b7673317a76723335343d&kindId=0)
 
@@ -481,10 +481,9 @@ fluentdの設定ファイル
 動作確認
 
 ```
-
 ```
 
-## その他
+## 3.その他
 
 * 正規表現の作成補助ツールは[rubular](http://rubular.com/)で行う
 * 構文チェックは[fluentular](http://fluentular.herokuapp.com/)で行う
