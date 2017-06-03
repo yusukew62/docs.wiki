@@ -283,6 +283,60 @@ posファイルができていることを確認
 # ls /var/log/fluent/squid/access.log.*
 ```
 
+## 1-3.fluentd-plugin
+
+インストール
+
+```bash
+# td-agent-gem install fluent-plugin-elasticsearch
+```
+
+インストール確認
+
+```bash
+# td-agent-gem list elasticsearch
+
+*** LOCAL GEMS ***
+
+elasticsearch (5.0.4)
+elasticsearch-api (5.0.4)
+elasticsearch-transport (5.0.4)
+fluent-plugin-elasticsearch (1.9.5)
+```
+
+ログ転送の確認のため、ホスト上のファイル出力とelasticsearchへの出力設定を記載
+
+```bash
+<source>
+  @type forward
+  port 24224
+</source>
+<match squid.access>
+  @type copy
+  <store>
+    @type file
+    path /var/log/fluent/squid/access.log
+  </store>
+  <store>
+    @type elasticsearch
+    host localhost
+    port 9200
+    index_name sample_index
+    type_name sample_type
+  </store>
+</match>
+```
+
+td-agentを起動させようとしたらgemの見つからないとのエラーでサービス起動しなかった  
+gemsのパスを追加後、サービス起動を試したら起動した
+
+```bash
+# find / -name gems
+/opt/td-agent/embedded/lib/ruby/gems
+/opt/td-agent/embedded/lib/ruby/gems/2.1.0/gems
+# GEM_PATH="/opt/td-agent/embedded/lib/ruby/gems/2.1.0/"
+```
+
 ## 2.フォーマット
 
 ### 2-1.Squid
