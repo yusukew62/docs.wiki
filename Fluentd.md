@@ -108,18 +108,17 @@
 ```
 
 例としてSquidのaccess.logの転送で試す  
-ここでは簡略のためformat noneで動作確認  
+簡略のためformat noneとして動作確認してもよい  
 他のフォーマットは本ページの「フォーマット」を参照
 
 ```bash
 # cat proxy.conf
 <source>
   @type tail
-  format none
+  format /^(?<src_ip>[\d.]+) (?<user_name_ident>-) (?<user_name>-) (?<local_time>\[\w.+\]) (?:")(?<request_method>\w.+) (?<request_url>\w.+) (?<request_protocol_version>\w.+)(?:") (?<status_code>\d+) (?<total_size_of_request>\d+) (?:")(?<referer>-)(?:") (?:")(?<user_agent>.+)(?:") (?:")(?<squid_request_status>.+)(?::)(?<squid_hierarchy_status>.+)(?:") (?:")(?<x_forwarded_for>-)(?:")/
   path /var/log/squid/access.log
   pos_file /var/log/td-agent/squid-access.log.pos
   tag squid.access
-  format none
 </source>
 <match squid.access>
   @type forward
@@ -260,16 +259,16 @@ posファイルができていることを確認
 </source>
 <match squid.access>
   @type file
-  path /var/log/fluent/access.log
+  path /var/log/fluent/squid/access.log
 </match>
 ```
 
 パーミッション設定
 
 ```bash
-# mkdir -p /var/log/fluent/
-# chmod 755 /var/log/fluent/
-# chown td-agent:td-agent /var/log/fluent/
+# mkdir -p /var/log/fluent/squid
+# chmod -R 755 /var/log/fluent/
+# chown -R td-agent:td-agent /var/log/fluent/
 ```
 
 サービス起動
@@ -281,7 +280,7 @@ posファイルができていることを確認
 ログ確認
 
 ```bash
-# ls /var/log/fluent/access.log.*
+# ls /var/log/fluent/squid/access.log.*
 ```
 
 ## フォーマット
@@ -393,7 +392,6 @@ Apr 1 15:09:09 18051 900/01/ 192.168.1.91:8000 192.168.1.24 - username [1/Apr/20
 マッチ例
 
 ```
-
 1.	Apr 1 15:09:09
 2.	18051
 3.	900/01/
