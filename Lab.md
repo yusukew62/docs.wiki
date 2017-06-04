@@ -31,6 +31,7 @@
 | 192.168.1.52 | Postfix     | postfix01 | CentOS 6 | -       |
 | 192.168.1.61 | Build       | build01   | CentOS 6 | -       |
 | 192.168.1.62 | Proxy       | proxy01   | CentOS 6 | -       |
+| 192.168.1.62 | Proxy       | proxy02   | CentOS 6 | -       |
 | 192.168.1.64 | Test        | test2     | CentOS 6 | -       |
 | 192.168.1.65 | IPAM        | phpipam01 | CentOS 6 | -       |
 | 192.168.1.80 | L2 Switch   | SW1       | IOS 12.1 | C2940   |
