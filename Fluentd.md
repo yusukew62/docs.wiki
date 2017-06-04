@@ -323,8 +323,8 @@ fluent-plugin-elasticsearch (1.9.5)
     @type elasticsearch
     host localhost
     port 9200
-    index_name sample_index
-    type_name sample_type
+    index_name squid_index-
+    type_name squid_type
   </store>
 </match>
 ```
