@@ -1,8 +1,8 @@
 # CentOS6x
 
-## 共通設定
+## 1.共通設定
 
-### ホスト名
+### 1-1.ホスト名
 
 ホスト名の設定
 ```bash
@@ -10,7 +10,7 @@
 HOSTNAME=<ホスト名を指定>
 ```
 
-### ネットワーク
+### 1-2.ネットワーク
 
 NICの設定(static)
 ```bash
@@ -33,7 +33,7 @@ BOOTPROTO=dhcp
 DEFROUTE=<優先するNICを"yes"、それ以外は"no">
 ```
 
-### DNS
+### 1-3.DNS
 
 DNS設定
 ```bash
@@ -42,14 +42,14 @@ nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
 
-### パッケージ更新
+### 1-4.パッケージ更新
 
 パッケージ更新
 ```bash
 # yum update
 ```
 
-### セキュリティ
+### 1-5.セキュリティ
 
 selinux無効化
 ```bash
@@ -59,7 +59,7 @@ SELINUX=disabledにする
 reboot
 ```
 
-### vmware-tools
+### 1-6.vmware-tools
 
 perlをインストール
 ```bash
@@ -96,7 +96,7 @@ vmtoolsdプロセスの起動を確認
 root      1272     1  0 01:28 ?        00:00:02 /usr/sbin/vmtoolsd
 ```
 
-### ntp
+### 1-7.ntp
 
 ntpdインストール
 ```bash
@@ -144,9 +144,9 @@ chkconfig登録
 # chkconfig ntpd on
 ```
 
-## 運用系設定
+## 2.運用系設定
 
-### メール配送
+### 2-1.メール配送
 
 smtp relay
 postfix, mailコマンド等インストール
@@ -223,8 +223,32 @@ postfixを再起動
 ```bash
 # echo "This mail is test" | mail -s "test mail" -r メールアカウント名@nifty.com メールアカウント名@nifty.com
 ```
+## 2-2.ログ集約
 
-### 監視
+rsyslogでログ集約  
+ここでは192.168.1.28からのsquid access.logのsyslog転送を、ローカルの/var/log/squid/access.logに保存している
+
+```diff
+# diff -wu  /etc/rsyslog.conf.org /etc/rsyslog.conf
+--- /etc/rsyslog.conf.org       2014-12-10 19:05:22.000000000 +0900
++++ /etc/rsyslog.conf   2017-06-05 00:37:56.609461688 +0900
+@@ -14,8 +14,11 @@
+ #$UDPServerRun 514
+
+ # Provides TCP syslog reception
+-#$ModLoad imtcp
+-#$InputTCPServerRun 514
++$ModLoad imtcp
++$InputTCPServerRun 514
++$AllowedSender TCP, 127.0.0.1, 192.168.1.0/24
++$template      DynamicFile, "/var/log/squid/access.log"
++*.*    -?DynamicFile
+
+
+ #### GLOBAL DIRECTIVES ####
+```
+
+### 3.監視
 
 zabbix-agent  
 リポジトリ登録
@@ -276,16 +300,16 @@ iptables再起動
 # service iptables restart
 ```
 
-## 開発系設定
+## 4.開発系設定
 
-### 環境ツール
+### 4-1.環境ツール
 
 開発ツールのインストール
 ```bash
 # yum groupinstall "Development tools"
 ```
 
-### rpmbuild
+### 4-2.rpmbuild
 
 rpmbuildのインストール
 ```bash
@@ -305,7 +329,7 @@ rpmbuild用ディレクトリの作成(BUILD,RPMS,SOURCES,SPECS,SRPMS)
     └── SRPMS
 ```
 
-### yumリポジトリ
+### 4-3.yumリポジトリ
 
 yumリポジトリ用httpdサーバ、リポジトリ作成ツールのインストール
 ```bash
