@@ -283,7 +283,9 @@ posファイルができていることを確認
 # ls /var/log/fluent/squid/access.log.*
 ```
 
-## 1-3.fluentd-plugin
+## 2.プラグイン
+
+### 2-1.fluentd-plugin
 
 インストール
 
@@ -337,9 +339,11 @@ gemsのパスを追加後、サービス起動を試したら起動した
 # GEM_PATH="/opt/td-agent/embedded/lib/ruby/gems/2.1.0/"
 ```
 
-## 2.フォーマット
+## 3.フォーマット
 
-### 2-1.Squid
+### 3-1.Squid
+
+#### 3-1-1.ログフォーマット
 
 squid.confのlogformat
 
@@ -347,13 +351,13 @@ squid.confのlogformat
 logformat combined %>a %ui %un [%tl] "%rm %ru HTTP/%rv" %Hs %<st "%{Referer}>h" "%{User-Agent}>h" "%Ss:%Sh" "%{X-Forwarded-For}>h"
 ```
 
-アクセスログ
+#### 3-1-2.ログ
 
 ```
 192.168.1.4 - - [30/May/2017:03:47:01 +0900] "CONNECT shavar.services.mozilla.com:443 HTTP/1.1" 200 3396 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:53.0) Gecko/20100101 Firefox/53.0" "TCP_TUNNEL:HIER_DIRECT" "-"
 ```
 
-パターンマッチの正規表現
+#### 3-1-3.正規表現
 
 ```
 ^([\d.]+) (-) (-) \[(\w.+)\] (?:")(\w.+) (\w.+) (\w.+)(?:") (\d+) (\d+) (?:")(-)(?:") (?:")(.+)(?:") (?:")(.+)(?::)(.+)(?:") (?:")(-)(?:")
@@ -378,7 +382,7 @@ logformat combined %>a %ui %un [%tl] "%rm %ru HTTP/%rv" %Hs %<st "%{Referer}>h" 
 14.	-
 ```
 
-fluentd format
+#### 3-1-4.fluentd format
 
 ```
 ^(?<src_ip>[\d.]+) (?<user_name_ident>-) (?<user_name>-) \[(?<local_time>\w.+)\] (?:")(?<request_method>\w.+) (?<request_url>\w.+) (?<request_protocol_version>\w.+)(?:") (?<status_code>\d+) (?<total_size_of_request>\d+) (?:")(?<referer>-)(?:") (?:")(?<user_agent>.+)(?:") (?:")(?<squid_request_status>.+)(?::)(?<squid_hierarchy_status>.+)(?:") (?:")(?<x_forwarded_for>-)(?:")
@@ -421,23 +425,25 @@ fluentdの設定ファイル
 |x_forwarded_for|-|
 
 
-動作確認
+#### 3-1-5.動作確認
 
 ```
 2017-05-30T05:45:21+09:00       squid.access    {"src_ip":"192.168.1.4","user_name_ident":"-","user_name":"-","local_time":"[30/May/2017:05:45:21 +0900]","request_method":"CONNECT","request_url":"www.nifty.com:443","request_protocol_version":"HTTP/1.1","status_code":"200","total_size_of_request":"560396","referer":"-","user_agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.12; rv:53.0) Gecko/20100101 Firefox/53.0","squid_request_status":"TCP_TUNNEL","squid_hierarchy_status":"HIER_DIRECT","x_forwarded_for":"-"}
 ```
 
-### 2-2.ifilter
+### 3-2.ifilter
+
+#### 3-2-1.ログフォーマット
 
 ifilterの[logformat](http://www.pa-solution.net/daj/bs/faq/Detail.aspx?id=e4c45666856354361516d4e474c6a5170676e3144652f58764438713978395955542b7673317a76723335343d&kindId=0)
 
-アクセスログ
+#### 3-2-2.ログ
 
 ```
 Apr 1 15:09:09 18051 900/01/ 192.168.1.91:8000 192.168.1.24 - username [1/Apr/2014:15:09:08 +0900] 503 0 385 block 9 51 51 -1 -1 default - 0 - "GET http://www.abcd.local HTTP/1.0" http://www.abcd.local/search Mozilla%2F5.0 text%2Fhtml%3B+charset%3Dutf-8 63EBCF4D
 ```
 
-パターンマッチの正規表現
+#### 3-2-3.正規表現
 
 ```
 ^([^ ]* [^ ]* [^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) \[([^ ]* [^ ]*)\] ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*) "([^ ]*) ([^ ]*) ([^ "]*)" ([^ ]*) ([^ ]*) ([^ ]*) ([^ ]*)
@@ -476,7 +482,7 @@ Apr 1 15:09:09 18051 900/01/ 192.168.1.91:8000 192.168.1.24 - username [1/Apr/20
 28.	63EBCF4D
 ```
 
-fluentd format
+#### 3-2-4.fluentd format
 
 ```
 ^(?<timestamp>[^ ]* [^ ]* [^ ]*) (?<process_number>[^ ]*) (?<ifilter_version>[^ ]*) (?<top_proxy_ip>[^ ]*) (?<client_addr>[^ ]*) (?<computer_name>[^ ]*) (?<username>[^ ]*) \[(?<request_time>[^ ]* [^ ]*)\] (?<http_response_code>[^ ]*) (?<http_response_size>[^ ]*) (?<http_request_size>[^ ]*) (?<filter_action>[^ ]*) (?<object_id>[^ ]*) (?<filter_reason_number>[^ ]*) (?<url_category_list>[^ ]*) (?<web_service_id>[^ ]*) (?<web_service_sub_id>[^ ]*) (?<group_id>[^ ]*) (?<virus_name>[^ ]*) (?<ssl_parameter>[^ ]*) (?<file_info_by_post>[^ ]*) "(?<http_method>[^ ]*) (?<url>[^ ]*) (?<http_version>[^ "]*)" (?<http_referer>[^ ]*) (?<http_user_agent>[^ ]*) (?<http_content_type>[^ ]*) (?<check_sum>[^ ]*)
@@ -532,7 +538,7 @@ fluentdの設定ファイル
 |http_content_type|text%2Fhtml%3B+charset%3Dutf-8|
 |check_sum|63EBCF4D|
 
-動作確認
+#### 3-2-5.動作確認
 
 ```
 ```
