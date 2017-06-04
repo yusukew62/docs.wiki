@@ -52,3 +52,55 @@ squidのインストール
 +#          -------------------- -------- ----- -----  -----------
 +cache_peer 192.168.1.62         parent   3128      0  proxy-only
 ```
+
+### 2-2.syslog
+
+#### 2-2-1.squid.conf
+
+[access_log](http://www.squid-cache.org/Versions/v3/3.5/cfgman/access_log.html)でsyslog設定
+
+```diff
+# diff -wu squid.conf.20170605 squid.conf
+--- squid.conf.20170605 2017-06-05 00:41:42.699444354 +0900
++++ squid.conf  2017-06-05 00:41:59.464445767 +0900
+@@ -78,3 +78,5 @@
+ #          hostname             type     port   port  options
+ #          -------------------- -------- ----- -----  -----------
+ cache_peer 192.168.1.62         parent   3128      0  proxy-only
++
++access_log syslog:local0.info
+```
+
+#### 2-2-2.rsyslog.conf
+
+別のsyslogサーバへログ転送する場合
+
+```diff
+# diff -wu /etc/rsyslog.conf.org /etc/rsyslog.conf
+--- /etc/rsyslog.conf.org       2014-12-10 19:05:22.000000000 +0900
++++ /etc/rsyslog.conf   2017-06-05 00:46:26.490446191 +0900
+@@ -78,3 +78,4 @@
+ # remote host is: name/ip:port, e.g. 192.168.0.1:514, port optional
+ #*.* @@remote-host:514
+ # ### end of the forwarding rule ###
++local0.*        @@192.168.1.28:514
+```
+
+ローカルファイルに出力する場合
+
+```diff
+# diff -wu /etc/rsyslog.conf.org /etc/rsyslog.conf
+--- /etc/rsyslog.conf.org       2014-12-10 19:05:22.000000000 +0900
++++ /etc/rsyslog.conf   2017-06-05 00:44:52.083442691 +0900
+@@ -78,3 +78,4 @@
+ # remote host is: name/ip:port, e.g. 192.168.0.1:514, port optional
+ #*.* @@remote-host:514
+ # ### end of the forwarding rule ###
++local0.*       /var/log/squid-access.log
+```
+
+設定後はrsyslogサービス再起動
+
+```bash
+# service rsyslog restart
+```
