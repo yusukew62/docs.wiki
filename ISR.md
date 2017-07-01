@@ -4,12 +4,11 @@
 
 ## 2.基本設定
 
-主にルー他の基本設定は以下を行う
+主にルータの基本設定は以下を行う
 
 * ホスト名
 * IPアドレスとサブネットマスク
 * 二重モードと速度の設定
-* ルーティング
 * 設定の保存
 
 ### 2-1.ホスト名
@@ -30,6 +29,13 @@ RT1(config-if)#no shutdown
 ```text
 RT1(config-if)#duplex auto
 RT1(config-if)#speed auto
+```
+
+### 2-4.設定の保存
+
+```text
+RT1#copy running-config startup-config
+Destination filename [startup-config]?
 ```
 
 ## 3.その他
