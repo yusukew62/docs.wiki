@@ -14,7 +14,7 @@ Note to self
 
 ### 2.OS
 
-[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]]
+[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]], [[IOS]]
 
 ### 3.Virtualization
 
