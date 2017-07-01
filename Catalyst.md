@@ -14,7 +14,9 @@ PR500KIの場合) 詳細設定->高度な設定->LAN側MDI/MDI-Xモードを自�
 * デフォルトゲートウェイ
 * 二重モードと速度の設定
 * Auto MDI/MDIXの設定
-* パスワード
+* リモート接続設定
+* パスワード設定
+* 設定の保存
 
 ### 2-1.ホスト名
 
@@ -54,48 +56,33 @@ SW1(config-if)#duplex auto
 SW1(config-if)#mdix auto
 ```
 
-### 3.設定
-
-### telnetでリモート接続
+### 2-6.リモート接続設定
 
 ```text
-Switch>enable
-Switch1#configure terminal
-Enter configuration commands, one per line.  End with CNTL/Z.
-Switch(config)#hostname SW1
 SW1(config)#line vty 0 4
 SW1(config-line)#password password
 SW1(config-line)#login
-SW1(config-line)#exit
-SW1(config)#enable password password
-SW1(config)#exit
 ```
 
-MacOSXのターミナルからtelnet接続
+MacOSXのターミナルからtelnet接続確認
 
 ```bash
 $ telnet 192.168.1.80
-Trying 192.168.1.80...
-Connected to 192.168.1.80.
-Escape character is '^]'.
-
-
-User Access Verification
-
-Password: Kerberos:     No default realm defined for Kerberos!
-
-Password:
-SW1>
 ```
 
-### 現在のコンフィグをNVLAMに保存
+### 2-7.パスワード設定
+SW1(config)#enable password password
+```
+
+### 2-8.設定の保存
+
+現在のコンフィグをNVLAMに保存
 
 ```text
 SW1#copy running-config startup-config
-Destination filename [startup-config]?
-Building configuration...
-[OK]
 ```
+
+## 3.スイッチの設定
 
 ### スタティックMACアドレスの登録／削除
 
