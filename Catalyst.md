@@ -665,10 +665,10 @@ Vlan    Aging Time
 
 ### イメージ破損からの復旧方法
 
-[イメージの破損や消失からの Catalyst 固定構成スイッチの回復](http://www.cisco.com/c/ja_jp/support/docs/switches/catalyst-2950-series-switches/41845-192.html)
-[Catalyst Switch - Password Recovery](http://www.infraexpert.com/study/ciscoios13.html)
-[Catalyst 2940 Image File](https://doc.lagout.org/network/Cisco/IOS%20Collection/CAT2940/)
-[Loading an IOS on a switch via Xmodem](https://supportforums.cisco.com/blog/151336/loading-ios-switch-xmodem)
+* [イメージの破損や消失からの Catalyst 固定構成スイッチの回復](http://www.cisco.com/c/ja_jp/support/docs/switches/catalyst-2950-series-switches/41845-192.html)
+* [Catalyst Switch - Password Recovery](http://www.infraexpert.com/study/ciscoios13.html)
+* [Catalyst 2940 Image File](https://doc.lagout.org/network/Cisco/IOS%20Collection/CAT2940/)
+* [Loading an IOS on a switch via Xmodem](https://supportforums.cisco.com/blog/151336/loading-ios-switch-xmodem)
 
 
 ## 用語
