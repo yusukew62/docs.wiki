@@ -71,6 +71,8 @@ $ telnet 192.168.1.80
 ```
 
 ### 2-7.パスワード設定
+
+```
 SW1(config)#enable password password
 ```
 
