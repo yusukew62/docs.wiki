@@ -1,11 +1,19 @@
 # Catalyst
 
-## 事前準備
+## 1.事前準備
 
 * BBルータのLAN設定「LAN側MDI/MDI-Xモード」を自動設定にしておく  
 PR500KIの場合) 詳細設定->高度な設定->LAN側MDI/MDI-Xモードを自動設定
 
-## 初期設定
+## 2.基本設定
+
+主にスイッチの基本設定は以下を行う
+
+* ホスト名
+* 管理用IPアドレス
+* デフォルトゲートウェイ
+* 二重モードと速度の設定
+* パスワード
 
 ### telnetでリモート接続
 
@@ -53,7 +61,7 @@ SW1(config)#ip default-gateway 192.168.1.1
 SW1(config)#exit
 ```
 
-## 設定
+## 3.設定
 
 ### 現在のコンフィグをNVLAMに保存
 
@@ -207,7 +215,7 @@ Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
 Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
 ```
 
-## スタティックVLANの設定
+## 4.スタティックVLANの設定
 
 VLANの作成
 
@@ -322,7 +330,7 @@ interface FastEthernet0/2
 end
 ```
 
-## 表示
+## 5.表示
 
 ### スイッチ本体情報の表示
 
@@ -661,7 +669,7 @@ Vlan    Aging Time
    2     300
 ```
 
-## 復旧
+## 6.復旧
 
 ### イメージ破損からの復旧方法
 
@@ -671,7 +679,7 @@ Vlan    Aging Time
 * [Loading an IOS on a switch via Xmodem](https://supportforums.cisco.com/blog/151336/loading-ios-switch-xmodem)
 
 
-## 用語
+## 7.用語
 
 ### VLAN
 
