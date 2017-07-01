@@ -13,7 +13,48 @@ PR500KIの場合) 詳細設定->高度な設定->LAN側MDI/MDI-Xモードを自�
 * 管理用IPアドレス
 * デフォルトゲートウェイ
 * 二重モードと速度の設定
+* Auto MDI/MDIXの設定
 * パスワード
+
+### 2-1.ホスト名
+
+```text
+Switch(config)#hostname SW1
+```
+
+### 2-2.管理用IPアドレス
+
+```text
+SW1(config)#interface vlan 1
+SW1(config-if)#ip address 192.168.1.80 255.255.255.0
+SW1(config-if)#no shutdown
+```
+
+### 2-3.デフォルトゲートウェイ
+
+```
+SW1(config)#ip default-gateway 192.168.1.1
+```
+
+### 2-4.二重モードと速度の設定
+
+Fa0/1の設定を変更する  
+
+```text
+SW1(config)#interface fastEthernet 0/1
+SW1(config-if)#speed auto
+SW1(config-if)#duplex auto
+```
+
+### 2-5.Auto MDI/MDIXの設定
+
+設定前の確認
+
+```text
+SW1(config-if)#mdix auto
+```
+
+### 3.設定
 
 ### telnetでリモート接続
 
@@ -46,22 +87,6 @@ Password: Kerberos:     No default realm defined for Kerberos!
 Password:
 SW1>
 ```
-
-### 管理用VLANの設定
-
-```text
-SW1>enable
-SW1#configure terminal
-Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#interface vlan 1
-SW1(config-if)#ip address 192.168.1.80 255.255.255.0
-SW1(config-if)#no shutdown
-SW1(config-if)#exit
-SW1(config)#ip default-gateway 192.168.1.1
-SW1(config)#exit
-```
-
-## 3.設定
 
 ### 現在のコンフィグをNVLAMに保存
 
@@ -122,97 +147,6 @@ Vlan    Mac Address       Type        Ports
  All    0100.0ccc.cccd    STATIC      CPU
  All    0100.0cdd.dddd    STATIC      CPU
 Total Mac Addresses for this criterion: 4
-```
-
-### 二重モードと速度の設定
-
-設定変更前の確認
-
-```text
-SW1#show interfaces status
-
-Port      Name               Status       Vlan       Duplex  Speed Type
-Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
-Fa0/2                        connected    1          a-full   a-10 10/100BaseTX
-Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
-Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
-```
-
-Fa0/2の設定を変更する  
-speed を 100Mbps  
-duplex を auto
-
-```text
-SW1#enable
-SW1#configure terminal 
-Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#interface fastEthernet 0/2
-SW1(config-if)#speed 100
-SW1(config-if)#duplex auto
-```
-
-設定を確認
-
-```
-SW1(config-if)#do show interface status
-
-Port      Name               Status       Vlan       Duplex  Speed Type
-Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
-Fa0/2                        notconnect   1            auto    100 10/100BaseTX
-Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
-Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
-```
-
-### Auto MDI/MDIXの設定
-
-設定前の確認
-
-```text
-SW1(config-if)#do show interface status
-
-Port      Name               Status       Vlan       Duplex  Speed Type
-Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
-Fa0/2                        connected    1          a-full    100 10/100BaseTX
-Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
-Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
-```
-
-Auto MDIXを設定
-
-```text
-SW1(config-if)#mdix auto
-```
-
-設定後の確認
-
-```text
-SW1(config-if)#do show interface status
-
-Port      Name               Status       Vlan       Duplex  Speed Type
-Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
-Fa0/2                        connected    1          a-full    100 10/100BaseTX
-Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
-Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
 ```
 
 ## 4.スタティックVLANの設定
