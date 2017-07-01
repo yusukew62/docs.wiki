@@ -10,7 +10,7 @@ Note to self
 
 ### 1.Device
 
-[[Catalyst]]
+[[Catalyst]], [[ISR]]
 
 ### 2.OS
 
