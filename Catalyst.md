@@ -84,61 +84,8 @@ SW1(config)#enable password password
 SW1#copy running-config startup-config
 ```
 
-## 3.スイッチの設定
 
-### スタティックMACアドレスの登録／削除
-
-スタティックMACアドレスの登録  
-MACアドレスはダミーで登録時間(YYYY.mmdd.HHMM)とした
-
-```text
-SW1#configure terminal 
-Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
-SW1(config)#exit
-```
-
-スタティックMACアドレスが登録されたことを確認
-
-```text
-SW1#show mac-address-table static 
-          Mac Address Table
--------------------------------------------
-
-Vlan    Mac Address       Type        Ports
-----    -----------       --------    -----
- All    000f.8f5e.8c00    STATIC      CPU
- All    0100.0ccc.cccc    STATIC      CPU
- All    0100.0ccc.cccd    STATIC      CPU
- All    0100.0cdd.dddd    STATIC      CPU
-   2    2017.0320.1750    STATIC      Fa0/3 
-Total Mac Addresses for this criterion: 5
-```
-
-スタティックMACアドレスの削除
-
-```text
-SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
-SW1(config)#exit
-```
-
-削除されたことを確認
-
-```text
-SW1#show mac-address-table static
-          Mac Address Table
--------------------------------------------
-
-Vlan    Mac Address       Type        Ports
-----    -----------       --------    -----
- All    000f.8f5e.8c00    STATIC      CPU
- All    0100.0ccc.cccc    STATIC      CPU
- All    0100.0ccc.cccd    STATIC      CPU
- All    0100.0cdd.dddd    STATIC      CPU
-Total Mac Addresses for this criterion: 4
-```
-
-## 4.スタティックVLANの設定
+## 3.スタティックVLANの設定
 
 VLANの作成
 
@@ -235,6 +182,60 @@ Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
 Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
 Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
 Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
+```
+
+## 4.スイッチの設定
+
+### スタティックMACアドレスの登録／削除
+
+スタティックMACアドレスの登録  
+MACアドレスはダミーで登録時間(YYYY.mmdd.HHMM)とした
+
+```text
+SW1#configure terminal 
+Enter configuration commands, one per line.  End with CNTL/Z.
+SW1(config)#mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
+SW1(config)#exit
+```
+
+スタティックMACアドレスが登録されたことを確認
+
+```text
+SW1#show mac-address-table static 
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    000f.8f5e.8c00    STATIC      CPU
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0100.0cdd.dddd    STATIC      CPU
+   2    2017.0320.1750    STATIC      Fa0/3 
+Total Mac Addresses for this criterion: 5
+```
+
+スタティックMACアドレスの削除
+
+```text
+SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
+SW1(config)#exit
+```
+
+削除されたことを確認
+
+```text
+SW1#show mac-address-table static
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+ All    000f.8f5e.8c00    STATIC      CPU
+ All    0100.0ccc.cccc    STATIC      CPU
+ All    0100.0ccc.cccd    STATIC      CPU
+ All    0100.0cdd.dddd    STATIC      CPU
+Total Mac Addresses for this criterion: 4
 ```
 
 ## 6.復旧
