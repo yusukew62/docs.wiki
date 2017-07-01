@@ -4,13 +4,47 @@
 
 ## 2.基本設定
 
-主にスイッチの基本設定は以下を行う
+主にルー他の基本設定は以下を行う
 
 * ホスト名
 * IPアドレスとサブネットマスク
 * 二重モードと速度の設定
-* Auto MDI/MDIXの設定
-* リモート接続設定
-* パスワード設定
 * ルーティング
 * 設定の保存
+
+### 2-1.ホスト名
+
+```text
+Router(config)#hostname RT1
+```
+
+### 2-2.IPアドレスとサブネットマスク
+
+```text
+RT1(config-if)#ip address 172.16.1.1 255.255.255.0
+RT1(config-if)#no shutdown
+```
+
+### 2-3.二重モードと速度の設定
+
+```text
+RT1(config-if)#duplex auto
+RT1(config-if)#speed auto
+```
+
+## 3.その他
+
+### 3-1.割り込みメッセージのコマンド再表示
+
+```text
+RT1(config)#line console 0
+RT1(config-line)#logging synchronous
+```
+
+### 3-2.インターフェイス説明文
+
+```text
+RT1(config-if)#description Home Network
+RT1(config-if)#do show interface fastethernet 0 | include Description
+  Description: Home Network
+```
