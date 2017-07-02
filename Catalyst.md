@@ -110,7 +110,7 @@ SW1(config-vlan)#name Dev
 SW1(config-if)#switchport mode access
 ```
 
-#### 3-4.スイッチポートにVLANを割り当てる（VLANメンバーシップ）
+### 3-4.スイッチポートにVLANを割り当てる（VLANメンバーシップ）
 
 ```text
 SW1(config-if)#switchport access vlan 2
