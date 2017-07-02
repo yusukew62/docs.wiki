@@ -84,7 +84,6 @@ SW1(config)#enable password password
 SW1#copy running-config startup-config
 ```
 
-
 ## 3.スタティックVLANの設定
 
 * VLANの作成
@@ -114,6 +113,62 @@ SW1(config-if)#switchport mode access
 
 ```text
 SW1(config-if)#switchport access vlan 2
+```
+
+## 4.トランクポートの設定
+
+* トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
+* トランクポートの設定
+* DTPの無効化（オプション）
+
+### 4-1.トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
+
+Catalyst 2940
+
+```text
+サポート対象外のため割愛
+```
+
+Catalyst 3560
+
+```text
+SW2(config-if)#switchport trunk encapsulation dot1q
+```
+
+### 4-2.トランクポートの設定
+
+```text
+SW1(config-if)#switchport mode trunk
+```
+
+```text
+SW2(config-if)#switchport mode trunk
+```
+
+### 4-3.DTPの無効化（オプション）
+
+```text
+SW1(config-if)#switchport nonegotiate
+```
+
+```text
+SW2(config-if)#switchport nonegotiate
+```
+
+### 4-4.トランクポートの設定確認
+
+```text
+SW1#show interfaces trunk
+
+Port        Mode         Encapsulation  Status        Native vlan
+Fa0/3       on           802.1q         trunking      1
+```
+
+```text
+SW2#show interfaces trunk
+
+Port        Mode             Encapsulation  Status        Native vlan
+Fa0/3       on               802.1q         trunking      1
 ```
 
 ## 4.スイッチの設定
