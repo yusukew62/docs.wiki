@@ -159,16 +159,20 @@ SW2(config-if)#switchport nonegotiate
 
 ```text
 SW1#show interfaces trunk
-
-Port        Mode         Encapsulation  Status        Native vlan
-Fa0/3       on           802.1q         trunking      1
 ```
 
 ```text
 SW2#show interfaces trunk
+```
 
-Port        Mode             Encapsulation  Status        Native vlan
-Fa0/3       on               802.1q         trunking      1
+トランクポートとして動作している場合、show vlanコマンドでPorts表示されない
+
+```text
+SW1#show vlan brief
+```
+
+```text
+SW2#show vlan brief
 ```
 
 ## 4.スイッチの設定
