@@ -119,6 +119,7 @@ SW1(config-if)#switchport access vlan 2
 
 * トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
 * トランクポートの設定
+* ネイティブVLANの設定（オプション）
 * DTPの無効化（オプション）
 
 ### 4-1.トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
@@ -165,7 +166,19 @@ SW1(config-if)#switchport nonegotiate
 SW2(config-if)#switchport nonegotiate
 ```
 
-### 4-4.トランクポートの設定確認
+### 4-4.ネイティブVLANの設定（オプション）
+
+作成したスタティックVLANをトランクポートのネイティブVLANとする
+
+```text
+SW1(config-if)#switchport trunk native vlan 2
+```
+
+```text
+SW2(config-if)#switchport trunk native vlan 2
+```
+
+### 4-5.トランクポートの設定確認
 
 ```text
 SW1#show interfaces trunk
