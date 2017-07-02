@@ -92,25 +92,25 @@ SW1#copy running-config startup-config
 * アクセスポートの設定（オプション）
 * スイッチポートにVLANを割り当てる（VLANメンバーシップ）
 
-VLANの作成
+### 3-1.VLANの作成
 
 ```text
 SW1(config)#vlan 2
 ```
 
-LAN名の設定（オプション）
+### 3-2.LAN名の設定（オプション）
 
 ```text
 SW1(config-vlan)#name Dev
 ```
 
-アクセスポートの設定（オプション）
+### 3-3.アクセスポートの設定（オプション）
 
 ```text
 SW1(config-if)#switchport mode access
 ```
 
-スイッチポートにVLANを割り当てる（VLANメンバーシップ）
+#### 3-4.スイッチポートにVLANを割り当てる（VLANメンバーシップ）
 
 ```text
 SW1(config-if)#switchport access vlan 2
