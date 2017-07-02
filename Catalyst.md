@@ -129,10 +129,20 @@ Catalyst 2940
 サポート対象外のため割愛
 ```
 
+```text
+SW1#show interfaces fastEthernet 0/3 capabilities | include Trunk encap
+  Trunk encap. type:     802.1Q
+```
+
 Catalyst 3560
 
 ```text
 SW2(config-if)#switchport trunk encapsulation dot1q
+```
+
+```text
+SW2#show interfaces fastEthernet 0/3 capabilities | include Trunk encap
+  Trunk encap. type:     802.1Q,ISL
 ```
 
 ### 4-2.トランクポートの設定
