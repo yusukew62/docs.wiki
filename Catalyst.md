@@ -87,101 +87,33 @@ SW1#copy running-config startup-config
 
 ## 3.スタティックVLANの設定
 
+* VLANの作成
+* VLAN名の設定（オプション）
+* アクセスポートの設定（オプション）
+* スイッチポートにVLANを割り当てる（VLANメンバーシップ）
+
 VLANの作成
 
 ```text
-SW1>enable
-SW1#configure terminal 
-Enter configuration commands, one per line.  End with CNTL/Z.
 SW1(config)#vlan 2
 ```
 
-VLAN名の設定（任意）
+LAN名の設定（オプション）
 
 ```text
 SW1(config-vlan)#name Dev
 ```
 
-アクセスポートの設定（任意）
+アクセスポートの設定（オプション）
 
 ```text
-SW1(config)#interface fastEthernet 0/2
 SW1(config-if)#switchport mode access
 ```
 
 スイッチポートにVLANを割り当てる（VLANメンバーシップ）
 
 ```text
-SW1(config)#interface fastEthernet 0/2
 SW1(config-if)#switchport access vlan 2
-```
-
-設定の確認  
-VLAN情報の確認
-
-```text
-SW1#show vlan id 2
-
-VLAN Name                             Status    Ports
----- -------------------------------- --------- -------------------------------
-2    Dev                              active    Fa0/2
-
-VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
----- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
-2    enet  100002     1500  -      -      -        -    -        0      0   
-
-Remote SPAN VLAN
-----------------
-Disabled
-
-Primary Secondary Type              Ports
-------- --------- ----------------- ------------------------------------------
-```
-
-switchportのVLAN情報の確認
-
-```text
-SW1#show interfaces fastEthernet 0/2 switchport 
-Name: Fa0/2
-Switchport: Enabled
-Administrative Mode: static access
-Operational Mode: static access
-Administrative Trunking Encapsulation: dot1q
-Operational Trunking Encapsulation: native
-Negotiation of Trunking: Off
-Access Mode VLAN: 2 (Dev)
-Trunking Native Mode VLAN: 1 (default)
-Voice VLAN: none
-Administrative private-vlan host-association: none 
-Administrative private-vlan mapping: none 
-Administrative private-vlan trunk native VLAN: none
-Administrative private-vlan trunk encapsulation: dot1q
-Administrative private-vlan trunk normal VLANs: none
-Administrative private-vlan trunk private VLANs: none
-Operational private-vlan: none
-Trunking VLANs Enabled: ALL
-Pruning VLANs Enabled: 2-1001
-Capture Mode Disabled
-Capture VLANs Allowed: ALL
-Protected: false
-Appliance trust: none
-```
-
-スイッチポートに割り当てたVLAN IDの確認
-
-```text
-SW1#show interfaces status
-
-Port      Name               Status       Vlan       Duplex  Speed Type
-Fa0/1                        connected    1          a-full  a-100 10/100BaseTX
-Fa0/2                        connected    2          a-full    100 10/100BaseTX
-Fa0/3                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/4                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/5                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/6                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/7                        notconnect   1            auto   auto 10/100BaseTX
-Fa0/8                        notconnect   1            auto   auto 10/100BaseTX
-Gi0/1                        notconnect   1            auto   auto 10/100/1000BaseTX
 ```
 
 ## 4.スイッチの設定
