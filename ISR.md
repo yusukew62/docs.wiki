@@ -88,6 +88,7 @@ DSW(config-if)#ip address 172.16.10.254 255.255.255.0
 DSW(config-if)#exit
 ```
 
+VLAN20の設定
 ```text
 DSW(config)#interface vlan 20
 DSW(config-if)#ip address 172.16.20.254 255.255.255.0
