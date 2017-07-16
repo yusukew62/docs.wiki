@@ -251,6 +251,7 @@ RT1(config)#access-list 100 deny icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
 ### 5-2-2.インタフェースへのACL適用
 
 ```text
+RT1(config)#interface fastEthernet 0.10
 RT1(config-subif)#ip access-group 100 out
 ```
 
@@ -260,6 +261,35 @@ RT1(config-subif)#ip access-group 100 out
 1.access-listに設定したIPで疎通できることを確認(172.16.20.1)
 2.IPアドレスを変更(172.16.20.2)
 3.疎通できないことを確認
+```
+
+## 5-3.名前付き標準ACL
+
+### 5-3-1.名前付き標準ACLの作成
+
+例として、拒否したいIPアドレスを登録するブラックリストとして作成  
+Private-Blockという名前付き標準ACLを作成  
+送信元IPアドレスが172.16.20.1のものを拒否  
+それ以外のIPアドレスを許可  
+```text
+RT1(config)#ip access-list standard Private-Block
+RT1(config-std-nacl)#deny 172.16.20.1 0.0.0.0
+RT1(config-std-nacl)#permit 0.0.0.0 255.255.255.255
+```
+
+### 5-3-2.インタフェースへのACL適用
+
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip access-group Private-Block out
+```
+
+### 5-3-3.PCでの動作確認
+
+```text
+1.access-listに設定したIPで疎通できないことを確認(172.16.20.1)
+2.IPアドレスを変更(172.16.20.2)
+3.疎通できることを確認
 ```
 
 ## 8.スイッチの設定
