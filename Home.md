@@ -22,11 +22,11 @@ Note to self
 
 ### 4.Middleware
 
-[[BIND]], [[dhcpd]], [[httpd]], [[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]]
+[[BIND]], [[dhcpd]], [[Fluentd]], [[httpd]], [[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]]
 
 ### 5.System-Tool
 
-[[Ansible]], [[Elasticsearch]], [[Fluentd]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Piwik]], [[Redmine]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Piwik]], [[Redmine]], [[RPMBuild]], [[Serverspec]], [[Yum]]
 
 ### 6.Language / Framework
 
