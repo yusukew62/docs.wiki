@@ -200,6 +200,40 @@ SW2#show vlan brief
 
 ## 5.ACL
 
+## 5-1.番号付き標準ACL
+
+送信元IPアドレスのみ指定できる
+
+### 5-1-1.番号付き標準ACLの作成
+
+172.16.20.1を拒否  
+暗黙の「deny any」への対策として全てのパケットを許可  
+```text
+RT1(config)#access-list 1 deny 172.16.20.1 0.0.0.0
+RT1(config)#access-list 1 permit any
+```
+
+### 5-1-2.インタフェースへのACL適用
+
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip access-group 1 out
+```
+
+### 5-1-3.設定の確認
+
+```text
+RT1#show access-lists 1
+```
+
+### 5-1-3.PCでの動作確認
+
+```text
+1.access-listに設定したIPで疎通できないことを確認(172.16.20.1)
+2.IPアドレスを変更(172.16.20.2)
+3.疎通できることを確認
+```
+
 ## 8.スイッチの設定
 
 ### スタティックMACアドレスの登録／削除
