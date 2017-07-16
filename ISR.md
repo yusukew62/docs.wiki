@@ -51,6 +51,60 @@ RT1(config-if)#no shutdown
 
 ### 3-2.DHCPサーバ
 
+DHCPサーバの設定手順
+
+1.DHCPプールの作成
+2.ネットワークアドレスの指定
+3.デフォルトゲートウェイの指定
+4.DHCPオプションの設定
+5.リース期間の設定（オプション）
+6.除外するIPアドレスの指定
+
+#### 3-2-1.DHCPプールの作成
+
+```text
+RT1(config)#ip dhcp pool LANUser
+```
+
+#### 3-2-2.ネットワークアドレスの指定
+
+```text
+RT1(dhcp-config)#network 172.16.20.0 255.255.255.0
+```
+
+#### 3-2-3.デフォルトゲートウェイの指定
+
+```text
+RT1(dhcp-config)#default-router 172.16.20.254
+```
+
+#### 3-2-4.DHCPオプションの設定
+
+```text
+RT1(dhcp-config)#domain-name yusukew62.com
+```
+
+#### 3-2-5.リース期間の設定（オプション）
+
+```text
+RT1(dhcp-config)#lease 0 12
+```
+
+#### 3-2-6.除外するIPアドレスの指定
+
+```text
+RT1(config)#ip dhcp excluded-address 172.16.20.101 172.16.20.254
+```
+
+#### 3-2-7.DHCPサーバ機能の確認
+
+DHCPプールの表示、アドレスバインディング情報の表示、アドレス競合の表示
+```text
+RT1#show ip dhcp pool
+RT1#show ip dhcp binding
+RT1#show ip dhcp conflict
+```
+
 ## 3.その他
 
 ### 3-1.割り込みメッセージのコマンド再表示
