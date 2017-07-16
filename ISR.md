@@ -38,6 +38,19 @@ RT1#copy running-config startup-config
 Destination filename [startup-config]?
 ```
 
+## 3.DHCP
+
+### 3-1.DHCPクライアント
+
+Fa1をDHCPクライアントとしてIPアドレス取得
+```text
+RT1(config)#interface fastEthernet 1
+RT1(config-if)#ip address dhcp
+RT1(config-if)#no shutdown
+```
+
+### 3-2.DHCPサーバ
+
 ## 3.その他
 
 ### 3-1.割り込みメッセージのコマンド再表示
