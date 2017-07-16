@@ -318,6 +318,7 @@ RT1(config-subif)#ip access-group INSIDE-Block out
 1.access-listに設定したIPで疎通できることを確認(172.16.20.1)
 2.IPアドレスを変更(172.16.20.2)
 3.疎通できないことを確認
+```
 
 ## 8.スイッチの設定
 
