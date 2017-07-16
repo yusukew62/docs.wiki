@@ -8,17 +8,17 @@ Note to self
 
 ## Note
 
-### 1.Device
-
-[[Catalyst]], [[ISR]]
-
-### 2.OS
+### 1.OS
 
 [[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]], [[IOS]]
 
-### 3.Virtualization
+### 2.Virtualization
 
 [[Docker]], [[OpenStack]], [[Vagrant]]
+
+### 3.Network
+
+[[Catalyst]], [[ISR]], [[Routing]]
 
 ### 4.Middleware
 
