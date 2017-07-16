@@ -292,6 +292,33 @@ RT1(config-subif)#ip access-group Private-Block out
 3.疎通できることを確認
 ```
 
+## 5-4.名前付き拡張ACL
+
+### 5-4-1.名前付き拡張ACLの作成
+
+例として、許可したいIPアドレスを登録するホワイトリストとして作成  
+INSIDE-Blockという名前付き標準ACLを作成  
+送信元IPアドレスが172.16.20.1のものを許可  
+それ以外のIPアドレスを拒否  
+```text
+RT1(config)#ip access-list extended INSIDE-Block
+RT1(config-ext-nacl)#permit icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
+```
+
+### 5-4-2.インタフェースへのACL適用
+
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip access-group INSIDE-Block out
+```
+
+### 5-4-3.PCでの動作確認
+
+```text
+1.access-listに設定したIPで疎通できることを確認(172.16.20.1)
+2.IPアドレスを変更(172.16.20.2)
+3.疎通できないことを確認
+
 ## 8.スイッチの設定
 
 ### スタティックMACアドレスの登録／削除
