@@ -135,7 +135,37 @@ icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 --- 172.16.10.2        172.16.20.1        ---                ---
 ```
 
-### 4-2.ダイナミックNAｔ
+### 4-2.ダイナミックNAT
+
+
+Fa0.10をOutsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip nat outside
+```
+
+Fa0.20をInsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.20
+RT1(config-subif)#ip nat inside
+```
+
+172.16.10.4～172.16.10.7をPoolアドレスとして作成  
+変換対象となる内部ローカルアドレスをACLで指定  
+```text
+RT1(config)#ip nat pool DNAT 172.16.10.4 172.16.10.7 netmask 255.255.255.248
+RT1(config)#ip nat inside source list 1 pool DNAT
+```
+
+PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
+NAT変換を確認
+```text
+RT1#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+udp 172.16.10.4:53     172.16.10.254:53   172.16.10.1:63021  172.16.10.1:63021
+udp 172.16.10.4:53     172.16.10.254:53   172.16.10.1:63636  172.16.10.1:63636
+--- 172.16.10.4        172.16.10.254      ---                ---
+```
 
 ## 5.PAT
 
