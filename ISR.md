@@ -133,6 +133,7 @@ RT1#show ip nat translations
 Pro Inside global      Inside local       Outside local      Outside global
 icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 --- 172.16.10.2        172.16.20.1        ---                ---
+```
 
 ### 4-2.ダイナミックNAｔ
 
