@@ -137,7 +137,6 @@ icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 
 ### 4-2.ダイナミックNAT
 
-
 Fa0.10をOutsideとして設定
 ```text
 RT1(config)#interface fastEthernet 0.10
@@ -170,6 +169,34 @@ udp 172.16.10.4:53     172.16.10.254:53   172.16.10.1:63636  172.16.10.1:63636
 ## 5.PAT
 
 ### 5-1.プールに定義されたアドレスを使用して変換したPAT
+
+Fa0.10をOutsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip nat outside
+```
+
+Fa0.20をInsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.20
+RT1(config-subif)#ip nat inside
+```
+
+Fa0.20の172.16.10.4をNATプールとして作成
+```text
+RT1(config)#ip nat pool DPAT 172.16.20.4 172.16.20.4 netmask 255.255.255.248
+RT1(config)#ip nat inside source list 1 pool DPAT overload
+```
+
+PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
+NAT変換を確認
+```text
+RT1#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+udp 172.16.20.4:1      172.16.10.254:53   172.16.10.1:57134  172.16.10.1:57134
+udp 172.16.20.4:2      172.16.10.254:53   172.16.10.1:57316  172.16.10.1:57316
+udp 172.16.20.4:3      172.16.10.254:53   172.16.10.1:62835  172.16.10.1:62835
+```
 
 ### 5-2.外部インターフェイスのアドレスを使用して変換したPAT
 
