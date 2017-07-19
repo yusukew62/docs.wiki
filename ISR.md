@@ -105,6 +105,43 @@ RT1#show ip dhcp binding
 RT1#show ip dhcp conflict
 ```
 
+## 4.NAT
+
+### 4-1.スタティックNAT
+
+Fa0.10をOutsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip nat outside
+```
+
+Fa0.20をInsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.20
+RT1(config-subif)#ip nat inside
+```
+
+Fa0.20の172.16.20.1をFa0.10の172.16.10.2へNAT変換
+```text
+RT1(config)#ip nat inside source static 172.16.20.1 172.16.10.2
+```
+
+PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
+NAT変換を確認
+```text
+RT1#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
+--- 172.16.10.2        172.16.20.1        ---                ---
+
+### 4-2.ダイナミックNAｔ
+
+## 5.PAT
+
+### 5-1.プールに定義されたアドレスを使用して変換したPAT
+
+### 5-2.外部インターフェイスのアドレスを使用して変換したPAT
+
 ## 3.その他
 
 ### 3-1.割り込みメッセージのコマンド再表示
