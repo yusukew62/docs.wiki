@@ -200,16 +200,43 @@ udp 172.16.20.4:3      172.16.10.254:53   172.16.10.1:62835  172.16.10.1:62835
 
 ### 5-2.外部インターフェイスのアドレスを使用して変換したPAT
 
-## 3.その他
+Fa0.10をOutsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.10
+RT1(config-subif)#ip nat outside
+```
 
-### 3-1.割り込みメッセージのコマンド再表示
+Fa0.20をInsideとして設定
+```text
+RT1(config)#interface fastEthernet 0.20
+RT1(config-subif)#ip nat inside
+```
+
+変換対象となる内部ローカルアドレスをACLで指定  
+PATの定義  
+```text
+RT1(config)#access-list 1 permit 172.16.20.0 0.0.0.255
+RT1(config)#ip nat inside source list 1 interface fastEthernet 0.10 overload
+```
+
+PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
+NAT変換を確認
+```text
+RT1#show ip nat translations
+Pro Inside global      Inside local       Outside local      Outside global
+icmp 172.16.10.254:1   172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
+```
+
+## 6.その他
+
+### 6-1.割り込みメッセージのコマンド再表示
 
 ```text
 RT1(config)#line console 0
 RT1(config-line)#logging synchronous
 ```
 
-### 3-2.インターフェイス説明文
+### 6-2.インターフェイス説明文
 
 ```text
 RT1(config-if)#description Home Network
