@@ -226,20 +226,3 @@ RT1#show ip nat translations
 Pro Inside global      Inside local       Outside local      Outside global
 icmp 172.16.10.254:1   172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 ```
-
-## 6.その他
-
-### 6-1.割り込みメッセージのコマンド再表示
-
-```text
-RT1(config)#line console 0
-RT1(config-line)#logging synchronous
-```
-
-### 6-2.インターフェイス説明文
-
-```text
-RT1(config-if)#description Home Network
-RT1(config-if)#do show interface fastethernet 0 | include Description
-  Description: Home Network
-```
