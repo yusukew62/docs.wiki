@@ -65,3 +65,24 @@ C:\Users\Yusuke\AppData\Roaming\Sublime Text 3\Packages\User\hello.sublime-snipp
 ```text
 	echo "Hi, yusukew62";
 ```
+
+## ビルド
+
+### ビルド作成
+
+Tools -> Build System -> New Build System...
+
+```text
+{
+	"cmd": ["php", "$file"]
+}
+```
+
+以下の場所に保存、ファイルの拡張子は"sublime-build"としなければbuildと解釈されない  
+
+```text
+C:\Users\Yusuke\AppData\Roaming\Sublime Text 3\Packages\User\php.sublime-build
+```
+
+Tools -> Build System -> 先ほど作成したphpがあることを確認して選択  
+Tools -> Build System -> Build を押下して実行されることを確認
