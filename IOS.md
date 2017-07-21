@@ -1,8 +1,32 @@
 # IOS
 
-## Catalyst
+## 1.ネットワークデバイスの管理とセキュリティ
 
-### ユーザEXECモードコマンド
+### 1-1.パスワードによる管理アクセスの保護
+
+
+## 2.その他
+
+### 2-1.割り込みメッセージのコマンド再表示
+
+```text
+RT1(config)#line console 0
+RT1(config-line)#logging synchronous
+```
+
+### 2-2.インターフェイス説明文
+
+```text
+RT1(config-if)#description Home Network
+RT1(config-if)#do show interface fastethernet 0 | include Description
+  Description: Home Network
+```
+
+## 参考
+
+### Catalyst
+
+#### ユーザEXECモードコマンド
 
 ```
 SW1>?
@@ -32,7 +56,7 @@ Exec commands:
   where            List active connections
 ```
 
-### 特権EXECモードコマンド
+#### 特権EXECモードコマンド
 
 ```
 SW1#?
@@ -95,7 +119,7 @@ Exec commands:
   write            Write running configuration to memory, network, or terminal
 ```
 
-### ユーザEXECモードと特権EXECモードの差分
+#### ユーザEXECモードと特権EXECモードの差分
 
 ```diff
 --- user_exec   2017-07-01 15:07:15.853718262 +0900
