@@ -8,9 +8,9 @@ Note to self
 
 ## Note
 
-### 1.OS
+### 1.Linux / Windows
 
-[[CentOS6]], [[CentOS7]], [[Linux Kernel]], [[Windows Server]], [[VyOS]], [[IOS]]
+[[Linux Kernel]], [[CentOS6]], [[CentOS7]], [[Windows Server]], [[VyOS]]
 
 ### 2.Virtualization
 
@@ -18,7 +18,7 @@ Note to self
 
 ### 3.Network
 
-[[Catalyst]], [[ISR]], [[Routing]]
+[[IOS]], [[Catalyst]], [[ISR]], [[Routing]]
 
 ### 4.Middleware
 
