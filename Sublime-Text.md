@@ -86,3 +86,12 @@ C:\Users\Yusuke\AppData\Roaming\Sublime Text 3\Packages\User\php.sublime-build
 
 Tools -> Build System -> 先ほど作成したphpがあることを確認して選択  
 Tools -> Build System -> Build を押下して実行されることを確認
+
+
+## パッケージ
+
+### PackageControlの導入
+
+* [PackageControlのインストール](https://packagecontrol.io/installation)
+
+View -> Show Console -> コンソールに上記サイトのPythonコードをコピー＆ペースト -> エンターで実行
