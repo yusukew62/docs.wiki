@@ -195,6 +195,46 @@ Thread 1 (Thread 0x7f2a47b6f7e0 (LWP 17422)):
 #7  0x0000000000624203 in main ()
 ```
 
+### layout画面の表示
+
+layoutコマンドでソースコードやアセンブリコードを表示できる
+
+```bash
+(gdb) layout src
+(gdb) layout asm
+```
+
+## gdbserverについて
+
+gdbserverのインストール
+
+```bash
+# yum install gdb-gdbserver
+```
+
+**サーバ側操作**
+
+gdbserverの起動
+
+```bash
+# gdbserver localhost:12345 ./hello
+```
+
+**クライアント側操作**
+
+gdbコマンドを起動し、gdbserverへ接続
+
+```bash
+# gdb -q hello
+(gdb) target extended-remote localhost:12345
+```
+
+終了は以下のコマンド
+
+```bash
+(gdb) monitor exit
+```
+
 ## 参考
 
 [gdb](http://linuxjm.osdn.jp/html/GNU_gdb/man1/gdb.1.html)  
