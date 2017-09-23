@@ -81,54 +81,32 @@ www.nifty.com.          93      IN      A       222.158.213.147
 
 ## whoisクライアント
 
+whoisインストール
 ```bash
-$ whois www.nifty.com
-[Querying whois.verisign-grs.com]
+# yum install jwhois
+```
+ドメイン名の登録を確認
+```bash
+# whois nifty.com| head -n20
 [Querying whois.verisign-grs.com]
 [whois.verisign-grs.com]
-
-Whois Server Version 2.0
-
-Domain names in the .com and .net domains can now be registered
-with many different competing registrars. Go to http://www.internic.net
-for detailed information.
-
-No match for domain "WWW.NIFTY.COM".
->>> Last update of whois database: Wed, 01 Feb 2017 13:33:47 GMT <<<
-
-NOTICE: The expiration date displayed in this record is the date the
-registrar's sponsorship of the domain name registration in the registry is
-currently set to expire. This date does not necessarily reflect the expiration
-date of the domain name registrant's agreement with the sponsoring
-registrar.  Users may consult the sponsoring registrar's Whois database to
-view the registrar's reported date of expiration for this registration.
-
-TERMS OF USE: You are not authorized to access or query our Whois
-database through the use of electronic processes that are high-volume and
-automated except as reasonably necessary to register domain names or
-modify existing registrations; the Data in VeriSign Global Registry
-Services' ("VeriSign") Whois database is provided by VeriSign for
-information purposes only, and to assist persons in obtaining information
-about or related to a domain name registration record. VeriSign does not
-guarantee its accuracy. By submitting a Whois query, you agree to abide
-by the following terms of use: You agree that you may use this Data only
-for lawful purposes and that under no circumstances will you use this Data
-to: (1) allow, enable, or otherwise support the transmission of mass
-unsolicited, commercial advertising or solicitations via e-mail, telephone,
-or facsimile; or (2) enable high volume, automated, electronic processes
-that apply to VeriSign (or its computer systems). The compilation,
-repackaging, dissemination or other use of this Data is expressly
-prohibited without the prior written consent of VeriSign. You agree not to
-use electronic processes that are automated and high-volume to access or
-query the Whois database except as reasonably necessary to register
-domain names or modify existing registrations. VeriSign reserves the right
-to restrict your access to the Whois database in its sole discretion to ensure
-operational stability.  VeriSign may restrict or terminate your access to the
-Whois database for failure to abide by these terms of use. VeriSign
-reserves the right to modify these terms at any time.
-
-The Registry database contains ONLY .COM, .NET, .EDU domains and
-Registrars.
+   Domain Name: NIFTY.COM
+   Registry Domain ID: 5586877_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois2016.jprs.jp
+   Registrar URL: http://jprs.jp/registrar/
+   Updated Date: 2016-10-05T17:00:43Z
+   Creation Date: 1998-10-08T04:00:00Z
+   Registry Expiry Date: 2017-10-07T04:00:00Z
+   Registrar: Japan Registry Services Co., Ltd.
+   Registrar IANA ID: 1485
+   Registrar Abuse Contact Email: gtld-abuse@jprs.jp
+   Registrar Abuse Contact Phone: +81.352158457
+   Domain Status: ok https://icann.org/epp#ok
+   Name Server: ONS0.NIFTY.AD.JP
+   Name Server: ONS1.NIFTY.AD.JP
+   DNSSEC: unsigned
+   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/
+>>> Last update of whois database: 2017-09-23T15:10:37Z <<<
 ```
 
 ## BINDサーバ
