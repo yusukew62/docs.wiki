@@ -2,7 +2,7 @@
 
 ## 環境構築
 
-yumでMercurialをインストールする
+yumでMercurialをインストールする  
 [参考](https://www.mercurial-scm.org/wiki/JapaneseDownload)  
 
 ```bash
