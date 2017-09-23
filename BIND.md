@@ -1,18 +1,15 @@
 # BIND
 
-## 名前解決の仕組み
+## 0.名前解決の仕組み
 
 * [DNSの仕組みの基本を理解しよう](http://www.atmarkit.co.jp/ait/articles/0112/18/news001.html)
 
-## 名前解決クライアント
+## 1.DNSクライアント（スタブリゾルバ）
 
 ```bash
 $ yum install bind-utils
 ```
-
-### コマンド例
-
-#### host
+### 1-1.host
 
 レコードタイプを指定して引く
 
@@ -56,7 +53,7 @@ www.google.com has address 172.217.25.196
 www.google.com has IPv6 address 2404:6800:4004:81a::2004
 ```
 
-#### dig
+### 1-2.dig
 
 ```bash
 $ dig www.nifty.com
@@ -79,7 +76,7 @@ www.nifty.com.          93      IN      A       222.158.213.147
 ;; MSG SIZE  rcvd: 47
 ```
 
-## whoisクライアント
+### 1-3.whoisクライアント
 
 whoisインストール
 ```bash
@@ -109,9 +106,11 @@ whoisインストール
 >>> Last update of whois database: 2017-09-23T15:10:37Z <<<
 ```
 
-## BINDサーバ
+## 2.DNSサーバ
 
-### RPMからインストールする場合
+### 2-1.インストール
+
+#### RPMからインストールする場合
 
 提供されているパッケージは古いことが多いのでおすすめしない
 
@@ -119,7 +118,7 @@ whoisインストール
 $ yum install bind bind-chroot
 ```
 
-### ソースからインストールする場合
+#### ソースからインストールする場合
 
 コンパイルに必要なパッケージ類をインストール
 
@@ -149,8 +148,17 @@ configureを実行
 # /var/named/sbin/named -v
 BIND 9.11.2 <id:0a2b929>
 ```
+hintファイルの取得
+```
+# wget https://www.internic.net/domain/named.root
+# mv named.root /var/named/etc/
+```
 
-## 内部向けDNSキャッシュサーバ
+## 3.内部向けフォワーダ
+
+## 4.内部向けコンテンツ
+
+## 5.外部向けフルサービスリゾルバ
 
 ### サーバ側設定
 named.confの設定
