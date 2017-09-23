@@ -158,6 +158,53 @@ hintファイルの取得
 
 ## 4.内部向けコンテンツ
 
+```bash
+# cat /var/named/db.yusukew62.net
+$TTL    86400
+yusukew62.net.  IN      SOA     ns01.yusukew62.net.     (
+                hostmaster.yusukew62.net.       ;RNAME
+                2017092400                      ;Serial
+                1h                              ;Refresh
+                15m                             ;Retry
+                30d                             ;Expire
+                1h                              ;Minimum
+)
+
+yusukew62.net.  IN      NS      ns01.yusukew62.net.
+yusukew62.net.  IN      NS      ns02.yusukew62.net.
+
+ns01.yusukew62.net.     IN      A       192.168.1.111
+ns02.yusukew62.net.     IN      A       192.168.1.112
+proxy01.yusukew62.net.  IN      A       192.168.1.62
+```
+@は現在のorigin（yusukew62.net)を示すので以下のように書き換え可能  
+
+```bash
+# cat /var/named/db.yusukew62.net
+$TTL    86400
+@       IN      SOA     ns01    (
+                hostmaster      ;RNAME
+                2017092400      ;Serial
+                1h              ;Refresh
+                15m             ;Retry
+                30d             ;Expire
+                1h              ;Minimum
+)
+
+        IN      NS      ns01.yusukew62.net.
+        IN      NS      ns02.yusukew62.net.
+
+ns01    IN      A       192.168.1.111
+ns02    IN      A       192.168.1.112
+proxy01 IN      A       192.168.1.62
+```
+ゾーンファイルにエラーがあると読み込めないので注意
+```bash
+# cat /var/log/messages
+Sep 24 03:59:54 ns01 named[2042]: zone yusukew62.net/IN: NS 'ns01.yusukew62.net' has no address records (A or AAAA)
+Sep 24 03:59:54 ns01 named[2042]: zone yusukew62.net/IN: not loaded due to errors.
+```
+
 ## 5.外部向けフルサービスリゾルバ
 
 ### サーバ側設定
