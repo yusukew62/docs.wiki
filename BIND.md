@@ -124,261 +124,30 @@ $ yum install bind bind-chroot
 コンパイルに必要なパッケージ類をインストール
 
 ```bash
-# yum groupinstall "Development tools"
-# yum install gcc make perl-Net-DNS openssl-devel
-# yum install wget sysstat ntpdate
+# yum remove bind-libs
+# yum groupinstall Development tools
+# yum install gcc make perl-Net-DNS openssl-devel ntpdate
 ```
 
 ソースをダウンロード、展開する
 
 ```bash
 # curl -sO ftp://ftp.isc.org/isc/bind9/9.11.0-P2/bind-9.11.0-P2.tar.gz
-# ls -l bind-9.11.0-P2.tar.gz
--rw-r--r-- 1 root root 9677204  2月  6 07:36 2017 bind-9.11.0-P2.tar.gz
-# tar zxvf bind-9.11.0-P2.tar.gz
-# mv bind-9.11.0-P2 /usr/local/src/
+# mv bind-9.11.0-P2.tar.gz /usr/local/src/
+# cd /usr/local/src/
+# tar zxf bind-9.11.0-P2.tar.gz
 # cd /usr/local/src/bind-9.11.0-P2
-```
-
-以下configureオプションをもとに configureを実行する
-
-```bash
-# ./configure --help
-`configure' configures BIND 9.11 to adapt to many kinds of systems.
-
-Usage: ./configure [OPTION]... [VAR=VALUE]...
-
-To assign environment variables (e.g., CC, CFLAGS...), specify them as
-VAR=VALUE.  See below for descriptions of some of the useful variables.
-
-Defaults for the options are specified in brackets.
-
-Configuration:
-  -h, --help              display this help and exit
-      --help=short        display options specific to this package
-      --help=recursive    display the short help of all the included packages
-  -V, --version           display version information and exit
-  -q, --quiet, --silent   do not print `checking ...' messages
-      --cache-file=FILE   cache test results in FILE [disabled]
-  -C, --config-cache      alias for `--cache-file=config.cache'
-  -n, --no-create         do not create output files
-      --srcdir=DIR        find the sources in DIR [configure dir or `..']
-
-Installation directories:
-  --prefix=PREFIX         install architecture-independent files in PREFIX
-                          [/usr/local]
-  --exec-prefix=EPREFIX   install architecture-dependent files in EPREFIX
-                          [PREFIX]
-
-By default, `make install' will install all the files in
-`/usr/local/bin', `/usr/local/lib' etc.  You can specify
-an installation prefix other than `/usr/local' using `--prefix',
-for instance `--prefix=$HOME'.
-
-For better control, use the options below.
-
-Fine tuning of the installation directories:
-  --bindir=DIR            user executables [EPREFIX/bin]
-  --sbindir=DIR           system admin executables [EPREFIX/sbin]
-  --libexecdir=DIR        program executables [EPREFIX/libexec]
-  --sysconfdir=DIR        read-only single-machine data [PREFIX/etc]
-  --sharedstatedir=DIR    modifiable architecture-independent data [PREFIX/com]
-  --localstatedir=DIR     modifiable single-machine data [PREFIX/var]
-  --libdir=DIR            object code libraries [EPREFIX/lib]
-  --includedir=DIR        C header files [PREFIX/include]
-  --oldincludedir=DIR     C header files for non-gcc [/usr/include]
-  --datarootdir=DIR       read-only arch.-independent data root [PREFIX/share]
-  --datadir=DIR           read-only architecture-independent data [DATAROOTDIR]
-  --infodir=DIR           info documentation [DATAROOTDIR/info]
-  --localedir=DIR         locale-dependent data [DATAROOTDIR/locale]
-  --mandir=DIR            man documentation [DATAROOTDIR/man]
-  --docdir=DIR            documentation root [DATAROOTDIR/doc/bind]
-  --htmldir=DIR           html documentation [DOCDIR]
-  --dvidir=DIR            dvi documentation [DOCDIR]
-  --pdfdir=DIR            pdf documentation [DOCDIR]
-  --psdir=DIR             ps documentation [DOCDIR]
-
-  NOTE: If PREFIX is not set, then the default values for --sysconfdir
-  and --localstatedir are /etc and /var, respectively.
-
-System types:
-  --build=BUILD     configure for building on BUILD [guessed]
-  --host=HOST       cross-compile to build programs to run on HOST [BUILD]
-
-Optional Features:
-  --disable-option-checking  ignore unrecognized --enable/--with options
-  --disable-FEATURE       do not include FEATURE (same as --enable-FEATURE=no)
-  --enable-FEATURE[=ARG]  include FEATURE [ARG=yes]
-  --enable-shared[=PKGS]  build shared libraries [default=yes]
-  --enable-static[=PKGS]  build static libraries [default=yes]
-  --enable-fast-install[=PKGS]
-                          optimize for fast installation [default=yes]
-  --disable-libtool-lock  avoid locking (might break parallel builds)
-  --enable-libbind	  deprecated
-  --enable-warn-shadow	  turn on -Wshadow when compiling
-  --enable-warn-error	  turn on -Werror when compiling
-  --enable-developer      enable developer build settings
-  --enable-afl		  enable American Fuzzy Lop test harness [default=no]
-  --enable-seccomp        enable support for libseccomp system call filtering
-                          [default=no]
-  --enable-kqueue         use BSD kqueue when available [default=yes]
-  --enable-epoll          use Linux epoll when available [default=auto]
-  --enable-devpoll        use /dev/poll when available [default=yes]
-  --enable-threads        enable multithreading
-  --enable-native-pkcs11  use native PKCS11 for all crypto [default=no]
-  --enable-openssl-hash   use OpenSSL for hash functions [default=no]
-  --enable-openssl-version-check
-                          check OpenSSL version [default=yes]
-  --enable-largefile	  64-bit file support
-  --enable-backtrace      log stack backtrace on abort [default=yes]
-  --enable-symtable       use internal symbol table for backtrace
-			  [all|minimal(default)|none]
-  --enable-ipv6           use IPv6 default=autodetect
-  --enable-getifaddrs     enable the use of getifaddrs() [yes|no].
-  --disable-isc-spnego    use SPNEGO from GSSAPI library
-  --disable-chroot        disable chroot
-  --disable-linux-caps	  disable linux capabilities
-  --enable-atomic	  enable machine specific atomic operations
-			  [default=autodetect]
-  --enable-fixed-rrset    enable fixed rrset ordering [default=no]
-  --disable-rpz-nsip	  disable rpz-nsip rules [default=enabled]
-  --disable-rpz-nsdname	  disable rpz-nsdname rules [default=enabled]
-  --enable-filter-aaaa    enable filtering of AAAA records [default=no]
-  --enable-dnstap         enable dnstap support (requires fstrm, protobuf-c)
-  --enable-querytrace     enable very verbose query trace logging [default=no]
-  --enable-full-report	  report values of all configure options
-
-Optional Packages:
-  --with-PACKAGE[=ARG]    use PACKAGE [ARG=yes]
-  --without-PACKAGE       do not use PACKAGE (same as --with-PACKAGE=no)
-  --with-pic[=PKGS]       try to use only PIC/non-PIC objects [default=use
-                          both]
-  --with-gnu-ld           assume the C compiler uses GNU ld [default=no]
-  --with-sysroot=DIR Search for dependent libraries within DIR
-                        (or the compiler's sysroot if not specified).
-  --with-python=PATH      specify path to python interpreter
-  --with-geoip=PATH       Build with GeoIP support (yes|no|path)
-  --with-gssapi=[PATH|[/path/]krb5-config]      Specify path for system-supplied GSSAPI [default=yes]
-  --with-randomdev=PATH   Specify path for random device
-  --with-locktype=ARG     Specify mutex lock type (adaptive or standard)
-  --with-libtool          use GNU libtool
-  --with-openssl=PATH     Build with OpenSSL yes|no|path.
-			  (Crypto is required for DNSSEC)
-  --with-pkcs11=PATH      Build with PKCS11 support yes|no|path
-			  (PATH is for the PKCS11 provider)
-  --with-ecdsa            Crypto ECDSA
-  --with-gost             Crypto GOST yes|no|raw|asn1.
-  --with-aes              Crypto AES
-  --with-cc-alg=ALG      choose the algorithm for Client Cookie [aes|sha1|sha256]
-  --with-lmdb=PATH        build with LMDB library yes|no|path
-  --with-libxml2=PATH     build with libxml2 library yes|no|path
-  --with-libjson=PATH     build with libjson0 library yes|no|path
-  --with-zlib=PATH        build with zlib for HTTP compression [default=yes]
-  --with-purify=PATH      use Rational purify
-  --with-gperftools-profiler  use gperftools CPU profiler
-  --with-kame=PATH	  use Kame IPv6 default path /usr/local/v6
-  --with-readline=LIBSPEC    specify readline library default auto
-
-  --with-protobuf-c=path  Path where protobuf-c is installed, for dnstap
-  --with-libfstrm=path    Path where libfstrm is installed, for dnstap
-  --with-docbook-xsl=PATH specify path for Docbook-XSL stylesheets
-  --with-idn=MPREFIX      enable IDN support using idnkit default PREFIX
-  --with-libiconv=IPREFIX GNU libiconv are in IPREFIX default PREFIX
-  --with-iconv=LIBSPEC    specify iconv library default -liconv
-  --with-idnlib=ARG       specify libidnkit
-  --with-atf=ARG          support Automated Test Framework
-  --with-tuning=ARG       Specify server tuning (large or default)
-  --with-dlopen=ARG       support dynamically loadable DLZ drivers
-  --with-dlz-postgres=PATH   Build with Postgres DLZ driver yes|no|path.
-			       (Required to use Postgres with DLZ)
-  --with-dlz-mysql=PATH   Build with MySQL DLZ driver yes|no|path.
-			       (Required to use MySQL with DLZ)
-  --with-dlz-bdb=PATH   Build with Berkeley DB DLZ driver yes|no|path.
-			       (Required to use Berkeley DB with DLZ)
-  --with-dlz-filesystem=ARG    Build with filesystem DLZ driver yes|no.
-			       (Required to use file system driver with DLZ)
-  --with-dlz-ldap=PATH   Build with LDAP DLZ driver yes|no|path.
-			       (Required to use LDAP with DLZ)
-  --with-dlz-odbc=PATH   Build with ODBC DLZ driver yes|no|path.
-			       (Required to use ODBC with DLZ)
-  --with-dlz-stub=ARG    Build with stub DLZ driver yes|no.
-			       (Required to use stub driver with DLZ)
-  --with-make-clean       run "make clean" at end of configure [yes|no]
-
-Some influential environment variables:
-  CC          C compiler command
-  CFLAGS      C compiler flags
-  LDFLAGS     linker flags, e.g. -L<lib dir> if you have libraries in a
-              nonstandard directory <lib dir>
-  LIBS        libraries to pass to the linker, e.g. -l<library>
-  CPPFLAGS    (Objective) C/C++ preprocessor flags, e.g. -I<include dir> if
-              you have headers in a nonstandard directory <include dir>
-  CPP         C preprocessor
-
-Use these variables to override the choices made by `configure' or to help
-it to find libraries and programs with nonstandard names/locations.
-
-Professional support for BIND is provided by Internet Systems Consortium,
-Inc.  Information about paid support and training options is available at
-https://www.isc.org/support.
-
-Help can also often be found on the BIND Users mailing list
-(https://lists.isc.org/mailman/listinfo/bind-users) or in the #bind
-channel of the Freenode IRC service.
-
-Report bugs to <bind9-bugs@isc.org>.
-BIND home page: <https://www.isc.org/downloads/BIND/>.
 ```
 configureを実行
 ```bash
-# ./configure --prefix=/var/named/chroot --enable-threads --with-openssl=yes --enable-openssl-version-check --disable-ipv6
+# ./configure --prefix=/var/named
 # make
-```
-testを実行
-```bash
-# ls -l bin/tests/system/ifconfig.sh                                                            
--rwxr-xr-x 1 10292 9901 5208 12月 12 07:05 2016 bin/tests/system/ifconfig.sh
-# bin/tests/system/ifconfig.sh up                                                            
-# make test
-```
-make testで失敗した場合、ソースディレクトリのオーナーを make test実行ユーザと同一にする必要があるらしい？
-```bash
-# ls -ld /usr/local/src/bind-9.11.0-P2
-drwxr-xr-x 12 10292 9901 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
-# chown -R root:root /usr/local/src/bind-9.11.0-P2
-# ls -ld /usr/local/src/bind-9.11.0-P2
-drwxr-xr-x 12 root root 4096  2月  6 08:05 2017 /usr/local/src/bind-9.11.0-P2
-# make test
-(省略)
-I:System test result summary:
-I:      77 PASS
-I:       5 SKIPPED
-I:       2 UNTESTED
-make[3]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests/system' から出ます
-make[2]: ディレクトリ `/usr/local/src/bind-9.11.0-P2/bin/tests' から出ます
-make[1]: ディレクトリ `/usr/local/src/bind-9.11.0-P2' から出ます
-```
-インストール
-```bash
 # make install
 ```
 インストール後確認
 ```bash
-# ls -ld /var/named/
-drwxr-x---. 6 root named 4096  2月  6 08:53 2017 /var/named/
-# ls -ld /var/named/chroot/
-drwxr-xr-x 9 root root 4096  2月  6 09:25 2017 /var/named/chroot/
-# ls -l /var/named/chroot/
-合計 28
-drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 bin
-drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 etc
-drwxr-xr-x 12 root root 4096  2月  6 09:25 2017 include
-drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 lib
-drwxr-xr-x  2 root root 4096  2月  6 09:25 2017 sbin
-drwxr-xr-x  3 root root 4096  2月  6 09:25 2017 share
-drwxr-xr-x  3 root root 4096  2月  6 08:53 2017 var
-# /var/named/chroot/sbin/named -v
-BIND 9.11.0-P2 <id:9713922>
+# /var/named/sbin/named -v
+BIND 9.11.2 <id:0a2b929>
 ```
 
 ## 内部向けDNSキャッシュサーバ
