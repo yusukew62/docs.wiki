@@ -14,12 +14,7 @@ $ yum install bind-utils
 
 #### host
 
-MXレコードタイプを指定してレコードを引く
-
-```bash
-$ host -t mx nifty.com
-nifty.com mail is handled by 10 mx2.nifty.com.
-```
+レコードタイプを指定して引く
 
 ```bash
 $ host -t a www.nifty.co.jp
