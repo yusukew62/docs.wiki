@@ -110,17 +110,19 @@ whoisインストール
 
 ### 2-1.インストール
 
-iptablesで53/tcp(ゾーン転送), 53/udp(名前解決)を許可する
+iptablesで53/tcp(ゾーン転送), 53/udp(名前解決)を許可する  
+namedをリモートで制御する場合は953/tcp(rndc）を許可する
 ```diff
 # diff -wu /etc/sysconfig/iptables.org /etc/sysconfig/iptables
 --- /etc/sysconfig/iptables.org 2017-09-23 23:17:44.906999887 +0900
-+++ /etc/sysconfig/iptables     2017-09-24 04:23:13.531553157 +0900
-@@ -8,6 +8,8 @@
++++ /etc/sysconfig/iptables     2017-09-24 10:49:30.902543076 +0900
+@@ -8,6 +8,9 @@
  -A INPUT -p icmp -j ACCEPT
  -A INPUT -i lo -j ACCEPT
  -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
 +-A INPUT -m state --state NEW -m tcp -p tcp --dport 53 -j ACCEPT
 +-A INPUT -m state --state NEW -m udp -p udp --dport 53 -j ACCEPT
++-A INPUT -m state --state NEW -m udp -p udp --dport 953 -j ACCEPT
  -A INPUT -j REJECT --reject-with icmp-host-prohibited
  -A FORWARD -j REJECT --reject-with icmp-host-prohibited
  COMMIT
@@ -164,18 +166,43 @@ configureを実行
 # /var/named/sbin/named -v
 BIND 9.11.2 <id:0a2b929>
 ```
-
-rndcを使用する
+rndcを使用する場合は共有秘密鍵を作成
 ```bash
 # /var/named/sbin/rndc status
 rndc: neither /var/named/etc/rndc.conf nor /var/named/etc/rndc.key was found
 # /var/named/sbin/rndc-confgen -a -b 512 -k rndc
 wrote key file "/var/named/etc/rndc.key"
 ```
-時間がかかる場合は乱数生成器の/dev/randomのエントロピー・プールが枯渇している恐れがある
+時間がかかる場合は乱数生成器の/dev/randomのエントロピー・プールが枯渇しているため、しばらく時間をおいてからリトライする
 ```bash
 # cat /proc/sys/kernel/random/entropy_avail
 4
+```
+鍵が作成されたことを確認
+```bash
+# ls -l /var/named/etc/rndc.key
+-rw-------. 1 root root 137  9月 24 11:39 2017 /var/named/etc/rndc.key
+```
+named.confで鍵の読み込み、接続元IPアドレス等を設定すればrndcで接続可能
+```bash
+# /var/named/sbin/rndc status
+version: BIND 9.11.2 <id:0a2b929>
+running on ns01: Linux x86_64 2.6.32-696.10.2.el6.x86_64 #1 SMP Tue Sep 12 14:33:29 UTC 2017
+boot time: Sun, 24 Sep 2017 02:47:16 GMT
+last configured: Sun, 24 Sep 2017 02:47:24 GMT
+configuration file: /var/named/etc/named.conf
+CPUs found: 1
+worker threads: 1
+UDP listeners per interface: 1
+number of zones: 101 (98 automatic)
+debug level: 0
+xfers running: 0
+xfers deferred: 0
+soa queries in progress: 0
+query logging is OFF
+recursive clients: 0/900/1000
+tcp clients: 0/150
+server is up and running
 ```
 
 ## 3.内部向けフォワーダ
@@ -186,10 +213,16 @@ wrote key file "/var/named/etc/rndc.key"
 
 named.confファイル
 ```bash
-# cat etc/named.conf
+# cat named.conf
 options {
     directory "/var/named";
 };
+
+controls {
+        inet 127.0.0.1 allow { 127.0.0.1; } keys { "rndc"; };
+};
+
+include "etc/rndc.key";
 
 zone "yusukew62.net" {
     type master;
