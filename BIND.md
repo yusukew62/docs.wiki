@@ -110,15 +110,16 @@ whoisインストール
 
 ### 2-1.インストール
 
-iptablesで53/udpを許可する
+iptablesで53/tcp(ゾーン転送), 53/udp(名前解決)を許可する
 ```diff
 # diff -wu /etc/sysconfig/iptables.org /etc/sysconfig/iptables
 --- /etc/sysconfig/iptables.org 2017-09-23 23:17:44.906999887 +0900
-+++ /etc/sysconfig/iptables     2017-09-24 03:43:36.855553997 +0900
-@@ -8,6 +8,7 @@
++++ /etc/sysconfig/iptables     2017-09-24 04:23:13.531553157 +0900
+@@ -8,6 +8,8 @@
  -A INPUT -p icmp -j ACCEPT
  -A INPUT -i lo -j ACCEPT
  -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
++-A INPUT -m state --state NEW -m tcp -p tcp --dport 53 -j ACCEPT
 +-A INPUT -m state --state NEW -m udp -p udp --dport 53 -j ACCEPT
  -A INPUT -j REJECT --reject-with icmp-host-prohibited
  -A FORWARD -j REJECT --reject-with icmp-host-prohibited
