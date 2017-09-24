@@ -165,6 +165,19 @@ configureを実行
 BIND 9.11.2 <id:0a2b929>
 ```
 
+rndcを使用する
+```bash
+# /var/named/sbin/rndc status
+rndc: neither /var/named/etc/rndc.conf nor /var/named/etc/rndc.key was found
+# /var/named/sbin/rndc-confgen -a -b 512 -k rndc
+wrote key file "/var/named/etc/rndc.key"
+```
+時間がかかる場合は乱数生成器の/dev/randomのエントロピー・プールが枯渇している恐れがある
+```bash
+# cat /proc/sys/kernel/random/entropy_avail
+4
+```
+
 ## 3.内部向けフォワーダ
 
 ## 4.内部向けコンテンツ
