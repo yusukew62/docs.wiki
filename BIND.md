@@ -171,6 +171,25 @@ BIND 9.11.2 <id:0a2b929>
 
 ### 4-1.マスター
 
+named.confファイル
+```bash
+# cat etc/named.conf
+options {
+    directory "/var/named";
+};
+
+zone "yusukew62.net" {
+    type master;
+    file "db.yusukew62.net";
+};
+
+zone "1.168.192.in-addr.arpa" {
+    type master;
+    file "db.1.168.192.in-addr.arpa";
+};
+```
+
+正引きゾーンファイル
 ```bash
 # cat /var/named/db.yusukew62.net
 $TTL    86400
@@ -211,6 +230,26 @@ ns01    IN      A       192.168.1.111
 ns02    IN      A       192.168.1.112
 proxy01 IN      A       192.168.1.62
 ```
+逆引きゾーンファイル
+```bash
+# cat /var/named/db.1.168.192.in-addr.arpa
+$TTL    86400
+@       IN      SOA     ns01    (
+                hostmaster
+                2017092400
+                1h
+                15m
+                30d
+                1h
+)
+
+        IN      NS      ns01.yusukew62.net.
+        IN      NS      ns02.yusukew62.net.
+
+111     IN      PTR     ns01.yusukew62.net.
+112     IN      PTR     ns02.yusukew62.net.
+62      IN      PTR     proxy01.yusukew62.net.
+```
 ゾーンファイルにエラーがあると読み込めないので注意
 ```bash
 # cat /var/log/messages
@@ -220,6 +259,7 @@ Sep 24 03:59:54 ns01 named[2042]: zone yusukew62.net/IN: not loaded due to error
 
 ### 4-2.スレーブ
 
+named.conf
 ```bash
 # cat /var/named/etc/named.conf
 options {
@@ -231,6 +271,12 @@ zone "yusukew62.net" {
     type slave;
     masters { 192.168.1.111; };
     file "bak.yusukew62.net";
+};
+
+zone "1.168.192.in-addr.arpa" {
+    type slave;
+    masters { 192.168.1.111; };
+    file "bak.1.168.192.in-addr.arpa";
 };
 ```
 ゾーン転送されたファイル
@@ -251,6 +297,24 @@ $ORIGIN yusukew62.net.
 ns01                    A       192.168.1.111
 ns02                    A       192.168.1.112
 proxy01                 A       192.168.1.62
+```
+```bash
+# cat bak.1.168.192.in-addr.arpa
+$ORIGIN .
+$TTL 86400      ; 1 day
+1.168.192.in-addr.arpa  IN SOA  ns01.1.168.192.in-addr.arpa. hostmaster.1.168.192.in-addr.arpa. (
+                                2017092400 ; serial
+                                3600       ; refresh (1 hour)
+                                900        ; retry (15 minutes)
+                                2592000    ; expire (4 weeks 2 days)
+                                3600       ; minimum (1 hour)
+                                )
+                        NS      ns01.yusukew62.net.
+                        NS      ns02.yusukew62.net.
+$ORIGIN 1.168.192.in-addr.arpa.
+111                     PTR     ns01.yusukew62.net.
+112                     PTR     ns02.yusukew62.net.
+62                      PTR     proxy01.yusukew62.net.
 ```
 
 ## 5.外部向けフルサービスリゾルバ
