@@ -163,15 +163,12 @@ configureを実行
 # /var/named/sbin/named -v
 BIND 9.11.2 <id:0a2b929>
 ```
-hintファイルの取得
-```
-# wget https://www.internic.net/domain/named.root
-# mv named.root /var/named/etc/
-```
 
 ## 3.内部向けフォワーダ
 
 ## 4.内部向けコンテンツ
+
+### 4-1.マスター
 
 ```bash
 # cat /var/named/db.yusukew62.net
@@ -220,7 +217,48 @@ Sep 24 03:59:54 ns01 named[2042]: zone yusukew62.net/IN: NS 'ns01.yusukew62.net'
 Sep 24 03:59:54 ns01 named[2042]: zone yusukew62.net/IN: not loaded due to errors.
 ```
 
+### 4-2.スレーブ
+
+```bash
+# cat /var/named/etc/named.conf
+options {
+    directory "/var/named";
+    masterfile-format text;
+};
+
+zone "yusukew62.net" {
+    type slave;
+    masters { 192.168.1.111; };
+    file "bak.yusukew62.net";
+};
+```
+ゾーン転送されたファイル
+```bash
+# cat /var/named/bak.yusukew62.net
+$ORIGIN .
+$TTL 86400      ; 1 day
+yusukew62.net           IN SOA  ns01.yusukew62.net. hostmaster.yusukew62.net. (
+                                2017092400 ; serial
+                                3600       ; refresh (1 hour)
+                                900        ; retry (15 minutes)
+                                2592000    ; expire (4 weeks 2 days)
+                                3600       ; minimum (1 hour)
+                                )
+                        NS      ns01.yusukew62.net.
+                        NS      ns02.yusukew62.net.
+$ORIGIN yusukew62.net.
+ns01                    A       192.168.1.111
+ns02                    A       192.168.1.112
+proxy01                 A       192.168.1.62
+```
+
 ## 5.外部向けフルサービスリゾルバ
+
+hintファイルの取得
+```
+# wget https://www.internic.net/domain/named.root
+# mv named.root /var/named/etc/
+```
 
 ### サーバ側設定
 named.confの設定
