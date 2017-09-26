@@ -14,8 +14,9 @@
 | 192.168.1.22 | Slave LDAP  | ldap02    | CentOS 6 | PRM     |
 | 192.168.1.23 | Master LDAP | ldap03    | CentOS 6 | Source  |
 | 192.168.1.24 | WinSv2012   | winsv2012 | Windows Server 2012 | -       |
-| 192.168.1.25 | Web         | httpd01   | CentOS 6 | -       |
+| 192.168.1.25 | Web         | web01   | CentOS 6 | -       |
 | 192.168.1.26 | GitLab      | gitlab01  | CentOS 6 | -       |
+| 192.168.1.27 | Web         | web02   | CentOS 6 | -       |
 | 192.168.1.28 | EFK Stack   | efk01     | CentOS 6 | -       |
 | 192.168.1.31 | Redmine     | redmine01 | CentOS 7 | -       |
 | 192.168.1.32 | VMware ESXi | -         | -        | -       |
@@ -36,3 +37,10 @@
 | 192.168.1.65 | IPAM        | phpipam01 | CentOS 6 | -       |
 | 192.168.1.80 | L2 Switch   | SW1       | IOS 12.1 | C2940   |
 | 192.168.1.xx | L3 Switch   | xx        | IOS xx.x | C3560   |
+| 192.168.1.101| DNS         | ns-ix01   | CentOS 6 | -       |
+| 192.168.1.102| DNS         | ns-ix02   | CentOS 6 | -       |
+| 192.168.1.111| DNS         | ns01   | CentOS 6 | -       |
+| 192.168.1.112| DNS         | ns02   | CentOS 6 | -       |
+| 192.168.1.121| DNS         | nsx01   | CentOS 6 | -       |
+| 192.168.1.122| DNS         | nsx02   | CentOS 6 | -       |
+| 192.168.1.131| DNS         | web02   | CentOS 6 | -       |
