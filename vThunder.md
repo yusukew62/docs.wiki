@@ -1,5 +1,7 @@
 # vThunder
 
+[トライアル版](http://www.a10networks.co.jp/vthunder_trial/index.html)の検証結果をまとめる
+
 ## インストール
 
 [「Thunderシリーズ」の仮想アプライアンス版 vThunder評価版ダウンロード](https://info.a10networks.com/JP_Content_vThunderTrial_GLM_TY-Page.html?aliId=58154755) から評価版をダウンロードし、OVFファイルとVMDKファイルから仮想マシンを作成する。
