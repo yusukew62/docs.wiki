@@ -52,7 +52,11 @@ mgmt  Up    Full  1000  N/A   N/A  000c.298f.18e1  192.168.1.31/24       1
 1     Disb  None  None  None  1    000c.298f.18eb  0.0.0.0/0             0
 2     Disb  None  None  None  1    000c.298f.18f5  0.0.0.0/0             0
 ```
-
+インタフェースの有効化
+```bash
+slb01(config)#interface ethernet 1
+slb01(config-if:ethernet:1)#enable
+```
 
 ## 備考
 
