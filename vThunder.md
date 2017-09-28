@@ -21,3 +21,150 @@ Done.
 ```bash
 192.168.1.31 - - [27/Sep/2017:21:44:05 +0900] "GET /vThunder_Trial_5_Mbps_15246.txt HTTP/1.0" 200 1772 "-" "Wget/1.12 (linux-gnu)"
 ```
+
+## 初期設定
+
+ホスト名の変更
+```bash
+vThunder#configure terminal
+vThunder(config)#hostname slb01
+slb01(config)#
+```
+
+
+## 備考
+
+隠しコマンド
+```bash
+vThunder#show process system detail
+Process name                    state     PID    %CPU   %MEM   VSZ      RSS
+---------------------------------------------------------------------------
+/sbin/init                      running   1      0.0    0.0    19416    2416
+[kthreadd]                      running   2      0.0    0.0    0        0
+[ksoftirqd/0]                   running   3      0.0    0.0    0        0
+[kworker/0:0]                   running   4      0.0    0.0    0        0
+[kworker/0:0H]                  running   5      0.0    0.0    0        0
+[rcu_sched]                     running   7      0.0    0.0    0        0
+[rcu_bh]                        running   8      0.0    0.0    0        0
+[rcuos/0]                       running   9      0.0    0.0    0        0
+[rcuob/0]                       running   10     0.0    0.0    0        0
+[migration/0]                   running   11     0.0    0.0    0        0
+[watchdog/0]                    running   12     0.0    0.0    0        0
+[khelper]                       running   13     0.0    0.0    0        0
+[kdevtmpfs]                     running   14     0.0    0.0    0        0
+[netns]                         running   15     0.0    0.0    0        0
+[perf]                          running   16     0.0    0.0    0        0
+[khungtaskd]                    running   344    0.0    0.0    0        0
+[writeback]                     running   345    0.0    0.0    0        0
+[khugepaged]                    running   348    0.0    0.0    0        0
+[crypto]                        running   349    0.0    0.0    0        0
+[kintegrityd]                   running   350    0.0    0.0    0        0
+[bioset]                        running   351    0.0    0.0    0        0
+[kblockd]                       running   352    0.0    0.0    0        0
+[ata_sff]                       running   853    0.0    0.0    0        0
+[md]                            running   872    0.0    0.0    0        0
+[devfreq_wq]                    running   878    0.0    0.0    0        0
+[rpciod]                        running   981    0.0    0.0    0        0
+[kworker/0:1]                   running   982    0.1    0.0    0        0
+[kswapd0]                       running   1007   0.0    0.0    0        0
+[fsnotify_mark]                 running   1080   0.0    0.0    0        0
+[ecryptfs-kthrea]               running   1099   0.0    0.0    0        0
+[nfsiod]                        running   1101   0.0    0.0    0        0
+[kthrotld]                      running   1121   0.0    0.0    0        0
+[acpi_thermal_pm]               running   1154   0.0    0.0    0        0
+[scsi_eh_0]                     running   1785   0.0    0.0    0        0
+[scsi_tmf_0]                    running   1786   0.0    0.0    0        0
+[scsi_eh_1]                     running   1790   0.0    0.0    0        0
+[scsi_tmf_1]                    running   1791   0.0    0.0    0        0
+[smflush]                       running   1793   0.0    0.0    0        0
+[mpt_poll_0]                    running   1795   0.0    0.0    0        0
+[mpt/0]                         running   1797   0.0    0.0    0        0
+[scsi_eh_2]                     running   1820   0.0    0.0    0        0
+[scsi_tmf_2]                    running   1821   0.0    0.0    0        0
+[vfio-irqfd-clea]               running   1850   0.0    0.0    0        0
+[raid5wq]                       running   1873   0.0    0.0    0        0
+[bcache]                        running   1875   0.0    0.0    0        0
+[dm_bufio_cache]                running   1881   0.0    0.0    0        0
+[watchdog_core_t]               running   1891   0.0    0.0    0        0
+[ipv6_addrconf]                 running   1904   0.0    0.0    0        0
+[ceph-msgr]                     running   1909   0.0    0.0    0        0
+[deferwq]                       running   1936   0.0    0.0    0        0
+[kjournald]                     running   1939   0.0    0.0    0        0
+[kworker/0:1H]                  running   1964   0.0    0.0    0        0
+[kjournald]                     running   1983   0.0    0.0    0        0
+[loop0]                         running   2001   0.0    0.0    0        0
+[kjournald]                     running   2002   0.0    0.0    0        0
+/sbin/udevd -d                  running   2069   0.0    0.0    11328    2252
+/usr/sbin/wdtd -t 0x28          running   2442   0.0    0.0    12512    2184
+/a10/bin/syslog_to_snmptraps    running   2444   0.0    0.4    271896   17084
+[kauditd]                       running   2448   0.0    0.0    0        0
+agetty /dev/ttyS1 9600          running   2451   0.0    0.0    4140     1440
+agetty /dev/ttyS0 9600          running   2453   0.0    0.0    4140     1416
+[kjournald]                     running   2566   0.0    0.0    0        0
+/sbin/portreserve               running   2816   0.0    0.0    6224     1436
+/sbin/rsyslogd -i /var/run/sysl running   2823   0.0    0.0    245100   2548
+/usr/sbin/acpid                 running   2840   0.0    0.0    4156     1552
+/usr/sbin/sshd                  running   2881   0.0    0.0    66300    2696
+xinetd -stayalive -pidfile      running   2889   0.0    0.0    21776    2040
+[llbEth-RXTX/0]                 running   3040   0.2    0.0    0        0
+dhclient eth0 -nw               running   3064   0.0    0.0    9180     2192
+[nac_thr]                       running   3066   0.0    0.0    0        0
+/a10/bin/a10mon                 running   3332   0.0    0.0    314292   2080
+/a10/bin/a10mon                 running   3333   0.0    0.2    322520   9784
+crond                           running   3353   0.0    0.0    20044    2304
+a10evntd                        running   3363   0.7    0.3    254656   13492
+a10logd                         running   3370   0.7    0.4    532004   15912
+a10timer -f                     running   3383   0.0    0.4    360400   15928
+a10Stat                         running   3399   0.4    1.0    396500   38596
+a10hm                           running   3406   0.2    1.4    331892   53352
+a10scmd                         running   3422   0.0    1.7    552672   65304
+charon --use-syslog             running   3429   0.0    0.4    962344   15604
+nsm -m                          running   3464   0.0    0.1    66444    7460
+ospf6d                          running   3478   0.0    0.1    64772    5836
+ripd                            running   3485   0.0    0.1    64452    5608
+ripngd                          running   3492   0.0    0.1    64412    5544
+bgpd                            running   3502   0.0    0.1    65468    6524
+isisd                           running   3509   0.0    0.1    65140    6172
+lacpd                           running   3516   0.0    0.1    63988    4940
+imi -f /a10data/etc/ipi         running   3526   0.0    0.1    65832    6804
+a10lb                           running   3539   2.2    13.9   1856092  529212
+license_retriever               running   3540   0.0    0.3    241308   14004
+a10gmpd -f                      running   3550   0.1    0.5    598652   21052
+a10snmp_trapd                   running   3551   0.0    0.3    251136   15060
+a10dcs -I                       running   3571   0.0    1.8    524228   68976
+a10cfgmgr                       running   3577   0.0    1.6    418188   62912
+a10sucheck                      running   3596   0.0    0.4    327840   17784
+cpulimit -z -l                  running   3597   0.0    0.0    8364     1444
+a10authd                        running   3604   0.0    0.4    552060   18552
+a10samld                        running   3609   0.0    2.0    700032   78144
+a10lldpd                        running   3618   0.0    0.3    262864   13588
+a10rptmon                       running   3628   0.0    0.4    409744   16484
+a10syscfgd                      running   3656   0.0    1.4    701324   53436
+/sbin/udevd -d                  running   3715   0.0    0.0    11324    2152
+/sbin/udevd -d                  running   3716   0.0    0.0    11324    2152
+/sbin/mingetty /dev/tty2        running   4274   0.0    0.0    4124     1348
+/sbin/mingetty /dev/tty3        running   4276   0.0    0.0    4124     1256
+/sbin/mingetty /dev/tty4        running   4278   0.0    0.0    4124     1324
+/sbin/mingetty /dev/tty5        running   4280   0.0    0.0    4124     1308
+/sbin/mingetty /dev/tty6        running   4282   0.0    0.0    4124     1308
+ntpd -u ntp:ntp                 running   4339   0.0    0.1    94612    4492
+/usr/sbin/httpd -k restart      running   4372   0.0    0.2    483364   10648
+(wsgi:axgui) -k restart         running   4374   0.0    3.2    980556   121208
+(wsgi:axgui) -k restart         running   4375   0.0    3.3    996948   125664
+/sbin/mingetty /dev/tty1        running   5188   0.0    0.0    4124     1276
+/usr/sbin/httpd -k restart      running   9349   0.0    0.5    497860   22568
+/usr/sbin/httpd -k restart      running   9701   0.0    0.5    497860   22556
+/usr/sbin/httpd -k restart      running   9952   0.0    0.5    497860   22548
+/usr/sbin/httpd -k restart      running   10234  0.0    0.5    497860   22532
+/usr/sbin/httpd -k restart      running   10379  0.0    0.5    497860   22520
+/usr/sbin/httpd -k restart      running   10643  0.0    0.5    495436   19148
+[kworker/u2:0]                  running   10649  0.1    0.0    0        0
+sshd: admin [priv]              running   14038  0.0    0.4    309240   15716
+sshd: admin@pts/0               running   14093  0.0    0.1    309368   4928
+/bin/bash /a10/bin/rimacli.sh   running   14094  0.0    0.0    9260     2084
+/a10/bin/rimacli                running   14096  0.6    1.6    634892   61060
+[kworker/u2:1]                  running   14212  0.1    0.0    0        0
+[kworker/u2:2]                  running   15811  0.3    0.0    0        0
+/bin/bash /a10/bin/process_info running   16666  0.0    0.0    9260     2036
+ps aux                          running   16667  0.0    0.0    13380    1832
+```
