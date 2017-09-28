@@ -30,6 +30,28 @@ vThunder#configure terminal
 vThunder(config)#hostname slb01
 slb01(config)#
 ```
+ntpの設定
+```bash
+slb01(config)#ntp server ntp.nict.jp
+slb01(config-ntpsvr:ntp.nict.jp)#enable
+```
+タイムゾーンの設定
+```bash
+slb01(config)# timezone Asia/Tokyo nodst
+```
+adminのログインパスワードを設定
+```bash
+slb01(config)#admin admin password adminadmin
+```
+mgmtポートのIPアドレス確認
+```bash
+slb01#show interfaces brief
+Port  Link  Dupl  Speed Trunk Vlan MAC             IP Address          IPs  Name
+------------------------------------------------------------------------------------
+mgmt  Up    Full  1000  N/A   N/A  000c.298f.18e1  192.168.1.31/24       1
+1     Disb  None  None  None  1    000c.298f.18eb  0.0.0.0/0             0
+2     Disb  None  None  None  1    000c.298f.18f5  0.0.0.0/0             0
+```
 
 
 ## 備考
