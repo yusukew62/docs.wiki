@@ -30,7 +30,7 @@ Note to self
 
 ### 6.Language / Framework
 
-[[C]], [[Django]], [[Node.js]], [[Perl]], [[Pelican]]
+[[C]], [[Django]], [[Node.js]], [[Perl]], [[Pelican]], [[Python]]
 
 ### 7.Command
 
