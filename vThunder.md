@@ -2,11 +2,11 @@
 
 [トライアル版](http://www.a10networks.co.jp/vthunder_trial/index.html)の検証結果をまとめる
 
-## インストール
+## 1.インストール
 
 [「Thunderシリーズ」の仮想アプライアンス版 vThunder評価版ダウンロード](https://info.a10networks.com/JP_Content_vThunderTrial_GLM_TY-Page.html?aliId=58154755) から評価版をダウンロードし、OVFファイルとVMDKファイルから仮想マシンを作成する。
 
-## ライセンス
+## 2.ライセンス
 
 [vThunder ライセンスキー インストール⼿順](https://info.a10networks.com/rs/417-GUB-995/images/D-030-03-0071-01-JP.pdf)を参考にライセンスキーをインストール  
 今回はapache httpdのサーバを立てていたのでライセンスキーを置き、インストールした
@@ -22,7 +22,7 @@ Done.
 192.168.1.31 - - [27/Sep/2017:21:44:05 +0900] "GET /vThunder_Trial_5_Mbps_15246.txt HTTP/1.0" 200 1772 "-" "Wget/1.12 (linux-gnu)"
 ```
 
-## 初期設定
+## 3.初期設定
 
 ホスト名の変更
 ```bash
@@ -58,7 +58,83 @@ slb01(config)#interface ethernet 1
 slb01(config-if:ethernet:1)#enable
 ```
 
-## 備考
+## 4.ゲートウェイモード検証
+
+ゲートウェイモードの特徴
+* L3(ルータ) として動作 
+* VLAN / VE(VLANインターフェイス) の設定が必要
+* IPフォワーディング(ルーティング) 可 
+
+構築した環境
+```text
+clientサーバ : eth0: 192.168.1.211 MGMT
+              eth1: 10.0.1.11
+vThunder: VE 10: 10.0.1.254 
+          VE 20: 172.16.1.254
+          VIP  : 10.0.1.100
+Webサーバ x 3: eth0: 192.168.1.20[1-3] MGMT
+              eth1: 172.16.1.20[1-3]  Service
+```
+
+下記コンフィグ例
+```text
+slb01(config)#show running-config
+!Current configuration: 245 bytes
+!Configuration last updated at 04:54:09 JST Sat Oct 7 2017
+!Configuration last saved at 00:52:08 JST Fri May 19 2017
+!64-bit Advanced Core OS (ACOS) version 4.1.0-P9, build 60 (May-04-2017,18:45)
+!
+vlan 10
+  untagged ethernet 1
+  router-interface ve 10
+!
+vlan 20
+  untagged ethernet 2
+  router-interface ve 20
+!
+hostname slb01
+!
+timezone Asia/Tokyo nodst
+!
+ntp server ntp.nict.jp
+!
+interface ethernet 1
+  enable
+!
+interface ethernet 2
+  enable
+!
+interface ve 10
+  ip address 10.0.1.254 255.255.255.0
+!
+interface ve 20
+  ip address 172.16.1.254 255.255.255.0
+!
+!
+slb server R_app01 172.16.1.201
+  port 80 tcp
+!
+slb server R_app02 172.16.1.202
+  port 80 tcp
+!
+slb server R_app03 172.16.1.203
+  port 80 tcp
+!
+slb service-group G_app1 tcp
+  method least-connection
+  member R_app01 80
+  member R_app02 80
+  member R_app03 80
+!
+slb virtual-server V_app1 10.0.1.100
+  port 80 tcp
+    service-group G_app1
+!
+end
+!Current config commit point for partition 0 is 0 & config mode is classical-mode
+```
+
+## 5.備考
 
 隠しコマンド
 ```bash
