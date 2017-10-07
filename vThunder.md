@@ -221,10 +221,42 @@ weight3(app01)が10回、weight2(app02)が6回、weight1(app03)が4回
 
 ### 5-3.least-connection
 
+検証用にリアルサーバ１台につき、１つのサービスグループを定義
 ```
+slb01#show running-config slb service-group 
+!Section configuration: 293 bytes
+!
+slb service-group G_app-fix1 tcp
+  member R_app01 80
+!
+slb service-group G_app-fix2 tcp
+  member R_app02 80
+!
+slb service-group G_app-fix3 tcp
+  member R_app03 80
+!
 ```
 
-固定vip x 2 (app02とapp03）へ毎秒httpリクエスト
+固定用VIPを作成
+```
+slb01#show running-config slb virtual-server
+!Section configuration: 348 bytes
+!
+slb virtual-server V_app-fix1 10.0.1.111
+  port 80 tcp
+    service-group G_app-fix1
+!
+slb virtual-server V_app-fix2 10.0.1.112
+  port 80 tcp
+    service-group G_app-fix2
+!
+slb virtual-server V_app-fix3 10.0.1.113
+  port 80 tcp
+    service-group G_app-fix3
+!
+```
+
+固定VIP x 2 (app02とapp03）へ毎秒httpリクエスト
 ```
 * fix vip to app02
 [root@client01 ~]# ./req.sh 10.0.1.112
