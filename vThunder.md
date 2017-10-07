@@ -134,7 +134,94 @@ end
 !Current config commit point for partition 0 is 0 & config mode is classical-mode
 ```
 
-## 5.備考
+## 5.負荷分散検証
+
+### 5-1.round-robin
+round-roinは設定してもconfigに表示されない
+```
+slb01#show running-config slb service-group
+!Section configuration: 95 bytes
+!
+slb service-group G_app1 tcp
+  member R_app01 80
+  member R_app02 80
+  member R_app03 80
+!
+```
+動作確認
+```
+[root@client01 ~]# ./req.sh 10.0.1.101
+2017-10-07 21:06:09,app03
+2017-10-07 21:06:10,app03
+2017-10-07 21:06:11,app03
+2017-10-07 21:06:12,app02
+2017-10-07 21:06:13,app02
+2017-10-07 21:06:14,app02
+2017-10-07 21:06:15,app01
+2017-10-07 21:06:16,app01
+```
+
+### 5-2.weighted-rr
+
+weighted-rrを指定する
+```
+slb01#show running-config slb service-group
+!Section configuration: 117 bytes
+!
+slb service-group G_app1 tcp
+  method weighted-rr
+  member R_app01 80
+  member R_app02 80
+  member R_app03 80
+!
+```
+各リアルサーバーに重みをつける  
+weightが1のときは設定しても表示されない
+```
+slb01#show running-config slb server
+!Section configuration: 174 bytes
+!
+slb server R_app01 172.16.1.201
+  weight 3
+  port 80 tcp
+!
+slb server R_app02 172.16.1.202
+  weight 2
+  port 80 tcp
+!
+slb server R_app03 172.16.1.203
+  port 80 tcp
+!
+```
+動作確認
+weight3(app01)が10回、weight2(app02)が6回、weight1(app03)が4回
+```
+[root@client01 ~]# ./req.sh 10.0.1.101
+2017-10-07 21:56:01,app01
+2017-10-07 21:56:02,app01
+2017-10-07 21:56:03,app01
+2017-10-07 21:56:04,app03
+2017-10-07 21:56:05,app03
+2017-10-07 21:56:06,app02
+2017-10-07 21:56:07,app02
+2017-10-07 21:56:08,app02
+2017-10-07 21:56:09,app02
+2017-10-07 21:56:10,app02
+2017-10-07 21:56:11,app01
+2017-10-07 21:56:12,app01
+2017-10-07 21:56:13,app01
+2017-10-07 21:56:14,app01
+2017-10-07 21:56:15,app01
+2017-10-07 21:56:16,app01
+2017-10-07 21:56:17,app01
+2017-10-07 21:56:18,app03
+2017-10-07 21:56:19,app03
+2017-10-07 21:56:20,app02
+```
+
+## 6.パーシステンス検証
+
+## 7.備考
 
 隠しコマンド
 ```bash
