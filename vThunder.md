@@ -308,6 +308,20 @@ Total Sessions:          6
 
 ## 6-1.cookie
 
+template cookieの作成
+```
+slb01#show slb template persist cookie  
+slb template persist cookie T_cookie
+   name MyCookie
+   expire 60
+```
+virtual-serverの作成
+```
+slb virtual-server V_app2 10.0.1.102
+  port 80 http
+    service-group G_app1
+    template persist cookie T_cookie
+```
 クッキー・パーシステンスでapp03に振られ続ける  
 クッキーの有効期限が切れると新たにクッキーが発行されてapp02へ振られるようになった
 ```
