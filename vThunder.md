@@ -43,6 +43,12 @@ adminのログインパスワードを設定
 ```bash
 slb01(config)#admin admin password adminadmin
 ```
+mgmtポートのIPアドレス設定
+```
+slb01(config)#interface management
+slb01(config-if:management)#ip address 192.168.1.31 /24    
+slb01(config-if:management)#ip default-gateway 192.168.1.1
+```
 mgmtポートのIPアドレス確認
 ```bash
 slb01#show interfaces brief
