@@ -424,7 +424,24 @@ app02
 10.0.1.102      FALSE   /       FALSE   1507462110      MyCookie-20480  MKABBAKMFAAA
 ```
 
-## 7.備考
+## 7.ヘルスモニター検証
+
+httpステータス200をチェックするhealth monitorを新規作成
+```
+slb01(config)#health monitor HTTP-CHECK01
+slb01(config-health:monitor)#method http expect 200
+```
+サーバグループに割当
+```
+slb01(config)#slb service-group G_app1 tcp
+slb01(config-slb svc group)#health-check HTTP-CHECK01
+```
+サーバ側のヘルスモニターのログ
+```
+172.16.1.254 - - [09/Oct/2017:11:30:11 +0900] "GET / HTTP/1.1" 200 81 "-" "a10hm/1.0"
+```
+
+## 8.備考
 
 隠しコマンド
 ```bash
