@@ -441,7 +441,132 @@ slb01(config-slb svc group)#health-check HTTP-CHECK01
 172.16.1.254 - - [09/Oct/2017:11:30:11 +0900] "GET / HTTP/1.1" 200 81 "-" "a10hm/1.0"
 ```
 
-## 8.備考
+## 8.VRRP-A検証
+
+* 基本設定
+
+1号機のVRRP-A設定
+```
+slb01(config)#vrrp-a common
+slb01(config-common)#device-id 1
+slb01(config-common)#set-id 1
+slb01(config-common)#enable
+```
+2号機のVRRP-A設定
+```
+slb02(config)(NOLICENSE)#vrrp-a common
+slb02(config-common)(NOLICENSE)#device-id 2
+slb02(config-common)(NOLICENSE)#set-id 1
+slb02(config-common)(NOLICENSE)#enable
+```
+1号機のVRIDの設定
+```
+slb01(config)#vrrp-a vrid 1
+```
+2号機のVRIDの設定
+```
+slb02(config)(NOLICENSE)#vrrp-a vrid 1
+```
+1号機のvirtual-serverにVRIDを割り当て
+```
+slb01(config)#slb virtual-server V_app3 10.0.1.103
+slb01(config-slb vserver)#vrid 1
+slb01(config-slb vserver)#port 80 tcp
+slb01(config-slb vserver-vport)#service-group G_app1
+```
+2号機のvirtual-serverにVRIDを割り当て
+```
+slb02(config)(NOLICENSE)#slb virtual-server V_app3 10.0.1.103
+slb02(config-slb vserver)(NOLICENSE)#vrid 1
+slb02(config-slb vserver)(NOLICENSE)#port 80 tcp
+slb02(config-slb vserver-vport)(NOLICENSE)#service-group G_app1
+```
+デフォルトでPriorityは150  
+Priorityは同一だがdevice-idが小さいほうがActiveとなる  
+1号機のdevice-idは1、2号機は2のため、1号機がActiveとなる  
+Standby機は行末に'*'が表示される
+```
+slb01#show vrrp-a         
+vrid 1
+Unit            State           Weight          Priority
+1 (Local)       Active          65534           150
+                became   Active at:  Oct  9 23:19:58 2017
+                          for  0 Day, 0 Hour, 9 min
+2 (Peer)        Standby         65534           150                     *
+vrid that is running: 0 1
+```
+
+* Priority設定
+
+1号機のPriorityを140に設定し、2号機より低い値とする
+```
+slb01(config)#vrrp-a vrid 1
+slb01(config-vrid:1)#blade-parameters
+slb01(config-vrid:1-blade-parameters)#priority 140
+```
+1号機がActiveからStandbyに変更される  
+```
+slb01#show vrrp-a
+vrid 1
+Unit            State           Weight          Priority
+1 (Local)       Standby         65534           140                      *
+                became  Standby at:  Oct 10 00:03:37 2017
+                          for  0 Day, 0 Hour, 0 min
+2 (Peer)        Active          65534           150
+vrid that is running: 0 1
+```
+
+* フェイルオーバー
+
+2号機がActiveの状態を確認
+```
+slb01-Standby#show vrrp-a         
+vrid 1
+Unit            State           Weight          Priority
+1 (Local)       Standby         65534           140                      *
+                became  Standby at:  Oct 10 00:29:16 2017
+                          for  0 Day, 0 Hour, 5 min
+2 (Peer)        Active          65534           150
+vrid that is running: 1
+```
+2号機で手動フェイルオーバーを実行  
+実行後はプロンプトに"ForcedStandby"が付与される
+```
+slb02-Active(config)(NOLICENSE)#vrrp-a force-self-standby vrid 1 enable
+slb02-Active(config)(NOLICENSE)#
+slb02-ForcedStandby(config)(NOLICENSE)#
+```
+1号機がActiveになっていることを確認
+```
+slb01-Active#show vrrp-a
+vrid 1
+Unit            State           Weight          Priority
+1 (Local)       Active          65534           140
+                became   Active at:  Oct 10 00:35:36 2017
+                          for  0 Day, 0 Hour, 0 min
+2 (Peer)        Standby         0               0                       *
+vrid that is running: 1
+```
+手動フェイルオーバーを実行するとWeightとPriorityが"0"になる  
+手動フェイルオーバーをdisableすると再びActiveに戻る
+```
+slb02-ForcedStandby(config)(NOLICENSE)#vrrp-a force-self-standby vrid 1 disable
+slb02-ForcedStandby(config)(NOLICENSE)#
+slb02-Active(config)(NOLICENSE)#
+```
+WeightとPriorityも元に戻る
+```
+slb01-Standby#show vrrp-a         
+vrid 1
+Unit            State           Weight          Priority
+1 (Local)       Standby         65534           140                      *
+                became  Standby at:  Oct 10 00:43:37 2017
+                          for  0 Day, 0 Hour, 1 min
+2 (Peer)        Active          65534           150
+vrid that is running: 1
+```
+
+## 9.備考
 
 隠しコマンド
 ```bash
