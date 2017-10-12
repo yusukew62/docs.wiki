@@ -424,7 +424,55 @@ app02
 10.0.1.102      FALSE   /       FALSE   1507462110      MyCookie-20480  MKABBAKMFAAA
 ```
 
-## 7.ヘルスモニター検証
+## 7.負荷分散・パーシステンス併用検証
+
+### 7-1.least-connection/Cookieパーシステンス
+
+コネクションを張り続けるようある程度の容量があるダミーファイルをWebサーバ上で作成
+```
+# cd /var/www/html/
+# dd if=/dev/zero of=1MB bs=1024 count=1024
+```
+2号機と3号機に毎秒アクセスを３多重で実施  
+slb上のサーバごとのコネクション数を確認
+```
+slb01-Standby#repeat 1 show slb server | include Total
+Total Number of Servers configured: 3
+Total Number of Services configured: 3
+                   Current = Current Connections, Total = Total Connections
+Service                   Current    Total      Fwd-pkt    Rev-pkt    Peak-conn  State
+R_app01: Total            0          35677      102277     207956     0          Up
+R_app02: Total            3          713802     4788913    4090067    0          Up
+R_app03: Total            3          714227     4797791    4090342    0          Up
+Refreshing command every 1 seconds. (press ^C to quit) Elapsed Time: 00:00:02
+```
+Cookieパーシステンスとleast-connectionVIPへアクセスする  
+一番少ない1号機へ振られる
+```
+[root@client01 ~]# ./cookie.sh 10.0.1.102 80
+> Cookie: MyCookie=MJABBAKM
+app01
+2017年 10月 13日 金曜日 02:14:44 JST
+* Replaced cookie MyCookie="MJABBAKM" for domain 10.0.1.102, path /, expire 1507828490
+< Set-Cookie: MyCookie=MJABBAKM; Expires=Thu, 12-Oct-2017 17:14:50 GMT; Path=/
+app01
+2017年 10月 13日 金曜日 02:14:45 JST
+> Cookie: MyCookie=MJABBAKM
+app01
+```
+SLBのコネクション数からも確認できる
+```
+slb01-Standby#repeat 1 show slb server | include Total
+Total Number of Servers configured: 3
+Total Number of Services configured: 3
+                   Current = Current Connections, Total = Total Connections
+Service                   Current    Total      Fwd-pkt    Rev-pkt    Peak-conn  State
+R_app01: Total            2          35677      102277     207956     0          Up
+R_app02: Total            3          713745     4737068    4014434    0          Up
+R_app03: Total            3          714163     4741342    4007188    0          Up
+```
+
+## 8.ヘルスモニター検証
 
 httpステータス200をチェックするhealth monitorを新規作成
 ```
@@ -441,7 +489,7 @@ slb01(config-slb svc group)#health-check HTTP-CHECK01
 172.16.1.254 - - [09/Oct/2017:11:30:11 +0900] "GET / HTTP/1.1" 200 81 "-" "a10hm/1.0"
 ```
 
-## 8.VRRP-A検証
+## 9.VRRP-A検証
 
 * 基本設定
 
@@ -566,7 +614,7 @@ Unit            State           Weight          Priority
 vrid that is running: 1
 ```
 
-## 9.備考
+## 10.備考
 
 隠しコマンド
 ```bash
