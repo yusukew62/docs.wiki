@@ -310,6 +310,16 @@ Tcp   10.0.1.11:37390        10.0.1.112:80          172.16.1.202:80        10.0.
 Total Sessions:          6
 ```
 
+least-connectionの振り分けロジックは下記の通り
+```
+(1)->(2)->(3)の順に参照
+(1)各サーバのcurrent connectionの結果を比較し、結果が小さいreal serverが選択される。
+(2)全てのcurrent connection=0の状態で同時にリクエストが届いた場合、Fwd/Rev bytesの合算の比較を行い、
+　　より少ないバイト数のreal serverが選択される。
+(3)全てのサーバのcurrent connection=0の状態でFwd/Rev bytes number=0の状態で同時にリクエストが届いた場合、
+　ランダムにreal serverが選択される。
+```
+
 ## 6.パーシステンス検証
 
 ## 6-1.cookie
