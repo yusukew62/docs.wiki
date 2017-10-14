@@ -133,7 +133,7 @@ iptablesの設定を反映する
 # service iptables reload
 ```
 
-## httpd設定
+## 4.httpd設定
 
 最低限ServerNameを記述する（最悪記述しなくても警告は出るがプロセスは立ち上がりIPでアクセス可能）
 ```diff
@@ -162,9 +162,9 @@ httpd (pid 107361) already running
 <html><body><h1>It works!</h1></body></html>
 ```
 
-## 4.認証
+## 5.認証
 
-### 4-1.LDAP認証
+### 5-1.LDAP認証
 
 LDAP認証の設定を入れる
 
@@ -226,6 +226,6 @@ Webブラウザから確認
 http://webサーバのIPアドレス/ldap/ldap.html
 ```
 
-## 5.参考
+## 6.参考
 
 * [Let's Encrypt](https://letsencrypt.jp/)
