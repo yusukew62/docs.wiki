@@ -28,12 +28,16 @@ iptablesの設定を反映する
 # yum groupinstall Development tools
 ```
 
-[公式サイト](https://httpd.apache.org/download.cgi)
+[公式サイト](https://httpd.apache.org/download.cgi)を参考に以下手順を実施
 
-```
+```bash
 # curl -L -O https://www.apache.org/dist/httpd/KEYS
 # curl -L -O http://ftp.yz.yamagata-u.ac.jp/pub/network/apache//httpd/httpd-2.4.28.tar.gz
 # curl -L -O https://www.apache.org/dist/httpd/httpd-2.4.28.tar.gz.asc
+```
+正当性確認
+```bash
+# gpg --import KEYS
 # gpg --verify httpd-2.4.28.tar.gz.asc httpd-2.4.28.tar.gz
 gpg: 2017年09月25日 21時04分55秒 JSTにRSA鍵ID 791485A8で施された署名
 gpg: “Jim Jagielski (Release Signing Key) <jim@apache.org>”からの正しい署名
