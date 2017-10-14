@@ -24,8 +24,33 @@ iptablesの設定を反映する
 
 ### 1-2.ソースからインストールする場合
 
+開発者ツールをインストール
 ```bash
 # yum groupinstall Development tools
+```
+
+ソースからインストールしたソフトを管理する[porg](http://porg.sourceforge.net/)をインストールする
+```bash
+# curl -L -O http://sourceforge.net/projects/porg/files/porg-0.8.tar.gz
+# mv porg-0.8.tar.gz /usr/local/src/
+# cd /usr/local/src/
+# tar zxf porg-0.8.tar.gz
+# ./configure --disable-grop
+# make
+# make install
+# porg -a
+porg-0.8
+```
+
+```bash
+# cd /usr/local/src/
+# curl -O http://ftp.riken.jp/net/apache//apr/apr-1.6.2.tar.gz
+# tar zxf apr-1.6.2.tar.gz
+# ./configure
+# make
+# porg -lD make install
+# porg -a | grep apr
+apr-1.6.2
 ```
 
 [公式サイト](https://httpd.apache.org/download.cgi)を参考に以下手順を実施
@@ -57,6 +82,8 @@ httpd-2.4.28.tar.* are signed by Jim Jagielski 791485A8
 # gpg --list-sigs | grep Jagielski| tail -n1
 sig          791485A8 2010-11-04  Jim Jagielski (Release Signing Key) <jim@apache.org>
 ```
+
+
 
 ## 2.認証
 
