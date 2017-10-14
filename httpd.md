@@ -1,40 +1,24 @@
 # httpd
 
-## 1.インストール
-
-### 1-1.共通設定
-
-iptablesで 80/tcpを開放する
-
-```bash
-# vi /etc/sysconfig/iptables
-```
-
-iptablesの設定を反映する
-
-```bash
-# service iptables reload
-```
-
-### 1-2.RPMパッケージでインストールする場合
+## 1.RPMパッケージでインストールする場合
 
 ```bash
 # yum install httpd
 ```
 
-### 1-2.ソースからインストールする場合
+## 2.ソースからインストールする場合
 
 開発者ツールをインストール
 ```bash
 # yum groupinstall Development tools
 ```
 
-ソースからインストールしたソフトを管理する[porg](http://porg.sourceforge.net/)をインストールする
+ソースからインストールしたソフトを管理する[porg](http://porg.sourceforge.net/)をインストール
 ```bash
-# curl -L -O http://sourceforge.net/projects/porg/files/porg-0.8.tar.gz
-# mv porg-0.8.tar.gz /usr/local/src/
 # cd /usr/local/src/
+# curl -O http://sourceforge.net/projects/porg/files/porg-0.8.tar.gz
 # tar zxf porg-0.8.tar.gz
+# cd porg-0.8
 # ./configure --disable-grop
 # make
 # make install
@@ -42,10 +26,12 @@ iptablesの設定を反映する
 porg-0.8
 ```
 
+[apr](http://apr.apache.org/download.cgi)をインストール
 ```bash
 # cd /usr/local/src/
 # curl -O http://ftp.riken.jp/net/apache//apr/apr-1.6.2.tar.gz
 # tar zxf apr-1.6.2.tar.gz
+# cd apr-1.6.2
 # ./configure
 # make
 # porg -lD make install
@@ -53,13 +39,52 @@ porg-0.8
 apr-1.6.2
 ```
 
-[公式サイト](https://httpd.apache.org/download.cgi)を参考に以下手順を実施
-
+[expat](https://libexpat.github.io/)をインストール
 ```bash
-# curl -L -O https://www.apache.org/dist/httpd/KEYS
-# curl -L -O http://ftp.yz.yamagata-u.ac.jp/pub/network/apache//httpd/httpd-2.4.28.tar.gz
-# curl -L -O https://www.apache.org/dist/httpd/httpd-2.4.28.tar.gz.asc
+# curl -O https://sourceforge.net/projects/expat/files/expat/2.2.4/expat-2.2.4.tar.bz2
+# tar xf expat-2.2.4.tar.bz2
+# cd expat-2.2.4
+# ./configure
+# make
+# porg -lD make install
+# porg -a | grep expat
+expat-2.2.4
 ```
+
+[apr-util](http://apr.apache.org/download.cgi)をインストール
+```bash
+# cd /usr/local/src/
+# curl -O http://ftp.riken.jp/net/apache//apr/apr-util-1.6.0.tar.gz
+# tar zxf apr-util-1.6.0.tar.gz
+# cd apr-util-1.6.0
+# ./configure --with-apr=/usr/local/apr/
+# make
+# porg -lD make install | grep apr-util
+apr-util-1.6.0
+```
+
+[pcre](http://www.pcre.org/)をインストール
+```bash
+# curl -O 
+# cd /usr/local/src/
+# curl -O ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-8.41.tar.gz
+# tar zxf pcre-8.41.tar.gz
+# cd pcre-8.41
+# ./configure
+# make
+# porg -lD make install
+# porg -a | grep pcre
+pcre-8.41
+```
+
+[公式サイト](https://httpd.apache.org/download.cgi)を参考に以下手順を実施
+```bash
+# cd /usr/local/src/
+# curl -O https://www.apache.org/dist/httpd/KEYS
+# curl -O http://ftp.yz.yamagata-u.ac.jp/pub/network/apache//httpd/httpd-2.4.28.tar.gz
+# curl -O https://www.apache.org/dist/httpd/httpd-2.4.28.tar.gz.asc
+```
+
 正当性確認
 ```bash
 # gpg --import KEYS
@@ -72,22 +97,74 @@ gpg: 警告: この鍵は信用できる署名で証明されていません!
 gpg:       この署名が所有者のものかどうかの検証手段がありません。
 主鍵の指紋: A93D 62EC C3C8 EA12 DB22  0EC9 34EA 76E6 7914 85A8
 ```
+
 公式サイトでは最後に署名したのは以下の方と記載あり  
 同一人物かつフィンガープリントが一致のため正当性が確認できた
 ```
 httpd-2.4.28.tar.* are signed by Jim Jagielski 791485A8
 ```
+
 以下コマンドでも確認可能
-```
+```bash
 # gpg --list-sigs | grep Jagielski| tail -n1
 sig          791485A8 2010-11-04  Jim Jagielski (Release Signing Key) <jim@apache.org>
 ```
 
+apache httpdをインストール
+```bash
+# tar zxf httpd-2.4.28.tar.gz
+# cd httpd-2.4.28
+# ./configure --enable-SSL
+# make
+# porg -lD make install
+# porg -a | grep httpd
+httpd-2.4.28
+```
 
+## 3.ファイアウォール設定
 
-## 2.認証
+iptablesで 80/tcpを開放する
+```bash
+# vi /etc/sysconfig/iptables
+```
 
-### 2-1.LDAP認証
+iptablesの設定を反映する
+```bash
+# service iptables reload
+```
+
+## httpd設定
+
+最低限ServerNameを記述する（最悪記述しなくても警告は出るがプロセスは立ち上がりIPでアクセス可能）
+```diff
+# diff -wu httpd.conf.org httpd.conf
+--- httpd.conf.org      2017-10-14 22:23:16.591342832 +0900
++++ httpd.conf  2017-10-14 22:42:42.844331924 +0900
+@@ -189,6 +189,7 @@
+ # If your host doesn't have a registered DNS name, enter its IP address here.
+ #
+ #ServerName www.example.com:80
++ServerName 192.168.1.29:80
+
+ #
+ # Deny access to the entirety of your server's filesystem. You must
+```
+
+プロセスを起動する
+```bash
+# /usr/local/apache2/bin/apachectl -k start
+httpd (pid 107361) already running
+```
+
+クライアントからアクセスするとテストページが返ってくる
+```bash
+# curl http://192.168.1.29/
+<html><body><h1>It works!</h1></body></html>
+```
+
+## 4.認証
+
+### 4-1.LDAP認証
 
 LDAP認証の設定を入れる
 
@@ -149,6 +226,6 @@ Webブラウザから確認
 http://webサーバのIPアドレス/ldap/ldap.html
 ```
 
-## 3.参考
+## 5.参考
 
 * [Let's Encrypt](https://letsencrypt.jp/)
