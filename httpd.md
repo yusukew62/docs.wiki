@@ -47,9 +47,15 @@ gpg: 警告: この鍵は信用できる署名で証明されていません!
 gpg:       この署名が所有者のものかどうかの検証手段がありません。
 主鍵の指紋: A93D 62EC C3C8 EA12 DB22  0EC9 34EA 76E6 7914 85A8
 ```
-最後に署名したのが以下の人かつフィンガープリントが一致のため正当性が確認できた
+公式サイトでは最後に署名したのは以下の方と記載あり  
+同一人物かつフィンガープリントが一致のため正当性が確認できた
 ```
 httpd-2.4.28.tar.* are signed by Jim Jagielski 791485A8
+```
+以下コマンドでも確認可能
+```
+# gpg --list-sigs | grep Jagielski| tail -n1
+sig          791485A8 2010-11-04  Jim Jagielski (Release Signing Key) <jim@apache.org>
 ```
 
 ## 2.認証
