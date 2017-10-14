@@ -1,12 +1,8 @@
 # httpd
 
-## インストールから動作確認まで
+## 1.インストール
 
-httpdのインストール
-
-```bash
-# yum install httpd
-```
+### 1-1.共通設定
 
 iptablesで 80/tcpを開放する
 
@@ -20,7 +16,41 @@ iptablesの設定を反映する
 # service iptables reload
 ```
 
-## LDAP認証
+### 1-2.RPMパッケージでインストールする場合
+
+```bash
+# yum install httpd
+```
+
+### 1-2.ソースからインストールする場合
+
+```bash
+# yum groupinstall Development tools
+```
+
+[公式サイト](https://httpd.apache.org/download.cgi)
+
+```
+# curl -L -O https://www.apache.org/dist/httpd/KEYS
+# curl -L -O http://ftp.yz.yamagata-u.ac.jp/pub/network/apache//httpd/httpd-2.4.28.tar.gz
+# curl -L -O https://www.apache.org/dist/httpd/httpd-2.4.28.tar.gz.asc
+# gpg --verify httpd-2.4.28.tar.gz.asc httpd-2.4.28.tar.gz
+gpg: 2017年09月25日 21時04分55秒 JSTにRSA鍵ID 791485A8で施された署名
+gpg: “Jim Jagielski (Release Signing Key) <jim@apache.org>”からの正しい署名
+gpg:                 別名“Jim Jagielski <jim@jaguNET.com>”
+gpg:                 別名“Jim Jagielski <jim@jimjag.com>”
+gpg: 警告: この鍵は信用できる署名で証明されていません!
+gpg:       この署名が所有者のものかどうかの検証手段がありません。
+主鍵の指紋: A93D 62EC C3C8 EA12 DB22  0EC9 34EA 76E6 7914 85A8
+```
+最後に署名したのが以下の人かつフィンガープリントが一致のため正当性が確認できた
+```
+httpd-2.4.28.tar.* are signed by Jim Jagielski 791485A8
+```
+
+## 2.認証
+
+### 2-1.LDAP認証
 
 LDAP認証の設定を入れる
 
@@ -82,6 +112,6 @@ Webブラウザから確認
 http://webサーバのIPアドレス/ldap/ldap.html
 ```
 
-## 参考
+## 3.参考
 
 * [Let's Encrypt](https://letsencrypt.jp/)
