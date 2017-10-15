@@ -8,6 +8,8 @@
 
 ## 2.ソースからインストールする場合
 
+### 2-1.関連ツールのインストール
+
 開発者ツールをインストール
 ```bash
 # yum groupinstall Development tools
@@ -77,6 +79,8 @@ apr-util-1.6.0
 pcre-8.41
 ```
 
+### 2-2.httpdのダウンロード
+
 [公式サイト](https://httpd.apache.org/download.cgi)を参考に以下手順を実施
 ```bash
 # cd /usr/local/src/
@@ -110,15 +114,72 @@ httpd-2.4.28.tar.* are signed by Jim Jagielski 791485A8
 sig          791485A8 2010-11-04  Jim Jagielski (Release Signing Key) <jim@apache.org>
 ```
 
-apache httpdをインストール
+### 2-3.httpdのconfigure
+
+tarボールの解凍とconfigure  
+apache2.4からオンデマンドにMPMとモジュールを変更できるようになった  
+MPMは"--enable-mpms-shared"、モジュールは"--enable-mods-shared=all"をconfigureオプションにつける
 ```bash
 # tar zxf httpd-2.4.28.tar.gz
 # cd httpd-2.4.28
-# ./configure --enable-SSL
+# ./configure --enable-mpms-shared --enable-mods-shared=all
+```
+
+### 2-4.httpdのインストール
+
+インストール
+```bash
 # make
 # porg -lD make install
 # porg -a | grep httpd
 httpd-2.4.28
+```
+
+### 2-5.インストール後の動作確認
+
+mod_soが表示されれば動的共有オブジェクト (DSO) 機構が利用できる  
+```bash
+# /usr/local/apache2/bin/apachectl -l
+Compiled in modules:
+  core.c
+  mod_so.c
+  http_core.c
+```
+
+インストールされたバージョンとデフォルトのMPMの確認(apache2.4ではevent)
+```bash
+# /usr/local/apache2/bin/apachectl -V
+Server version: Apache/2.4.28 (Unix)
+Server built:   Oct 16 2017 00:21:06
+Server's Module Magic Number: 20120211:68
+Server loaded:  APR 1.6.2, APR-UTIL 1.6.0
+Compiled using: APR 1.6.2, APR-UTIL 1.6.0
+Architecture:   64-bit
+Server MPM:     event
+  threaded:     yes (fixed thread count)
+    forked:     yes (variable process count)
+Server compiled with....
+ -D APR_HAS_SENDFILE
+ -D APR_HAS_MMAP
+ -D APR_HAVE_IPV6 (IPv4-mapped addresses enabled)
+ -D APR_USE_SYSVSEM_SERIALIZE
+ -D APR_USE_PTHREAD_SERIALIZE
+ -D SINGLE_LISTEN_UNSERIALIZED_ACCEPT
+ -D APR_HAS_OTHER_CHILD
+ -D AP_HAVE_RELIABLE_PIPED_LOGS
+ -D DYNAMIC_MODULE_LIMIT=256
+ -D HTTPD_ROOT="/usr/local/apache2"
+ -D SUEXEC_BIN="/usr/local/apache2/bin/suexec"
+ -D DEFAULT_PIDLOG="logs/httpd.pid"
+ -D DEFAULT_SCOREBOARD="logs/apache_runtime_status"
+ -D DEFAULT_ERRORLOG="logs/error_log"
+ -D AP_TYPES_CONFIG_FILE="conf/mime.types"
+ -D SERVER_CONFIG_FILE="conf/httpd.conf"
+```
+
+httpdを起動
+```bash
+# /usr/local/apache2/bin/apachectl -k start
 ```
 
 ## 3.ファイアウォール設定
