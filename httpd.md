@@ -122,7 +122,7 @@ MPMは"--enable-mpms-shared"、モジュールは"--enable-mods-shared=all"をco
 ```bash
 # tar zxf httpd-2.4.28.tar.gz
 # cd httpd-2.4.28
-# ./configure --enable-mpms-shared --enable-mods-shared=all
+# ./configure --enable-mpms-shared=all --enable-mods-shared=all
 ```
 
 ### 2-4.httpdのインストール
