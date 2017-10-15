@@ -150,7 +150,7 @@ Compiled in modules:
 ```bash
 # /usr/local/apache2/bin/apachectl -V
 Server version: Apache/2.4.28 (Unix)
-Server built:   Oct 16 2017 00:21:06
+Server built:   Oct 16 2017 00:56:02
 Server's Module Magic Number: 20120211:68
 Server loaded:  APR 1.6.2, APR-UTIL 1.6.0
 Compiled using: APR 1.6.2, APR-UTIL 1.6.0
