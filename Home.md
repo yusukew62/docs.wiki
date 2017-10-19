@@ -34,7 +34,7 @@ Note to self
 
 ### 7.Command
 
-[[objdump]], [[readelf]], [[gdb]], [[hexdump]]
+[[objdump]], [[openssl]], [[readelf]], [[gdb]], [[hexdump]]
 
 ### 8.Other
 
