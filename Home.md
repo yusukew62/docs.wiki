@@ -38,4 +38,4 @@ Note to self
 
 ### 8.Other
 
-[[Translation]], [[Lab]], [[Work-Style]], [[ITIL]], [[Regexp]], [[exam]], [[Sublime Text]]
+[[exam]], [[Grammar]], [[ITIL]], [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]], [[Work-Style]]
