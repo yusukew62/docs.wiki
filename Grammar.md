@@ -100,6 +100,27 @@
 * The point is that you have to study harder.
 * Do you know who is coming to the party tomorrow?
 
+### 11.形容詞句と形容詞節
+1.形容詞句
+* I have a lot of work to do today.
+* What is the language spoken in Brazil?
+* My grandmother is in good shape for her age.
+
+2.形容詞節
+* I want to see the movie that [which] you were talking about.
+* Do you remember the day when we first met?
+
+### 12.副詞句と副詞節
+1.副詞句
+* Yuko went to the airport to see off her American friend.
+* Frankly speaking, I don't like my job.
+* She was born on December 24, 1990.
+
+2.副詞節
+* Mozart started composing music when he was at the age of five.
+* She was absent from school because she had the flu.
+* What would you do if you had 100 million yen?
+
 ## 備考
 
 ### 補助ツール
