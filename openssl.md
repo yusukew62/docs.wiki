@@ -19,6 +19,7 @@ opensslコマンドの詳細表示
 
 ## 2.秘密鍵の作成
 
+RSA暗号化方式の鍵を生成する  
 鍵長は指定しないと標準値(1024bit)  
 pem形式（テキスト）で標準出力される  
 リダイレクトまたは-outでファイル名を指定しファイルへ出力する
@@ -44,7 +45,13 @@ Enter pass phrase:
 Verifying - Enter pass phrase:
 ```
 
-暗号化後も鍵の中身は直接見れるが、他プログラムから利用する際にパスワードを訊かれるようになる  
+暗号化後もcatなどで鍵の中身は直接見ることができる  
+opensslコマンドなど、プログラムから利用する際にパスワードを訊かれるようになる
+```bash
+# openssl rsa -in private-key.pem
+Enter pass phrase for private-key.pem:
+```
+
 鍵の中身に暗号化方式やパスフレーズ等の情報が追加されている
 ```bash
 -----BEGIN RSA PRIVATE KEY-----
@@ -55,7 +62,18 @@ DEK-Info: AES-256-CBC,663E1C0A9D2CBCC325AE0293AD72B0D8
 -----END RSA PRIVATE KEY-----
 ```
 
-## 公開鍵の作成
+## 3.公開鍵の作成
+
+RAS秘密鍵からRSA公開鍵を作成する  
+-inで秘密鍵を指定、-puboutオプションで公開鍵が作成される  
+"-----BEGIN PUBLIC KEY-----"から"-----END PUBLIC KEY-----"の間が公開鍵の中身
+```bash
+# openssl rsa -in private-key.pem -pubout
+writing RSA key
+-----BEGIN PUBLIC KEY-----
+（鍵の中身）
+-----END PUBLIC KEY-----
+```
 
 ## X.509証明書の作成
 
