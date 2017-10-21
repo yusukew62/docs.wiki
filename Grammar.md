@@ -58,6 +58,27 @@
 * Does Bill like Amanda or Jenny?
 * Bill likes Amanda, doesn't he?
 
+### 7.命令文
+1.肯定・否定の命令文
+* Be a good boy [girl].
+* Take your umbrella to school.
+* Don't be late for school.
+
+2.letを用いた命令文
+* Let's have dinner together.
+* Let's not waste time.
+* Let me help you.
+
+### 8.感嘆文
+1.Howで始まる感嘆文
+* How beautiful she is!
+* How fast time passes!
+
+2.Whatで始まる感嘆文
+* What a smart boy he is! = How smart a boy he is!
+* How beautiful!
+* What a smart boy!
+
 ## 備考
 
 ### 補助ツール
