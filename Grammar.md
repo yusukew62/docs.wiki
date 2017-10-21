@@ -121,6 +121,22 @@
 * She was absent from school because she had the flu.
 * What would you do if you had 100 million yen?
 
+### 13.動詞とは？
+* The moon goes around the earth.
+* Ben resembles his father.
+
+### 14.語形の変化：be動詞の場合
+* Mary is my girlfriend.
+* Dorothy was my girlfriend.
+* You are my best friend.
+* You were my best friend.
+
+### 15.語形の変化：一般動詞の場合
+* Angela cooks dinner every night for her family.
+* Her husband cooked dinner last night.
+* Jack goes to church every Sunday.
+* Jack and I went to the movie last night.
+
 ## 備考
 
 ### 補助ツール
