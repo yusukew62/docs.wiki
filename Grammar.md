@@ -39,6 +39,24 @@
 2.第5文型：S+V+O+C
 * Bill made Amanda his wife.
 
+### 5.平叙文
+1.肯定文
+* Amanda is a very good student.
+* Bill likes Amanda very much.
+
+2.否定文
+* Jenny is not [isn't] a very good student.
+* Tom does not [doesn't] like Amanda very much.
+
+### 6.疑問文
+1.一般疑問文（Yes/No疑問文）
+* Is Amanda a very good student?
+* Does Bill like Amanda very much?
+
+2.選択疑問文/付加疑問文
+* Is Amanda Bill's wife or Tom's wife?
+* Does Bill like Amanda or Jenny?
+* Bill likes Amanda, doesn't he?
 
 ## 備考
 
