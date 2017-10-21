@@ -79,6 +79,27 @@
 * How beautiful!
 * What a smart boy!
 
+### 9.句と節
+1.句とは？
+* My dream is to be a singer.
+* Do you know the girl sitting next to John?
+* Let's go the museum!
+
+2.節とは？
+* Everyone knows that exercise is important!
+* This is the car that [which] I bought last week.
+* When I was a child, I wanted to be a soccer player.
+
+### 10.名詞句と名詞節
+1.名詞句
+* My hobby is playing the piano.
+* I want to buy a new cellphone.
+
+2.名詞節
+* What she told me was a lie.
+* The point is that you have to study harder.
+* Do you know who is coming to the party tomorrow?
+
 ## 備考
 
 ### 補助ツール
