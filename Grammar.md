@@ -158,7 +158,7 @@
 * She told us nothing about it.
 * I found it difficult to succeed in that business.
 
-### 21.自動詞か他動詞か間違えやすい動詞
+### 20.自動詞か他動詞か間違えやすい動詞
 1.他動詞と間違えやすい自動詞
 * We looked at the pictures in the museum for several hours.
 
