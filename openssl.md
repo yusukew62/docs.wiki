@@ -492,6 +492,64 @@ bGnIUd2B/4lDj5vUFNTBQVO3AUXccAqPv9oI5iYzXbufAD5rbsL8j/9dLd1Eog==
 -----END CERTIFICATE-----
 ```
 
+## 6.CA（認証局）
+
+### 6-1.認証局の作成
+
+認証局に必要なものが置かれるディレクトリに移動
+```bash
+# cd /etc/pki/CA
+# ls
+certs  crl  newcerts  private
+```
+
+認証局用の秘密鍵を生成
+```bash
+# openssl genrsa 2048 > private/cakey.pem
+```
+
+認証局用のCSRと証明書を作成
+```bash
+# openssl req -new -key private/cakey.pem > certs/cacsr.pem
+# openssl x509 -req -in certs/cacsr.pem -signkey private/cakey.pem > cacert.pem
+```
+
+CRLシリアルナンバーファイルを作成
+```bash
+# cat > crlnumber <<EOF
+00
+EOF
+```
+
+インデックスファイルの作成
+```bash
+# touch index.txt
+```
+
+CRLファイルの生成
+```bash
+# openssl ca -gencrl
+Using configuration from /etc/pki/tls/openssl.cnf
+-----BEGIN X509 CRL-----
+MIIBsjCBmwIBATANBgkqhkiG9w0BAQUFADBZMQswCQYDVQQGEwJKUDEQMA4GA1UE
+BwwHU2FpdGFtYTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEaMBgGA1UE
+AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2MDIxOVoXDTE3MTEyMTE2MDIx
+OVqgDjAMMAoGA1UdFAQDAgEBMA0GCSqGSIb3DQEBBQUAA4IBAQBQ61xPw2hCVoso
+vArms7b/qDlhKrmNPn6BVxtRfMHCcsex4L0Q9nqtx1cTnPgj7c8eOQun4Emb4E4K
+uJ9ObJVKaivnFuAAEJB9wOiqpzZjDmSCWRENwpce67Wog6qm+F9ggw+cQXXJO6pf
+dd+pbKnB3iVOAxFgLz3ndDKcrN9W3wyzpO+TubKhPiufNO0Hr3Bu9qcfSr/BKj0g
+35Q2sfwXEz5rTkOrOrPZOLHH1eXhgXnWHvdEVGdSHKXR38bnse0uxGHjufxyLYS1
+quv1NwBiG1xjdzoKe8EuQB0MxsjUUDqhnTotpIvqt0QOf1t8ql2pfF3ZH9XvQjK7
+PvEE2Mik
+-----END X509 CRL-----
+```
+
+CRLシリアルナンバーファイルが更新されたことを確認
+```bash
+# cat crlnumber
+01
+```
+
 ## SSL/TLSクライアントのテスト
 
 ## SSL/TLSサーバのテスト
