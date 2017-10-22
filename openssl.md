@@ -514,9 +514,16 @@ certs  crl  newcerts  private
 # openssl x509 -req -in certs/cacsr.pem -signkey private/cakey.pem > cacert.pem
 ```
 
-CRLシリアルナンバーファイルを作成
+CRLナンバーファイルを作成
 ```bash
 # cat > crlnumber <<EOF
+00
+EOF
+```
+
+シリアルファイルの作成
+```bash
+# cat > index.txt <<EOF
 00
 EOF
 ```
@@ -533,21 +540,159 @@ Using configuration from /etc/pki/tls/openssl.cnf
 -----BEGIN X509 CRL-----
 MIIBsjCBmwIBATANBgkqhkiG9w0BAQUFADBZMQswCQYDVQQGEwJKUDEQMA4GA1UE
 BwwHU2FpdGFtYTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEaMBgGA1UE
-AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2MDIxOVoXDTE3MTEyMTE2MDIx
-OVqgDjAMMAoGA1UdFAQDAgEBMA0GCSqGSIb3DQEBBQUAA4IBAQBQ61xPw2hCVoso
-vArms7b/qDlhKrmNPn6BVxtRfMHCcsex4L0Q9nqtx1cTnPgj7c8eOQun4Emb4E4K
-uJ9ObJVKaivnFuAAEJB9wOiqpzZjDmSCWRENwpce67Wog6qm+F9ggw+cQXXJO6pf
-dd+pbKnB3iVOAxFgLz3ndDKcrN9W3wyzpO+TubKhPiufNO0Hr3Bu9qcfSr/BKj0g
-35Q2sfwXEz5rTkOrOrPZOLHH1eXhgXnWHvdEVGdSHKXR38bnse0uxGHjufxyLYS1
-quv1NwBiG1xjdzoKe8EuQB0MxsjUUDqhnTotpIvqt0QOf1t8ql2pfF3ZH9XvQjK7
-PvEE2Mik
+AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2MjgyOVoXDTE3MTEyMTE2Mjgy
+OVqgDjAMMAoGA1UdFAQDAgEAMA0GCSqGSIb3DQEBBQUAA4IBAQAo6AHPr+t6ueYM
+flTjCF/ePJVX1NUGQSk/UVAJByRI4ri82qBCF+AVqoBjHfKHDcVcxzEY/T/bUPBO
+BzAtaFTJWNVVGD5R6tpRKobExvGR7agrudAkPDgLxPIhpMDS2OrAebv9IncEmn8b
+RtoxqVDDn3tzpBh7RfIRNJemJic2U46ik9Bt+Ak7GuouX0rTm86tmOCiNaQrHLVj
++N/oCyKijuR6L8IEqMKz5eAq6nUWq9N0/Tbcp7lEGsGKYCjYwxsSmXucEcvqc68e
+kZAWY9pd1S3m8FiOsW1Ju3xDBAE2lC/kc8bu2g9eIsmj6++/g3RKUrlwbya0F+7C
+oxnyG5Uk
 -----END X509 CRL-----
 ```
 
-CRLシリアルナンバーファイルが更新されたことを確認
+CRLナンバーファイルが更新されたことを確認
 ```bash
 # cat crlnumber
 01
+```
+
+
+### 6-2.認証局による署名
+
+```bash
+# openssl ca -in csr.pem -out crt.pem
+Using configuration from /etc/pki/tls/openssl.cnf
+Check that the request matches the signature
+Signature ok
+Certificate Details:
+        Serial Number: 0 (0x0)
+        Validity
+            Not Before: Oct 22 16:30:46 2017 GMT
+            Not After : Oct 22 16:30:46 2018 GMT
+        Subject:
+            countryName               = JP
+            organizationName          = Default Company Ltd
+            commonName                = www.yusukew62.net
+        X509v3 extensions:
+            X509v3 Basic Constraints:
+                CA:FALSE
+            Netscape Comment:
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier:
+                78:CA:11:2D:A0:4F:97:A8:F1:B2:ED:3B:E5:04:C0:31:EF:48:01:71
+            X509v3 Authority Key Identifier:
+                DirName:/C=JP/L=Saitama/O=Default Company Ltd/CN=www.yusukew62.com
+                serial:FE:5D:65:48:36:71:6F:C4
+
+Certificate is to be certified until Oct 22 16:30:46 2018 GMT (365 days)
+Sign the certificate? [y/n]:y
+
+
+1 out of 1 certificate requests certified, commit? [y/n]y
+Write out database with 1 new entries
+Data Base Updated
+```
+
+シリアルナンバーが更新されたことを確認
+```bash
+# cat serial
+01
+```
+
+インデックスファイルが更新されたことを確認
+```bash
+# cat index.txt
+V       181022163046Z           00      unknown /C=JP/O=Default Company Ltd/CN=www.yusukew62.net
+```
+
+### 6-3.証明書の詳細
+
+```text
+# openssl x509 -in crt.pem -text -noout| head -n40
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 0 (0x0)
+    Signature Algorithm: sha1WithRSAEncryption
+        Issuer: C=JP, L=Saitama, O=Default Company Ltd, CN=www.yusukew62.com
+        Validity
+            Not Before: Oct 22 16:19:26 2017 GMT
+            Not After : Oct 22 16:19:26 2018 GMT
+        Subject: C=JP, O=Default Company Ltd, CN=www.yusukew62.net
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (2048 bit)
+                Modulus:
+                    00:b2:c0:fd:aa:dd:54:e2:a0:05:ac:4b:12:1d:9b:
+                    24:74:2b:8e:67:79:7a:f1:8c:fa:85:34:27:fd:7f:
+                    3a:d6:97:5b:b0:92:08:ae:a4:94:16:63:59:7d:fb:
+                    ad:16:a8:e4:51:e7:80:44:44:5f:a8:02:f1:7d:a6:
+                    24:77:fe:7c:95:98:d9:53:8e:d2:09:b5:1e:d4:ff:
+                    ea:ff:3f:42:cb:ed:57:16:2f:9b:ef:bc:0b:d7:cd:
+                    68:ad:97:fa:b5:d3:68:cd:eb:69:20:19:fd:f2:29:
+                    93:d3:a1:27:bf:8f:19:63:30:6f:ba:0d:5e:f9:5a:
+                    16:a9:cd:03:6a:70:bf:4d:61:78:7d:20:39:34:58:
+                    95:68:7c:70:9b:91:0a:a2:07:98:f1:40:05:34:9f:
+                    f4:fa:62:a8:9c:4f:cd:9c:ff:2d:90:ab:61:e7:17:
+                    b2:17:ed:4c:72:5a:dd:b3:62:b1:d3:9e:3e:d6:66:
+                    dd:d3:cc:39:c0:3a:5c:24:e3:c1:a9:75:43:df:06:
+                    38:85:49:98:ed:ba:38:c9:6b:d9:c9:17:2c:06:35:
+                    19:2f:28:2e:a0:ce:f2:d5:f5:cc:b1:ef:43:8a:95:
+                    75:cb:a4:d7:89:6b:7d:99:73:19:e8:4f:79:2c:b2:
+                    a1:08:54:23:5d:76:b9:6b:fa:bc:a4:15:fe:d1:9d:
+                    54:c1
+                Exponent: 65537 (0x10001)
+       X509v3 extensions:
+            X509v3 Basic Constraints:
+                CA:FALSE
+            Netscape Comment:
+                OpenSSL Generated Certificate
+            X509v3 Subject Key Identifier:
+                78:CA:11:2D:A0:4F:97:A8:F1:B2:ED:3B:E5:04:C0:31:EF:48:01:71
+            X509v3 Authority Key Identifier:
+                DirName:/C=JP/L=Saitama/O=Default Company Ltd/CN=www.yusukew62.com
+                serial:FE:5D:65:48:36:71:6F:C4
+
+    Signature Algorithm: sha1WithRSAEncryption
+         69:42:6a:b4:1e:eb:4c:cd:e0:e9:88:ee:4b:cf:7c:a4:37:86:
+         b4:61:e1:31:e6:8f:ee:61:3e:38:08:58:73:c0:72:a2:90:fe:
+         c0:33:88:49:7a:9d:75:ea:2a:0a:27:72:c8:20:09:90:58:63:
+         8d:1e:bb:83:63:07:bf:2a:25:c7:3c:3c:62:e5:04:c6:59:62:
+         a3:a1:50:cc:46:d4:f8:be:e6:ca:9f:13:99:32:3c:a9:b2:a9:
+         0d:9a:d9:7c:85:35:1d:4b:b9:82:c8:c7:10:3d:f4:39:8d:38:
+         f4:c4:00:f9:a9:4d:02:1a:81:d0:bc:c1:21:b6:e8:68:86:22:
+         2a:ff:6a:95:10:38:8c:83:2d:f5:81:c9:b1:5e:f9:ea:14:40:
+         98:6b:d1:14:99:78:05:0e:c9:63:2c:6e:3b:7f:f8:91:0b:ba:
+         18:27:cf:d7:b8:8b:88:a8:30:a6:fb:4c:b5:96:fe:d9:5c:08:
+         0d:e0:73:7d:b3:7f:ae:0f:6b:48:70:fe:ca:7e:ce:db:31:af:
+         36:74:2e:e4:48:a5:bf:57:b8:0d:21:86:da:82:4b:ce:ca:83:
+         2e:ea:f7:f4:3c:cf:9d:26:9f:d0:9d:1c:5f:5c:b9:67:f9:3b:
+         7f:3a:61:0c:85:1b:08:3b:32:6e:19:1b:94:88:d9:49:e7:d9:
+         90:36:d6:a1
+-----BEGIN CERTIFICATE-----
+MIID7DCCAtSgAwIBAgIBADANBgkqhkiG9w0BAQUFADBZMQswCQYDVQQGEwJKUDEQ
+MA4GA1UEBwwHU2FpdGFtYTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEa
+MBgGA1UEAwwRd3d3Lnl1c3VrZXc2Mi5jb20wHhcNMTcxMDIyMTYxOTI2WhcNMTgx
+MDIyMTYxOTI2WjBHMQswCQYDVQQGEwJKUDEcMBoGA1UECgwTRGVmYXVsdCBDb21w
+YW55IEx0ZDEaMBgGA1UEAwwRd3d3Lnl1c3VrZXc2Mi5uZXQwggEiMA0GCSqGSIb3
+DQEBAQUAA4IBDwAwggEKAoIBAQCywP2q3VTioAWsSxIdmyR0K45neXrxjPqFNCf9
+fzrWl1uwkgiupJQWY1l9+60WqORR54BERF+oAvF9piR3/nyVmNlTjtIJtR7U/+r/
+P0LL7VcWL5vvvAvXzWitl/q102jN62kgGf3yKZPToSe/jxljMG+6DV75WhapzQNq
+cL9NYXh9IDk0WJVofHCbkQqiB5jxQAU0n/T6YqicT82c/y2Qq2HnF7IX7UxyWt2z
+YrHTnj7WZt3TzDnAOlwk48GpdUPfBjiFSZjtujjJa9nJFywGNRkvKC6gzvLV9cyx
+70OKlXXLpNeJa32ZcxnoT3kssqEIVCNddrlr+rykFf7RnVTBAgMBAAGjgdAwgc0w
+CQYDVR0TBAIwADAsBglghkgBhvhCAQ0EHxYdT3BlblNTTCBHZW5lcmF0ZWQgQ2Vy
+dGlmaWNhdGUwHQYDVR0OBBYEFHjKES2gT5eo8bLtO+UEwDHvSAFxMHMGA1UdIwRs
+MGqhXaRbMFkxCzAJBgNVBAYTAkpQMRAwDgYDVQQHDAdTYWl0YW1hMRwwGgYDVQQK
+DBNEZWZhdWx0IENvbXBhbnkgTHRkMRowGAYDVQQDDBF3d3cueXVzdWtldzYyLmNv
+bYIJAP5dZUg2cW/EMA0GCSqGSIb3DQEBBQUAA4IBAQBpQmq0HutMzeDpiO5Lz3yk
+N4a0YeEx5o/uYT44CFhzwHKikP7AM4hJep116ioKJ3LIIAmQWGONHruDYwe/KiXH
+PDxi5QTGWWKjoVDMRtT4vubKnxOZMjypsqkNmtl8hTUdS7mCyMcQPfQ5jTj0xAD5
+qU0CGoHQvMEhtuhohiIq/2qVEDiMgy31gcmxXvnqFECYa9EUmXgFDsljLG47f/iR
+C7oYJ8/XuIuIqDCm+0y1lv7ZXAgN4HN9s3+uD2tIcP7Kfs7bMa82dC7kSKW/V7gN
+IYbagkvOyoMu6vf0PM+dJp/QnRxfXLln+Tt/OmEMhRsIOzJuGRuUiNlJ59mQNtah
+-----END CERTIFICATE-----
 ```
 
 ## SSL/TLSクライアントのテスト
