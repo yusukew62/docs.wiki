@@ -496,6 +496,29 @@ bGnIUd2B/4lDj5vUFNTBQVO3AUXccAqPv9oI5iYzXbufAD5rbsL8j/9dLd1Eog==
 
 ### 6-1.認証局の作成
 
+opensslの設定ファイルを修正
+```bash
+# cd /etc/pki/tls/
+# cp -p openssl.cnf openssl.cnf.org
+```
+
+認証局のポリシー[ policy_match ]のstateOrProvinceNameをmatchからoptionalに変更  
+これでCSRと認証局の都市名が異なっていても署名ができる
+```diff
+# diff -wu openssl.cnf.org openssl.cnf
+--- openssl.cnf.org     2017-01-30 21:35:47.000000000 +0900
++++ openssl.cnf 2017-10-23 01:19:18.299490933 +0900
+@@ -83,7 +83,7 @@
+ # For the CA policy
+ [ policy_match ]
+ countryName            = match
+-stateOrProvinceName    = match
++stateOrProvinceName    = optional
+ organizationName       = match
+ organizationalUnitName = optional
+ commonName             = supplied
+```
+
 認証局に必要なものが置かれるディレクトリに移動
 ```bash
 # cd /etc/pki/CA
@@ -557,7 +580,6 @@ CRLナンバーファイルが更新されたことを確認
 01
 ```
 
-
 ### 6-2.認証局による署名
 
 ```bash
@@ -606,10 +628,15 @@ Data Base Updated
 V       181022163046Z           00      unknown /C=JP/O=Default Company Ltd/CN=www.yusukew62.net
 ```
 
+openssl caで作成した証明書は/etc/pki/CA/newcerts/にも同様の証明書が作成される
+```bash
+# diff -wu /etc/pki/CA/newcerts/00.pem crt.pem
+```
+
 ### 6-3.証明書の詳細
 
 ```text
-# openssl x509 -in crt.pem -text -noout| head -n40
+# openssl x509 -in crt.pem -text
 Certificate:
     Data:
         Version: 3 (0x2)
