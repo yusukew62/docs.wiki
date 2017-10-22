@@ -137,6 +137,34 @@
 * Jack goes to church every Sunday.
 * Jack and I went to the movie last night.
 
+### 16.自動詞と他動詞
+* Daniel smiled at Nancy.
+* She kissed him gently.
+
+### 17.自動詞にも他動詞にもなる動詞
+* Hiromi ran to Taro.
+* My uncle runs several restaurants in Osaka.
+
+### 18.動作動詞と状態動詞
+* Emmy wrote a letter to her parents yesterday.
+* I have more than 300 CDs.
+
+### 19.各文型で用いられる動詞
+1.第2文型で用いられる動詞
+* After the car hit the boy, he remained unconscious for two days.
+* The leaves turn red in fall.
+
+2.第4文型・第5文型で用いられる動詞
+* She told us nothing about it.
+* I found it difficult to succeed in that business.
+
+### 21.自動詞か他動詞か間違えやすい動詞
+1.他動詞と間違えやすい自動詞
+* We looked at the pictures in the museum for several hours.
+
+2.自動詞と間違えやすい他動詞
+* The members have discussed the merits of opening a new local airport.
+
 ## 備考
 
 ### 補助ツール
