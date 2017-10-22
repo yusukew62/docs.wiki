@@ -86,7 +86,7 @@
 * Let's go to the museum!
 
 2.節とは？
-* Everyone knows that exercise is important!
+* Everyone knows that exercise is important.
 * This is the car that [which] I bought last week.
 * When I was a child, I wanted to be a soccer player.
 
