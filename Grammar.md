@@ -165,6 +165,21 @@
 2.自動詞と間違えやすい他動詞
 * The members have discussed the merits of opening a new local airport.
 
+### 21.「動詞＋副詞」型の句動詞
+1.自動詞の働きをする「動詞＋副詞」型の句動詞
+* More than 8.5 million planes take off from airports in the U.S.A annually.
+
+2.他動詞の働きをする「動詞＋副詞」型の句動詞
+* Mr.Thompson took over Sharon's job after she left the company.
+* Please fill out the form and turn it in at window No.3.
+
+### 22.「動詞＋副詞[名詞]＋前置詞」型の句動詞
+1.「動詞＋副詞＋前置詞」型の句動詞
+* Stop talking and get on with that work.
+
+2.「動詞＋名詞＋前置詞」型の句動詞
+* We paid a visit to a famous temple on that occasion.
+
 ## 備考
 
 ### 補助ツール
