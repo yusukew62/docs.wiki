@@ -494,7 +494,7 @@ bGnIUd2B/4lDj5vUFNTBQVO3AUXccAqPv9oI5iYzXbufAD5rbsL8j/9dLd1Eog==
 
 ## 6.CA（認証局）
 
-### 6-1.認証局の作成
+### 6-1.opensslの設定ファイル
 
 opensslの設定ファイルを修正
 ```bash
@@ -519,6 +519,8 @@ opensslの設定ファイルを修正
  commonName             = supplied
 ```
 
+### 6-2.認証局の秘密鍵・証明書
+
 認証局に必要なものが置かれるディレクトリに移動
 ```bash
 # cd /etc/pki/CA
@@ -537,16 +539,9 @@ certs  crl  newcerts  private
 # openssl x509 -req -in certs/cacsr.pem -signkey private/cakey.pem > cacert.pem
 ```
 
-CRLナンバーファイルを作成
-```bash
-# cat > crlnumber <<EOF
-00
-EOF
-```
-
 シリアルファイルの作成
 ```bash
-# cat > index.txt <<EOF
+# cat > serial <<EOF
 00
 EOF
 ```
@@ -556,21 +551,36 @@ EOF
 # touch index.txt
 ```
 
+### 6-3.証明書失効リスト(CSR)
+
+CRLナンバーファイルを作成
+```bash
+# cat > crlnumber <<EOF
+00
+EOF
+```
+
 CRLファイルの生成
 ```bash
-# openssl ca -gencrl
+# openssl ca -gencrl -out crl.pem
 Using configuration from /etc/pki/tls/openssl.cnf
+-----END X509 CRL-----
+```
+
+CRLファイルの確認
+```text
+# cat crl.pem
 -----BEGIN X509 CRL-----
 MIIBsjCBmwIBATANBgkqhkiG9w0BAQUFADBZMQswCQYDVQQGEwJKUDEQMA4GA1UE
 BwwHU2FpdGFtYTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEaMBgGA1UE
-AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2MjgyOVoXDTE3MTEyMTE2Mjgy
-OVqgDjAMMAoGA1UdFAQDAgEAMA0GCSqGSIb3DQEBBQUAA4IBAQAo6AHPr+t6ueYM
-flTjCF/ePJVX1NUGQSk/UVAJByRI4ri82qBCF+AVqoBjHfKHDcVcxzEY/T/bUPBO
-BzAtaFTJWNVVGD5R6tpRKobExvGR7agrudAkPDgLxPIhpMDS2OrAebv9IncEmn8b
-RtoxqVDDn3tzpBh7RfIRNJemJic2U46ik9Bt+Ak7GuouX0rTm86tmOCiNaQrHLVj
-+N/oCyKijuR6L8IEqMKz5eAq6nUWq9N0/Tbcp7lEGsGKYCjYwxsSmXucEcvqc68e
-kZAWY9pd1S3m8FiOsW1Ju3xDBAE2lC/kc8bu2g9eIsmj6++/g3RKUrlwbya0F+7C
-oxnyG5Uk
+AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2NTMxNFoXDTE3MTEyMTE2NTMx
+NFqgDjAMMAoGA1UdFAQDAgEFMA0GCSqGSIb3DQEBBQUAA4IBAQBTFYxWTH6twDEk
+eAch8Mza1n237pmYmPo4/EG9LLf2zxWuT3TIby8+TNnt+Gn+ec630QQ74W5abawm
+9H2Kr8EMR5s1O77P1DKBJTcy1GpW7DWqR46LoUQjDvudMYsH8AdpwY/lu2pCHZ1Z
+c/8eHWlXn4ffH8X50fLV7jWWV34yuWIdtcjhgPpTWmCnSjyAACSnBUC5QGvGYr/m
+GfribJft4RUtwrYinqDTsXMkousTlhYGPconq8z2y4YJ1GZQJgSiAj/jp3tguUeT
+PcLvvze5QxGgX+T2H3/20i2TLepWBSg0GnoFeKt3sA3qC//N9WPQB3mQBP5ykWJI
+mLk64Jea
 -----END X509 CRL-----
 ```
 
@@ -580,7 +590,50 @@ CRLナンバーファイルが更新されたことを確認
 01
 ```
 
-### 6-2.認証局による署名
+CRLファイルの詳細
+```text
+# openssl crl -in crl.pem -text
+Certificate Revocation List (CRL):
+        Version 2 (0x1)
+    Signature Algorithm: sha1WithRSAEncryption
+        Issuer: /C=JP/L=Saitama/O=Default Company Ltd/CN=www.yusukew62.com
+        Last Update: Oct 22 16:53:14 2017 GMT
+        Next Update: Nov 21 16:53:14 2017 GMT
+        CRL extensions:
+            X509v3 CRL Number:
+                1
+No Revoked Certificates.
+    Signature Algorithm: sha1WithRSAEncryption
+         53:15:8c:56:4c:7e:ad:c0:31:24:78:07:21:f0:cc:da:d6:7d:
+         b7:ee:99:98:98:fa:38:fc:41:bd:2c:b7:f6:cf:15:ae:4f:74:
+         c8:6f:2f:3e:4c:d9:ed:f8:69:fe:79:ce:b7:d1:04:3b:e1:6e:
+         5a:6d:ac:26:f4:7d:8a:af:c1:0c:47:9b:35:3b:be:cf:d4:32:
+         81:25:37:32:d4:6a:56:ec:35:aa:47:8e:8b:a1:44:23:0e:fb:
+         9d:31:8b:07:f0:07:69:c1:8f:e5:bb:6a:42:1d:9d:59:73:ff:
+         1e:1d:69:57:9f:87:df:1f:c5:f9:d1:f2:d5:ee:35:96:57:7e:
+         32:b9:62:1d:b5:c8:e1:80:fa:53:5a:60:a7:4a:3c:80:00:24:
+         a7:05:40:b9:40:6b:c6:62:bf:e6:19:fa:e2:6c:97:ed:e1:15:
+         2d:c2:b6:22:9e:a0:d3:b1:73:24:a2:eb:13:96:16:06:3d:ca:
+         27:ab:cc:f6:cb:86:09:d4:66:50:26:04:a2:02:3f:e3:a7:7b:
+         60:b9:47:93:3d:c2:ef:bf:37:b9:43:11:a0:5f:e4:f6:1f:7f:
+         f6:d2:2d:93:2d:ea:56:05:28:34:1a:7a:05:78:ab:77:b0:0d:
+         ea:0b:ff:cd:f5:63:d0:07:79:90:04:fe:72:91:62:48:98:b9:
+         3a:e0:97:9a
+-----BEGIN X509 CRL-----
+MIIBsjCBmwIBATANBgkqhkiG9w0BAQUFADBZMQswCQYDVQQGEwJKUDEQMA4GA1UE
+BwwHU2FpdGFtYTEcMBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDEaMBgGA1UE
+AwwRd3d3Lnl1c3VrZXc2Mi5jb20XDTE3MTAyMjE2NTMxNFoXDTE3MTEyMTE2NTMx
+NFqgDjAMMAoGA1UdFAQDAgEFMA0GCSqGSIb3DQEBBQUAA4IBAQBTFYxWTH6twDEk
+eAch8Mza1n237pmYmPo4/EG9LLf2zxWuT3TIby8+TNnt+Gn+ec630QQ74W5abawm
+9H2Kr8EMR5s1O77P1DKBJTcy1GpW7DWqR46LoUQjDvudMYsH8AdpwY/lu2pCHZ1Z
+c/8eHWlXn4ffH8X50fLV7jWWV34yuWIdtcjhgPpTWmCnSjyAACSnBUC5QGvGYr/m
+GfribJft4RUtwrYinqDTsXMkousTlhYGPconq8z2y4YJ1GZQJgSiAj/jp3tguUeT
+PcLvvze5QxGgX+T2H3/20i2TLepWBSg0GnoFeKt3sA3qC//N9WPQB3mQBP5ykWJI
+mLk64Jea
+-----END X509 CRL-----
+```
+
+### 6-4.認証局での署名
 
 ```bash
 # openssl ca -in csr.pem -out crt.pem
@@ -633,7 +686,7 @@ openssl caで作成した証明書は/etc/pki/CA/newcerts/にも同様の証明�
 # diff -wu /etc/pki/CA/newcerts/00.pem crt.pem
 ```
 
-### 6-3.証明書の詳細
+### 6-5.証明書の詳細
 
 ```text
 # openssl x509 -in crt.pem -text
