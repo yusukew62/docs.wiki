@@ -83,7 +83,7 @@
 1.句とは？
 * My dream is to be a singer.
 * Do you know the girl sitting next to John?
-* Let's go the museum!
+* Let's go to the museum!
 
 2.節とは？
 * Everyone knows that exercise is important!
