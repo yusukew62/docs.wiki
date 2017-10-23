@@ -178,7 +178,7 @@
 2.「動詞＋名詞＋前置詞」型の句動詞
 * We paid a visit to a famous temple on that occasion.
 
-### 時制
+## 時制
 
 ### 23.時制とは？
 * I lost my key.
