@@ -178,6 +178,46 @@
 2.「動詞＋名詞＋前置詞」型の句動詞
 * We paid a visit to a famous temple on that occasion.
 
+### 時制
+
+### 23.時制とは？
+* I lost my key.
+* I have lost my key.
+
+### 24.現在形が表す時制
+* Greg usually leaves the office around 6 p.m.
+* Water boils at 100 degrees Celsius.
+
+### 25.過去形が表す時制
+* Greg left the office at 9 p.m. tonight.
+
+### 26.未来型が表す時制
+* Susan will be 30 years old next month.
+* (電話が鳴って) I'll get it.
+
+### 27.進行形が表す時制
+* "Where is Nick?" "He's playing in the backyard."
+* Paul was playing a video game when his mother came home.
+
+### 28.完了形が表す時制
+* Linda has just gone out.
+* I have known Lucy for 10 years.
+
+### 29.現在形の用法
+1.現在形1：現在の状態・習慣的動作を表す
+* My brother is sick in bed.
+* I don't often get sick, but now and then I do catch a cold.
+
+2.現在形2：真理・社会通念・一般的事実を表す
+* Plants breathe in carbon dioxide and breathe out oxygen.
+
+### 30.未来を表す現在形の用法
+1.現在形3：時を表す副詞節の中で未来を表す
+* He will be glad to see you when he comes home.
+
+2.現在形4：条件を表す副詞節の中で未来を表す
+* I will throw away these clothes unless you want to keep them.
+
 ## 備考
 
 ### 補助ツール
