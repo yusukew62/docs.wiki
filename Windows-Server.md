@@ -5,15 +5,29 @@
 |>|コマンドプロンプト|
 |PS|PowerShell|
 
-## 初期設定
+## 1.基本操作
+
+コマンドプロンプトのヘルプ表示（コマンド一覧）
+```text
+> help
+```
+
+特定コマンドの詳細情報は "help コマンド名" で表示  
+例）start コマンド
+```text
+> help start
+```
+
+## 2.初期設定
 
 コマンドレットのヘルプ更新
 
 ```text
+> start powershell
 PS> Update-Help
 ```
 
-## ローカル環境の初期構成
+## 3.ローカル環境の初期構成
 
 ネットワークの設定  
 コンピュータ名の設定  
@@ -21,7 +35,7 @@ PS> Update-Help
 リモートデスクトップ接続：無効（デフォルト） -> 有効
 Windows Update：更新する
 
-## Active Directory
+## 4.Active Directory
 
 ServerManagerから以下を実行  
 1. 役割と機能の追加
