@@ -312,7 +312,46 @@ If you'd like to turn off curl's verification of the certificate, use
  the -k (or --insecure) option.
 ```
 
+"--insecure"をつけると通信可能
 ```bash
+# curl https://localhost/ --insecure -v
+* About to connect() to localhost port 443 (#0)
+*   Trying ::1... connected
+* Connected to localhost (::1) port 443 (#0)
+* Initializing NSS with certpath: sql:/etc/pki/nssdb
+* warning: ignoring value of ssl.verifyhost
+* skipping SSL peer certificate verification
+* SSL connection using TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+* Server certificate:
+*       subject: E=yusuke.w62@gmail.com,CN=www.yusukew62.net,OU=Infrastructure Department,O="Yusukew62, Inc",L=Tokorozawa,ST=Saitama,C=JP
+*       start date: 11月 02 16:30:20 2017 GMT
+*       expire date: 12月 02 16:30:20 2017 GMT
+*       common name: www.yusukew62.net
+*       issuer: E=yusuke.w62@gmail.com,CN=www.yusukew62.net,OU=Infrastructure Department,O="Yusukew62, Inc",L=Tokorozawa,ST=Saitama,C=JP
+> GET / HTTP/1.1
+> User-Agent: curl/7.19.7 (x86_64-redhat-linux-gnu) libcurl/7.19.7 NSS/3.27.1 zlib/1.2.3 libidn/1.18 libssh2/1.4.2
+> Host: localhost
+> Accept: */*
+>
+< HTTP/1.1 200 OK
+< Date: Fri, 03 Nov 2017 03:07:19 GMT
+< Server: Apache/2.2.15 (CentOS)
+< Last-Modified: Thu, 28 Sep 2017 14:09:30 GMT
+< ETag: "7f7ea-51-55a407500f469"
+< Accept-Ranges: bytes
+< Content-Length: 81
+< Connection: close
+< Content-Type: text/html; charset=UTF-8
+<
+<html lang="ja">
+<head>
+<title>test</title>
+</head>
+<body>
+app01
+</body>
+</html>
+* Closing connection #0
 ```
 
 ## 6.認証
