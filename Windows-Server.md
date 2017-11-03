@@ -18,12 +18,21 @@
 > help start
 ```
 
+コマンドプロンプトで新しいコマンドプロンプト画面を表示
+```text
+> start cmd
+```
+
+コマンドプロンプトで新しいPowerShell画面を表示
+```text
+> start powershell
+```
+
 ## 2.初期設定
 
 コマンドレットのヘルプ更新
 
 ```text
-> start powershell
 PS> Update-Help
 ```
 
