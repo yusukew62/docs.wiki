@@ -229,7 +229,7 @@ httpd (pid 107361) already running
 ここでは秘密鍵は private-key.pem、証明書は crt.pemとして設定する  
 証明書は秘密鍵から自己署名証明書を作成して使用する
 
-### yumでPKGインストールする場合
+### 5-1.yumでPKGインストールする場合
 
 mod_sslをインストール
 ```bash
@@ -270,6 +270,50 @@ Disabled
 
 iptablesで443/tcpが有効となっていることを確認  
 Webブラウザから "https://<IPアドレス>/"で接続確認
+
+### 5-2.SSL/TLSプロトコルの変更
+
+SSLProtocol で使用するSSL/TLSプロトコルを設定する  
+allで利用可能なSSL/TLSプロトコルをすべて有効化  
+SSL/TLSの前に"-(マイナス)"をつけると無効化、"+(プラス)"をつけると有効化  
+例として下記はTLSv1.2を無効化
+```text
+SSLProtocol all -TLSv1.2
+```
+
+### 5-3.curlでの動作確認
+
+
+自己署名証明書は信頼出来ないとエラーが生じる
+```bash
+# curl https://localhost/ -v
+* About to connect() to localhost port 443 (#0)
+*   Trying ::1... connected
+* Connected to localhost (::1) port 443 (#0)
+* Initializing NSS with certpath: sql:/etc/pki/nssdb
+*   CAfile: /etc/pki/tls/certs/ca-bundle.crt
+  CApath: none
+* Certificate is signed by an untrusted issuer: 'E=yusuke.w62@gmail.com,CN=www.yusukew62.net,OU=Infrastructure Department,O="Yusukew62, Inc",L=Tokorozawa,ST=Saitama,C=JP'
+* NSS error -8172
+* Closing connection #0
+* Peer certificate cannot be authenticated with known CA certificates
+curl: (60) Peer certificate cannot be authenticated with known CA certificates
+More details here: http://curl.haxx.se/docs/sslcerts.html
+
+curl performs SSL certificate verification by default, using a "bundle"
+ of Certificate Authority (CA) public keys (CA certs). If the default
+ bundle file isn't adequate, you can specify an alternate file
+ using the --cacert option.
+If this HTTPS server uses a certificate signed by a CA represented in
+ the bundle, the certificate verification probably failed due to a
+ problem with the certificate (it might be expired, or the name might
+ not match the domain name in the URL).
+If you'd like to turn off curl's verification of the certificate, use
+ the -k (or --insecure) option.
+```
+
+```bash
+```
 
 ## 6.認証
 
