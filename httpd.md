@@ -223,9 +223,27 @@ httpd (pid 107361) already running
 <html><body><h1>It works!</h1></body></html>
 ```
 
-## 5.認証
+## 5.https設定
 
-### 5-1.LDAP認証
+[openssl](https://github.com/yusukew62/docs/wiki/openssl)を参考に秘密鍵と証明書を作成
+
+### yumでPKGインストールする場合
+
+mod_sslをインストール
+```bash
+# yum install mod_ssl
+```
+
+```bash
+# cd /etc/httpd/conf.d/
+```
+```diff
+```
+
+
+## 6.認証
+
+### 6-1.LDAP認証
 
 LDAP認証の設定を入れる
 
@@ -287,6 +305,6 @@ Webブラウザから確認
 http://webサーバのIPアドレス/ldap/ldap.html
 ```
 
-## 6.参考
+## 7.参考
 
 * [Let's Encrypt](https://letsencrypt.jp/)
