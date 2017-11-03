@@ -283,7 +283,6 @@ SSLProtocol all -TLSv1.2
 
 ### 5-3.curlでの動作確認
 
-
 自己署名証明書は信頼出来ないとエラーが生じる
 ```bash
 # curl https://localhost/ -v
@@ -352,6 +351,17 @@ app01
 </body>
 </html>
 * Closing connection #0
+```
+### 5-4.opensslコマンドでの動作確認
+
+"verify error:num=18:self signed certificate"は自己署名証明書でのエラー
+```bash
+# openssl s_client -connect localhost:443 -quiet
+depth=0 C = JP, ST = Saitama, L = Tokorozawa, O = "Yusukew62, Inc", OU = Infrastructure Department, CN = www.yusukew62.net, emailAddress = yusuke.w62@gmail.com
+verify error:num=18:self signed certificate
+verify return:1
+depth=0 C = JP, ST = Saitama, L = Tokorozawa, O = "Yusukew62, Inc", OU = Infrastructure Department, CN = www.yusukew62.net, emailAddress = yusuke.w62@gmail.com
+verify return:1
 ```
 
 ## 6.認証
