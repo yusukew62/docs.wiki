@@ -226,20 +226,50 @@ httpd (pid 107361) already running
 ## 5.https設定
 
 [openssl](https://github.com/yusukew62/docs/wiki/openssl)を参考に秘密鍵と証明書を作成
+ここでは秘密鍵は private-key.pem、証明書は crt.pemとして設定する  
+証明書は秘密鍵から自己署名証明書を作成して使用する
 
 ### yumでPKGインストールする場合
 
 mod_sslをインストール
 ```bash
 # yum install mod_ssl
-```
-
-```bash
 # cd /etc/httpd/conf.d/
-```
-```diff
+# ls -l ssl.conf
 ```
 
+SSLCertificateFileに証明書のパス、SSLCertificateKeyFileは秘密鍵のパスを設定
+```diff
+# diff -wu ssl.conf.org ssl.conf
+--- ssl.conf.org        2017-09-20 00:16:42.000000000 +0900
++++ ssl.conf    2017-11-03 09:53:11.501313853 +0900
+@@ -102,14 +102,14 @@
+ # the certificate is encrypted, then you will be prompted for a
+ # pass phrase.  Note that a kill -HUP will prompt again.  A new
+ # certificate can be generated using the genkey(1) command.
+-SSLCertificateFile /etc/pki/tls/certs/localhost.crt
++SSLCertificateFile /etc/pki/tls/certs/crt.pem
+
+ #   Server Private Key:
+ #   If the key is not combined with the certificate, use this
+ #   directive to point at the key file.  Keep in mind that if
+ #   you've both a RSA and a DSA private key you can configure
+ #   both in parallel (to also allow the use of DSA ciphers, etc.)
+-SSLCertificateKeyFile /etc/pki/tls/private/localhost.key
++SSLCertificateKeyFile /etc/pki/tls/private/private-key.pem
+
+ #   Server Certificate Chain:
+ #   Point SSLCertificateChainFile at a file containing the
+```
+
+selinuxが無効となっていることを確認、有効の場合は無効にする
+```bash
+# getenforce
+Disabled
+```
+
+iptablesで443/tcpが有効となっていることを確認  
+Webブラウザから "https://<IPアドレス>/"で接続確認
 
 ## 6.認証
 
