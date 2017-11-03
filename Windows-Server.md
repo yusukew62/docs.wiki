@@ -43,13 +43,16 @@ Windows Serverはサーバマネージャから設定を行う
 > servermanager
 ```
 
-ローカルサーバでは下記が設定可能
+ローカルサーバ設定では下記が設定可能
 ```text
 コンピュータ名の設定、Active Directoryの参加設定、ネットワークの設定、Windowsファイアウォールの設定、
 リモート管理の有効化、リモートデスクトップの有効化、Windows Updateの実行など
 ```
-
-リモートサーバ管理は
+リモートサーバ管理では１台以上のWindows Serverの管理が可能  
+[Sconfigユーティリティ](https://docs.microsoft.com/ja-jp/windows-server/get-started/sconfig-on-ws2016)を用いればCLIで設定可能  
+```text
+> sconfig
+```
 
 ## 3.ローカル環境の初期構成
 
