@@ -269,6 +269,20 @@
 2.過去完了形2:過去の時点より前の動作・出来事を表す（大過去）
 * Eliza had known the fact before her husband told it to her.
 
+### 37.未来完了形の用法
+1.未来完了形1:未来における完了・結果を表す
+* Akiko always goes to bed at 10 p.m. Tomoko is planning to visit Akiko's house at 10:30 this evening, so when Tomoko arrives, Akiko will have gone to bed.
+
+2.未来完了形2:未来における経験・継続を表す
+* I will have lived in Tokyo for three years next year.
+
+### 38.完了進行形の用法
+1.現在完了進行形:現在まで継続している動作を表す
+* It has been snowing very hard since last Friday.
+
+2.過去完了進行形:過去の時点まで継続していた動作を表す
+* My boss got angry because I hadn't been keeping my desk clean.
+
 ## 備考
 
 ### 補助ツール
