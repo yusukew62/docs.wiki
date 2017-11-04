@@ -218,6 +218,24 @@
 2.現在形4：条件を表す副詞節の中で未来を表す
 * I will throw away these clothes unless you want to keep them.
 
+### 31.現在進行形の用法
+1.現在進行形1:現在進行中の動作を表す
+* Be quiet, please. I am talking on the telephone.
+* Fortunately, business is getting better all the time.
+* My son is always complaining that there is no advantage in being the oldest.
+
+2.現在進行形2:具体的に計画した未来の予定を表す
+* Cindy is moving to London next week.
+
+### 32.過去形・過去進行形の用法
+1.過去形:過去の状態・動作を表す
+* Kevin liked math when he was in junior high school.
+* I went to Hawaii last week.
+* My mother always warned me not to talk strangers.
+
+2.過去進行形:過去の進行中の動作を表す
+* Lisa was cooking dinner when the earthquake occurred.
+
 ## 備考
 
 ### 補助ツール
