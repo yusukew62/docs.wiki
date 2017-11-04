@@ -58,7 +58,7 @@ Windows Serverはサーバマネージャから設定を行う
 
 ### 3-2.WMI(Windows ManagementInstrumentation)
 
-wmicをインタラクティブモードで起動、"/?"でコマンドヘルプを表示
+[wmic](https://msdn.microsoft.com/en-us/library/bb742610.aspx)をインタラクティブモードで起動、"/?"でコマンドヘルプを表示
 ```
 > wmic
 wmic:root\cli> /?
