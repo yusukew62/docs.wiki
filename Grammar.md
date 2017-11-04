@@ -260,6 +260,15 @@
 2.明確に過去を表す副詞節がある場合／whenで始まる疑問文の場合
 * When did you finish the report?
 
+### 36.過去完了形の用法
+1.過去完了形1:過去の時点までの完了・結果・経験・継続を表す
+* I didn't see him when I arrived at the party. He had left and gone home.
+* It was my first time on an airplane. I was very nervous because I had not flown before.
+* He finally came at 6 o'clock. I had waited for him since 4:30.
+
+2.過去完了形2:過去の時点より前の動作・出来事を表す（大過去）
+* Eliza had known the fact before her husband told it to her.
+
 ## 備考
 
 ### 補助ツール
