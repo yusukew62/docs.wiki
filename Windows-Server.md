@@ -64,6 +64,13 @@ Windows Serverはサーバマネージャから設定を行う
 wmic:root\cli> /?
 ```
 
+リモートWindowsサーバへのwmicによる管理  
+/node:"IPアドレス" /user:"ユーザ名" /password:"パスワード" を指定する必要がある  
+下記はリモートサーバ上へprocessコマンドを発行
+```text
+>wmic /node:192.168.1.24 /user:Administrator /password:Admin process
+```
+
 ## 4.ローカル環境の初期構成
 
 ネットワークの設定  
