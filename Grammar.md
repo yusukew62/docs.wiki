@@ -236,6 +236,30 @@
 2.過去進行形:過去の進行中の動作を表す
 * Lisa was cooking dinner when the earthquake occurred.
 
+### 33.未来形・未来進行形の用法
+1.未来形:will、be going to
+* According to the TV news, tomorrow will be cloudy.
+* It doesn't look like the report is going to be completed by tomorrow.
+
+2.未来進行形:未来に進行中の動作・出来事を表す
+* Don't call me tonight. I'll be doing very important work then.
+* The shop will be closing soon.
+
+### 34.現在完了形の用法
+1.現在完了形1:動作・出来事の完了・結果を表す
+* Surely, the train has left the station; there is nobody on the platform.
+
+2.現在完了形2:経験・状態の継続を表す
+* Have you ever visited our website?
+* The earth has existed for more than four billion years.
+
+### 35.現在完了形が使えない場合
+1.明確に過去を表す副詞（句）がある場合
+* Peter didn't go to work yesterday; he wasn't feeling well and took the day off.
+
+2.明確に過去を表す副詞節がある場合／whenで始まる疑問文の場合
+* When did you finish the report?
+
 ## 備考
 
 ### 補助ツール
