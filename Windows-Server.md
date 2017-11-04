@@ -3,7 +3,7 @@
 |プロンプト|表記|
 |:---|:---|
 |>|コマンドプロンプト|
-|PS|PowerShell|
+|PS>|PowerShell|
 
 ## 1.基本操作
 
@@ -36,7 +36,9 @@
 PS> Update-Help
 ```
 
-## サーバマネージャ
+## 3.管理ツール
+
+### 3-1.サーバマネージャ
 
 Windows Serverはサーバマネージャから設定を行う
 ```text
@@ -54,7 +56,15 @@ Windows Serverはサーバマネージャから設定を行う
 > sconfig
 ```
 
-## 3.ローカル環境の初期構成
+### 3-2.WMI(Windows ManagementInstrumentation)
+
+wmicをインタラクティブモードで起動、"/?"でコマンドヘルプを表示
+```
+> wmic
+wmic:root\cli> /?
+```
+
+## 4.ローカル環境の初期構成
 
 ネットワークの設定  
 コンピュータ名の設定  
@@ -62,7 +72,7 @@ Windows Serverはサーバマネージャから設定を行う
 リモートデスクトップ接続：無効（デフォルト） -> 有効
 Windows Update：更新する
 
-## 4.Active Directory
+## 5.Active Directory
 
 ServerManagerから以下を実行  
 1. 役割と機能の追加
