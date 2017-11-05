@@ -344,8 +344,19 @@
 * I posted a letter to him five days ago, so he must have received it already.
 
 ### 49.used toの用法
+1.used toの用法1:過去の習慣的な動作・過去の状態を表す
+* When he was tired, my brother used to fall asleep with the light on in his room.
+* He said he used to be a trumpet player in a band.
+
+2.used toの用法2:be used to Aとの違い
+* I believe those students are used to walking a long distance.
 
 ### 50.助動詞を用いた慣用表現
+1.助動詞を用いた慣用表現1:助動詞表現
+* I might as well stay at home as join in a package tour.
+
+2.助動詞を用いた慣用表現2:疑問表現
+* May I borrow the book when you have finished reading it?
 
 ## 名詞と冠詞
 
@@ -373,9 +384,6 @@
 ### 70.数量形容詞noの用法
 ### 71.数量形容詞each、bothの用法
 ### 72.数量形容詞either、neitherの用法
-
-
-
 
 ## 備考
 
