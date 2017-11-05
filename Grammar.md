@@ -286,24 +286,62 @@
 ## 助動詞
 
 ### 39.助動詞とは？
+* Kate can speak Japanese.
+* Robert might arrive soon.
+* You must study harder.
 
 ### 40.助動詞の種類
+* You ought to apply for the job.
+* I used to travel a lot.
+* Denis could read and write at the age of three.
 
 ### 41.助動詞を使った肯定文の形
+* You may go now.
 
 ### 42.助動詞を使った否定文の形
+* I cannot stand his behavior!
+* You ought not to tell lies.
+* I didn't use to like coffee.
 
 ### 43.助動詞を使った疑問文の形
+* May I ask you a question?
+* Ought I to apologize to her?
+* Did you use to smoke?
 
 ### 44.助動詞のneedとdareの用法
+* You need not worry about it.
+* How dare you say such a thing to me?
 
 ### 45.can、couldの用法
+1.can、couldの用法1:現在の可能性・推量を表す
+* According to researchers, stomach diseases can be caused by stress.
+
+2.can、couldの用法2:過去の可能性・推量を表す
+* She couldn't have met her father at noon today.
+* I saw her at school eating lunch with her friends at that time.
 
 ### 46.may、mightの用法
+1.may、mightの用法1:現在の推量を表す
+* It is a pity that she might have to leave Japan.
+
+2.may、mightの用法2:過去の推量を表す
+* I haven't received the letter yet. It might have been sent to the wrong address.
 
 ### 47.should、ought toの用法
+1.shouldとought toの用法1:義務を表す
+* Drivers should [ought to] know that speeding is a major cause of many automobile accidents.
+* I should [ought to] have telephoned you last night, but I was too busy.
+
+2.shouldとought toの用法2:推量を表す
+* Sam should [ought to] be here in an hour.
 
 ### 48.must、have toの用法
+1.must、have toの用法1:義務を表す
+* Before we hire him, we must [have to] look into his background.
+
+2.must、have toの用法2:推量を表す
+* Tom must have something to do which this case.
+* I posted a letter to him five days ago, so he must have received it already.
 
 ### 49.used toの用法
 
