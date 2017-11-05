@@ -361,13 +361,43 @@
 ## 名詞と冠詞
 
 ### 51.名詞とは？ 冠詞とは？
+* Richard has two cars and a motorcycle.
+* Angela prefers wine to beer.
+
 ### 52.名詞の種類1:可算名詞
+* Arthur is moving to a new apartment in a week. There are five families in the apartment.
+
 ### 53.名詞の種類2:不可算名詞
+* I prefer classical music to pop music.
+* Rain is drops of water.
+* Dr.Smith graduated from Harvard University in 1980.
+
 ### 54.名詞の所有格
+* This is Richard's motorcycle.
+* The roof of my house was blown away by the strong winds.
+
 ### 55.不定冠詞aとanの用法
+* I want a new PC.
+* Once upon a time, there was a girl named Cinderella.
+
 ### 56.定冠詞theの用法
+* Arthur moved to a new apartment last week. There are five families in the apartment.
+* Lock the door when you go out.
+
 ### 57.注意すべき不可算名詞の用法
+1.抽象名詞と不可算の集合名詞
+* The website was created to provide information about the company's range of products.
+* When I came back from Hawaii, I had such a lot of luggage that I had to pay extra at the airport.
+
+2.不可算名詞の数え方
+* My friend gave me a piece of advice about purchasing land.
+
 ### 58.注意すべき冠詞の用法
+1.「BにつきA」を表すA a B
+* "How often do you go to a concert?" "One or two times a month."
+
+2.「〜の人々」を表す「the+形容詞」
+* He made it his lifework to help the poor.
 
 ## 形容詞
 
