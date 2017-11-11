@@ -442,12 +442,50 @@
 * He paid a large amount of money for this new car.
 
 ### 67.数量形容詞a few、a littleの用法
+1.「少ない」を表すa fewとa little
+* I was tired and hungry, but fortunately I had a little money left.
+* There were quite a few interesting things to see.
+
+2.few、littleで「ほとんど〜ない」を表す
+* Last August there were few rainy days in Japan.
+* Many Japanese people have little awareness of privacy invasion.
 
 ### 68.数量形容詞some、anyの用法
+1.肯定文で使うsome、否定・疑問文で使うany
+* Some students in this university don't even know how to talk to teachers.
+* Have you heard any announcements about the time of the next flight to Okinawa?
+
+2.「どんな〜も」を表すany
+* Any book will do as long as it is interesting.
+
 ### 69.数量形容詞all、everyの用法
+1.「すべての」を表すallとevery
+* All the spectators got excited about Ichiro's two-base hit.
+* I watched the movie standing because every seat was taken.
+
+2.「〜ごとに」を表すevery
+* My grandmother makes it a rule to see her dentist once every six months.
+
 ### 70.数量形容詞noの用法
+1.「全く〜ない」を表すno
+* No large lakes are found in the state of South Carolina.
+
+2.「何[誰]も〜ない」を表す代名詞noneの用法
+* I wanted to drink beer but there was none in the refrigerator.
+
 ### 71.数量形容詞each、bothの用法
+1.「それぞれの」を表すeach
+* There is a handle on each side of the box.
+
+2.「両方の」を表すboth
+* Both his parents will come to Gifu next Monday.
+
 ### 72.数量形容詞either、neitherの用法
+1.「どちらかの；どちらも」を表すeither
+* There are many shops on either side of the road.
+
+2.「どちらも〜ない」を表すneither
+* Frank has been invited to two parties next week, but he will not go to either one of them.
 
 ## 備考
 
