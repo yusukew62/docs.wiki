@@ -402,13 +402,47 @@
 ## 形容詞
 
 ### 59.形容詞とは？
+* I like to watch old movies.
+* The lady was charming.
+* I found the lecture boring.
+
+### 60.形容詞の種類
+* Some students found the lecture interesting.
+
 ### 61.形容詞の限定用法
+* Paul Auster is a famous author.
+* Barcelona is a city famous for its architecture and art.
+
 ### 62.限定詞の叙述用法
+* Kenji was still asleep at noon when I called him.
+* I found Kate alone in the classroom.
+
 ### 63.限定用法と叙述用法で意味の異なる形容詞
+* My wife and I married in our late 30's.
+* Matt is always late for work.
+
 ### 64.物・事を主語にする形容詞と人を主語にする形容詞
+* The game was exciting.
+* We were excited about the game.
+
 ### 65.注意すべき形容詞の用法
+1.形容詞1語でも名詞の後に置かれる場合
+* We need someone strong to help move the piano from our house.
+
+2.意味を混同しやすい形容詞
+* Dumping industrial waste into rivers is strictly prohibited.
+
 ### 66.数量形容詞many、muchの用法
+1.「多い」を表すmanyとmuch
+* Many foreigners are interested in Japanese manners and customs.
+* Bill spent too much time considering this plan.
+
+2.manyとmuchに代わる表現
+* He always has a lot of good advice to give us.
+* He paid a large amount of money for this new car.
+
 ### 67.数量形容詞a few、a littleの用法
+
 ### 68.数量形容詞some、anyの用法
 ### 69.数量形容詞all、everyの用法
 ### 70.数量形容詞noの用法
