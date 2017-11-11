@@ -1,6 +1,6 @@
 # Grammar
 
-## 語順の基礎
+## 0.語順の基礎
 
 ### 1.日本語と英語の語順の共通点
 1.「形容詞＋名詞」の語順は同じ
@@ -117,7 +117,7 @@
 * She was absent from school because she had the flu.
 * What would you do if you had 100 million yen?
 
-## 動詞
+## 1.動詞
 
 ### 13.動詞とは？
 * The moon goes around the earth.
@@ -178,7 +178,7 @@
 2.「動詞＋名詞＋前置詞」型の句動詞
 * We paid a visit to a famous temple on that occasion.
 
-## 時制
+## 2.時制
 
 ### 23.時制とは？
 * I lost my key.
@@ -283,7 +283,7 @@
 2.過去完了進行形:過去の時点まで継続していた動作を表す
 * My boss got angry because I hadn't been keeping my desk clean.
 
-## 助動詞
+## 3.助動詞
 
 ### 39.助動詞とは？
 * Kate can speak Japanese.
@@ -358,7 +358,7 @@
 2.助動詞を用いた慣用表現2:疑問表現
 * May I borrow the book when you have finished reading it?
 
-## 名詞と冠詞
+## 4.名詞と冠詞
 
 ### 51.名詞とは？ 冠詞とは？
 * Richard has two cars and a motorcycle.
@@ -399,7 +399,7 @@
 2.「〜の人々」を表す「the+形容詞」
 * He made it his lifework to help the poor.
 
-## 形容詞
+## 5.形容詞
 
 ### 59.形容詞とは？
 * I like to watch old movies.
@@ -487,7 +487,7 @@
 2.「どちらも〜ない」を表すneither
 * Frank has been invited to two parties next week, but he will not go to either one of them.
 
-## 代名詞
+## 6.代名詞
 
 ### 73.代名詞とは？
 * Do you remember that?
@@ -583,7 +583,7 @@
 2.物を指す-thing
 * Sometimes, the same gesture means something different in another culture.
 
-## 副詞
+## 7.副詞
 
 ### 87.副詞とは？
 ### 88.副詞の用法
@@ -615,7 +615,7 @@
 1.
 2.
 
-## 不定詞
+## 8.不定詞
 
 ### 99.不定詞とは？
 
@@ -648,7 +648,7 @@
 ### 111.「動詞+目的語+to do」の用法
 ### 112.「動詞+目的語+do」の用法
 
-## 動名詞
+## 9.動名詞
 
 ### 113.動名詞とは?
 
@@ -678,7 +678,7 @@
 1.どちらを取っても意味があまり変わらない動詞
 2.どちらを取るかで意味が異なる動詞
 
-## 分詞
+## 10.分詞
 
 ### 123.分子とは?
 
@@ -707,7 +707,7 @@
 1.時・原因・理由・条件・譲歩を表す
 2.付帯状況を表す
 
-## 受動態
+## 11.受動態
 
 ### 133.受動態とは?
 
@@ -737,7 +737,7 @@
 1.心理状態を表す受動態
 2.その他の状態を表す受動態
 
-## 疑問詞
+## 12.疑問詞
 
 ### 143.疑問詞とは?
 
@@ -754,7 +754,7 @@
 1.Do you know who 〜?型の疑問文
 2.Who do you think 〜?型の疑問文
 
-## 比較
+## 13.比較
 
 ### 151.比較とは?
 
@@ -778,6 +778,16 @@
 ### 160.原級・比較級を用いた最上級表現
 1.No other A （単数名詞） + B （原級・比較級）
 2.A （比較級） than any other B （単数名詞）
+
+## 14.接続詞
+
+## 15.仮定法
+
+## 16.関係詞
+
+## 17.前置詞
+
+## 18.一致と倒置
 
 ## 備考
 
