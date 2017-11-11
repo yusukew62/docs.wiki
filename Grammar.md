@@ -518,15 +518,24 @@
 
 ### 79.人称代名詞の注意すべき用法
 1.「自分の物」を表す所有代名詞
+* Our house is smaller than yours.
+
 2.「自分自身を[で]」を表す再帰代名詞
+* I came across an old friend of mine on the platform.
 
 ### 80.it、oneの用法
 1.既に出た特定の名詞を指すit
+* Our president prided himself on his self-control.
+
 2.既に出た名詞と同種だが不特定の物を指すone
+* They have done all of the work themselves.
 
 ### 81.itの注意すべき用法1
 1.itを主語にして時間・天候・距離・状況などを表す
+* I cannot find my dictionary; someone must have hidden it.
+
 2.形式主語のit
+* "Oh, it's raining. Do you have an umbrella?" "I have one. You can share it with me."
 
 ### 82.itの注意すべき用法2
 1.形式目的語のit
