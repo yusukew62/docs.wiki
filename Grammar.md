@@ -487,6 +487,50 @@
 2.「どちらも〜ない」を表すneither
 * Frank has been invited to two parties next week, but he will not go to either one of them.
 
+## 代名詞
+
+### 73.代名詞とは？
+* Do you remember that?
+* It is difficult for me to solve this mathematical problem.
+
+### 74.代名詞の種類
+* She likes him.
+* Can I borrow this?
+* I need a Japanese-English dictionary. Do you have one?
+
+### 75.人称代名詞の格変化
+* They invited us.
+* She used to live with me.
+* We went to his house yesterday.
+
+### 76.総称人称のwe、you、they
+* We had a lot of rain last summer.
+* You never know what will happen in the future.
+* They say Mary will get married next year.
+
+### 77.代名詞の形容詞用法
+* Do you know his name?
+* I want to buy this computer.
+* Would you like another cup of coffee?
+
+### 78.「所有格+one+名詞」
+* You are responsible for your own future.
+
+### 79.
+### 80.
+### 81.
+### 82.
+### 83.
+### 84.
+### 85.
+### 86.
+### 87.
+### 88.
+### 89.
+### 90.
+
+
+
 ## 備考
 
 ### 補助ツール
