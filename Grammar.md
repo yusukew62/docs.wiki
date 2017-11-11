@@ -519,43 +519,69 @@
 ### 79.人称代名詞の注意すべき用法
 1.「自分の物」を表す所有代名詞
 * Our house is smaller than yours.
+* I came across an old friend of mine on the platform.
 
 2.「自分自身を[で]」を表す再帰代名詞
-* I came across an old friend of mine on the platform.
+* Our president prided himself on his self-control.
+* They have done all of the work themselves.
 
 ### 80.it、oneの用法
 1.既に出た特定の名詞を指すit
-* Our president prided himself on his self-control.
+* I cannot find my dictionary; someone must have hidden it.
 
 2.既に出た名詞と同種だが不特定の物を指すone
-* They have done all of the work themselves.
+* "Oh, it's raining. Do you have an umbrella?" "I have one. You can share it with me."
 
 ### 81.itの注意すべき用法1
 1.itを主語にして時間・天候・距離・状況などを表す
-* I cannot find my dictionary; someone must have hidden it.
+* It has been quite a long time since the Japanese economy went into a recession.
+* It was such a hot morning that he stopped studying English.
 
 2.形式主語のit
-* "Oh, it's raining. Do you have an umbrella?" "I have one. You can share it with me."
+* It was shocking for Mary to learn that her bike had been stolen.
+* It is a fact that there are more cars in Los Angeles than people.
 
 ### 82.itの注意すべき用法2
 1.形式目的語のit
+* Ted found it difficult to eat with chopsticks.
+* I want to make it clear that I don't agree with this policy.
+
 2.強調構文のit
+* It is this book that I bought yesterday.
 
 ### 83.that[those]の注意すべき用法
 1.既に出た名詞の繰り返しを避ける
+* The climate of Tokyo is milder than that of Hokkaido.
+* The students in the U.S. are so different from those in Japan.
+
 2.「〜する人々」を表すthose who〜と「those+形容詞」
+* Those who have had the misfortune to be born poor sometimes make a lot of effort to become rich.
+* The majority of those present voted yes to his proposal.
 
 ### 84.指示代名詞such、the sameの用法
 1.suchの代名詞用法と形容詞用法
+* Mary is a lady. She expects to be treated as such.
+* It was such a lovely day that we were feeling happy and cheerful.
+
 2.the sameの代名詞用法と形容詞用法
+* There is no good reason for paying women less than men if they do the same job.
+* We drove out of the village by the same road as we had entered by.
 
 ### 85.不定代名詞another、otherの用法
 1.anotherの代名詞用法と形容詞用法
+* I've already had one bad experience buying goods by mail order and I don't want another.
+* I'd like to go on another trip.
+
 2.otherの代名詞用法と形容詞用法
+* There are two reasons for our decision, and you know one of them. Now I'll tell you the other.
+* She wore a dress to the party that was far more attractive than other girls'.
 
 ### 86.不定代名詞-one、-thingの用法
 1.人を指す-one、-body
+* He left school without exchanging a word with anyone.
+
 2.物を指す-thing
+* Sometimes, the same gesture means something different in another culture.
 
 ## 副詞
 
