@@ -513,7 +513,7 @@
 * I want to buy this computer.
 * Would you like another cup of coffee?
 
-### 78.「所有格+one+名詞」
+### 78.「所有格+own+名詞」
 * You are responsible for your own future.
 
 ### 79.人称代名詞の注意すべき用法
