@@ -988,27 +988,65 @@
 ## 13.比較
 
 ### 151.比較とは?
+* Anne is as tall as her mother (is).
+* Jack is taller than his father (is).
+* Nick is the tallest in his family.
 
 ### 152.比較の種類1:原級による比較
+* Kate is as charming as Mary (is).
+* Tom runs as fast as I (do) [me].
+* Bill is not as [so] tall as Sean (is).
+* Paul is as good a person as Jimmy (is).
+
 ### 153.比較の種類2:比較級による比較
+* Tadashi is older than I (am) [me].
+* Children learn language more quickly than adults (do).
+
 ### 154.比較の種類3:最上級による比較
+* The Nile is the longest river in the world.
+* Steve studies (the) most seriously of all his classmates.
+
 ### 155.比較の種類4:比較級を強調する副詞（句）
+* This computer is much [far, a lot] cheaper than that one.
+* That house is a little [slightly] more expensive than this one.
+
 ### 156.比較の種類5:最上級を強調する副詞（句）
+* Dave is by far [far and away, much] the best player on this baseball team.  
+= Dave is the very best player on this baseball team.
+
 ### 157.原級を用いた比較
 1.as A （原級） as B
+* I speak German as well as he does.
+
 2.原級を用いた重要表現
+* The population of the U.S. is about twice as large as that of Japan.
+* This filter can remove as much as 99 percent of the dust from the air.
 
 ### 158.比較級を用いた比較
 1.A （比較級） than B
+* Solving the problem was more difficult than we had thought.
+* This morning it was much cooler than yesterday morning.
+
 2.比較級を用いた重要表現
+* Katherine is the older of my two daughters.
+* Mary is more wise than intelligent.
 
 ### 159.最上級を用いた比較
 1.the A （最上級） in[of] B
+* The years I spent working with the children's home were the most rewarding of my life.
+
 2.最上級を用いた重要表現
+* This is the very best wine I've ever tasted.
+* This is the second largest company in our city.
 
 ### 160.原級・比較級を用いた最上級表現
 1.No other A （単数名詞） + B （原級・比較級）
+* No other boy in his class is as [so] tall as Tom.
+* No other boy in his class is taller than Tom.  
+=Tom is taller than any other boy in his class.
+
 2.A （比較級） than any other B （単数名詞）
+* Tom is taller than any other boy in his class.
 
 ## 14.接続詞
 
