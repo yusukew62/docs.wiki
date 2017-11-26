@@ -42,4 +42,4 @@ Note to self
 
 ### 9.Other
 
-[[exam]], [[Grammar]], [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]]
+[[Exam]], [[Grammar]], [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]]
