@@ -883,32 +883,59 @@
 ## 11.受動態
 
 ### 133.受動態とは?
+* A lot of CD's are sold at that store.
 
 ### 134.語順の変化:能動態⇔受動態
+* Her parents love Mary.
+* Mary is loved by her parents.
 
 ### 135.時制と受動態の形
+* He is always scolded by his teacher.
+* He was scolded by his teacher.
+* He will be scolded by his teacher.
+* He is [was] being scolded by his teacher.
+* He has been scolded by his teacher.
 
 ### 136.to不定詞と動名詞の受動態
+* I don't like to be treated like a kid.
+* I hate being laughed at.
 
 ### 137.受動態がよく使われる場合
+* The building was destroyed by the earthquake.
 
 ### 138.by Aが省略される場合
+* The package was delivered around noon.
+* My passport was stolen in the airport.
 
 ### 139.受動態と時制
 1.助動詞を含む文の受動態
+* Our next meeting will be arranged early next month.
+
 2.進行形・完了形の受動態
+* The number of people allowed to attend the baseball game was restricted because part of the stadium was being repaired.
+* It is no wonder that he is angry, for he has been kept waiting for nearly a week.
 
 ### 140.注意すべき受動態の語順1
 1.第5文型の受動態
+* The teacher wondered if the main point was made clear to all of the students.
+
 2.「動詞+目的語+(to) do」の文の受動態
+* He was told to make up his mind by the following week.
+* I was made to work all day last Sunday.
 
 ### 141.注意すべき受動態の語順2
 1.助動詞を含む文の受動態
+* The question will be dealt with in the next lesson.
+
 2.It is said[believed] that 〜型の受動態
+* The police are looking for a missing girl. It is believed that the girl is wearing a black coat and a red hat.
 
 ### 142.by以外の前置詞と結びつく受動態
 1.心理状態を表す受動態
+* He was greatly disappointed at not finding her at home.
+
 2.その他の状態を表す受動態
+* Michael noticed that the trash can was filled with nonburnables.
 
 ## 12.疑問詞
 
