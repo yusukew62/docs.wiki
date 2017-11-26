@@ -1050,28 +1050,77 @@
 
 ## 14.接続詞
 ### 161.接続詞とは？
+* Laura and I went to a French restaurant last night.
+* To be or not to be: that is the question.
+* I went to the bookstore, but it was already closed.
 
 ### 162.接続詞の機能
+* My wife likes dogs, but I like cats.
+* My son was playing a video game when I came home.
 
 ### 163.接続詞の種類1:等位接続詞
+* He woke up and washed his face.
+* Excuse me, but may I ask you a question?
+* I haven't been to America or Europe.
 
 ### 164.接続詞の種類2:従属接続詞
+* Hisashi asked me if I knew Miki's E-mail address.
+* Yumi was absent from work because she was sick.
 
 ### 165.接続詞の種類3:接続副詞
+* You'd better go now; otherwise, you will miss the train.
 
 ### 166.名詞節と副詞節
+* I think (that) it will be sunny tomorrow.
+* Please ask me if you have a question.
 
 ### 167.等位接続詞の用法
+1.語句を結ぶ等位接続詞
+* He drank not only several glasses of whiskey but also a bottle of wine.
+
+2.節を結ぶ等位接続詞
+* Place your trust in your ability, and you will never fail completely.
 
 ### 168.接続副詞の用法
+1.逆接的な接続副詞
+* You must leave now; otherwise, you will be late for your social studies class.
+
+2.順接的な接続副詞
+* Richard's family lived in Chicago from 1980 to 1987, and then they moved to Los Angeles.
 
 ### 169.名詞節を導くthat、if、whether
+1.「〜ということ」を表すthat
+* That he didn't marry her was a big surprise to us.
+* The fact that he passed the examination made everyone happy.
+
+2.「〜かどうか」を表すif、whether
+* I felt his arm gently to see if [whether] any bones were broken.
+* It all depends on whether or not he's got the time.
 
 ### 170.時の副詞節を導く1:when、while、as
+1.「〜する時に」を表すwhen
+* Many Japanese get nervous when (they are) spoken to by foreigners in English.
+
+2.「〜している間に」を表すwhileと、whenとwhileの意味を表すas
+* While (I was) walking down the street, I ran into an old friend.
+* As the elderly population grows, an increasing number of people are expected to use these services.
 
 ### 171.時の副詞節を導く2:until、since
+1.「〜するまで（ずっと）」を表すuntil[till]
+* I must wait until Cathy arrives.
+* It is not until we lose our health that we realize its value.
+
+2.「〜して以来」を表すsince
+* My mother has been in good health ever since she got to Japan.
 
 ### 172.時の副詞節を導く3:as soon as 〜
+1.「〜するとすぐに」を表すas soon as 〜
+* As soon as you arrive there, please call me.
+* The moment he heard the fire bell, he rushed out of the building.
+
+2.「〜するとすぐに」を表すそのほかの接続詞表現
+* I had hardly [scarcely] read the first few chapters of the book when [before] I became tired of reading it.
+* They had no sooner finished washing the dishes than their father came home.
 
 ### 173.理由の副詞節を導く:because、since
 
