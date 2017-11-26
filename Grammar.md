@@ -940,19 +940,50 @@
 ## 12.疑問詞
 
 ### 143.疑問詞とは?
+* Who [Whom] do you love now?
+* How are your parents?
+* Who wrote this novel?
 
 ### 144.疑問詞の種類1:疑問代名詞
+* Who is your teacher?
+* What do you usually do on weekends?
+* Which is your favorite color?
+* Whose is this umbrella?
+
 ### 145.疑問詞の種類2:疑問副詞
+* When did you go to Korea?
+* Where do you want to go for dinner tonight?
+* Why did you do such a thing?
+* How did you come to know our company?
+* How often do you go to the movies?
+
 ### 146.疑問詞の種類3:疑問形容詞
+* What size are your shoes?
+* Which digital camera do you recommend?
+* Whose bag is this?
+
 ### 147.疑問詞と前置詞
+* Who [Whom] did you go there with?  
+= With whom did you go there?
+
 ### 148.疑問詞を用いた慣用表現
+* How [What] about going for a walk?
+* Why don't you change your mind?
+
 ### 149.間接疑問文
 1.疑問代名詞を使った間接疑問文
+* I don't understand what you are talking about.
+* He wanted to find out what would make her happy.
+
 2.疑問副詞を使った間接疑問文
+* I don't know when Tom is coming to his office today.
 
 ### 150.注意すべき間接疑問文の語順
 1.Do you know who 〜?型の疑問文
+* Do you know what has become of him?
+
 2.Who do you think 〜?型の疑問文
+* When do you think the war will be over?
 
 ## 13.比較
 
