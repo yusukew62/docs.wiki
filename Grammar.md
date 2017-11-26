@@ -664,12 +664,33 @@
 ## 8.不定詞
 
 ### 99.不定詞とは？
+* Yoshio decided to study abroad.
+* Clara helped cook dinner.
 
 ### 100.不定詞の種類1:原形不定詞
+* The doctor made me quit smoking.
+* I heard someone call my name.
+
 ### 101.不定詞の種類2:to不定詞
+* Dennis forgot to lock the door when he left.
+* Mayumi was surprised to hear the news.
+* I have a lot of work to do.
+
 ### 102.to不定詞の性質
+* I intend to study medicine in college.
+* My dream is to be a doctor.
+
 ### 103.to不定詞の用法
+* I want to visit Peru in the future.
+* I need someone to help me.
+* I went to the bank to withdraw money.
+
 ### 104.to不定詞の形
+* He promised not to tell anyone about it.
+* Nelson pretended to be doing his homework.
+* Beth seems to have lost weight.
+* I don't like to be treated like a kid.
+
 ### 105.to不定詞の名詞的用法
 1.文の主語・補語・目的語になる
 2.形式主語・形式目的語itの真の主語・目的語になる
