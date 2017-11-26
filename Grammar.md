@@ -821,32 +821,64 @@
 
 ## 10.分詞
 
-### 123.分子とは?
+### 123.分詞とは?
+* A drowning man will catch at a straw.
+* I swept fallen leaves in front of my house.
+* Walking along the street, I met an old friend of mine.
 
 ### 124.分詞の種類1:現在分詞
+* a sleeping baby
+* policemen surrounding the house
+
 ### 125.分詞の種類2:過去分詞
+* a retired person
+* the languages spoken in Switzerland
 
 ### 126.現在分詞と過去分詞の相違点
+* are exciting story
+* excited spectators
 
 ### 127.分詞の性質
+* Look at the man standing over there.
+* Standing for a long time is tiring.
 
 ### 128.分詞の形
+* Not knowing the company's phone number, I dialed 104.
+* Having graduated from high school, she entered the University of Tokyo.
 
 ### 129.分詞の限定用法
 1.分詞1語の場合は名詞の前に置く
+* We are going to try that newly opened restaurant on the corner this weekend.
+
 2.分詞がほかの語を伴う場合は名詞を後ろから修飾する
+* Maps made in the United States place the U.S. in the center.
 
 ### 130.分詞の叙述用法
 1.動詞+目的語+現在分詞
+* I saw some students walking out of the building.
+* She kept everybody waiting for half an hour.
+
 2.動詞+目的語+過去分詞
+* You should have that tooth pulled out.
+* Akiko had her bag stolen and lost all her money.
 
 ### 131.分詞構文の形
 1.分詞構文の基本型
+* Admitting Ken tried very hard, I'm still not satisfied with his exam results.
+* Educated in the United States, he is fluent in English.
+
 2.注意すべき分詞構文の形
+* I will visit your home by all means, weather permitting.
+* Generally speaking, we feel good after exercising.
 
 ### 132.分詞構文の意味
 1.時・原因・理由・条件・譲歩を表す
+* Having finished his work, Peter went home and took a long hot shower.
+* Written in easy English, beginners can read it.
+
 2.付帯状況を表す
+* I saw Dick come out of the woods carrying a little bird.
+* She was sitting there with her eyes closed.
 
 ## 11.受動態
 
