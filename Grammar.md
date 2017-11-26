@@ -586,11 +586,31 @@
 ## 7.副詞
 
 ### 87.副詞とは？
+* My daughter came home late tonight.
+
 ### 88.副詞の用法
+* Gary loves Cindy deeply.
+* This comic book is very interesting.
+* Hiroko works pretty hard.
+* Fortunately, no one was injured in the incident.
+
 ### 89.副詞の形の基本
+* Hiroshi read the poem slowly.
+* I often visit my grandparents.
+* It will be sunny today.
+
 ### 90.副詞を修飾する副詞の種類と位置の原則
+* Please send the instructions carefully. Put the box there.
+* Jack is going to the movies with his friends tonight.
+* I almost finished my homework. I always get up at 6:40' a.m.
+
 ### 91.形容詞・副詞を修飾する副詞の位置
+* It was very windy yesterday.
+* She solved the problem quite easily.
+
 ### 92.副詞のenoughは形容詞・副詞の後に置く
+* Bill is rich enough to buy the car.
+
 ### 93.時を表す副詞still、yet、alreadyの用法
 1.「まだ」を表すstillとyet
 2.「もう、既に」を表すalready
