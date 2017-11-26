@@ -36,6 +36,10 @@ Note to self
 
 [[objdump]], [[openssl]], [[readelf]], [[gdb]], [[hexdump]]
 
-### 8.Other
+### 8.Management
 
-[[exam]], [[Grammar]], [[ITIL]], [[Lab]], [[Project Management]], [[Regexp]], [[Sublime Text]], [[Translation]], [[Work-Style]]
+[[ITIL]], [[Project Management]], [[Work-Style]]
+
+### 9.Other
+
+[[exam]], [[Grammar]], [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]]
