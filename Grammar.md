@@ -1220,17 +1220,78 @@
 
 ## 16.関係詞
 ### 189.関係詞とは？
+* This is the book which I bought yesterday.
+* This is the office where I work.
+
 ### 190.関係詞の種類
+* I have a friend who is an accountant.
+* Next Monday is the day when school starts.
+
 ### 191.関係代名詞who、which、thatの用法
+* I like a person who[that] is honest.
+* He is writing a book which[that] will be published this summer.
+
 ### 192.関係代名詞whatの用法
+* I couldn't hear what he said.
+
 ### 193.関係副詞when、where、why、howの用法
+* I remember (the day) when I first met her.
+* I remember (the place) where I first met her.
+* Tell me (the reason) why you were late.
+* They were both traveling across the U.S., and that's how they first met.
+
 ### 194.関係詞の制限用法と非制限用法
+* I have a son who is a lawyer.
+* I have a son, who is a lawyer.
+
 ### 195.関係代名詞1:who、whichの用法
+1.主格、目的格のwho[whom]、whichの用法
+* There are many people who enjoy golfing nowadays.
+* I don't know the name of the man to whom I spoke on the phone.
+* That is the house in which they lived 10 years ago.
+
+2.所有格のwhoseの用法
+* What's the name of the person whose car you borrowed last night?
+* The woman whose bicycle was stolen called the police.
+
 ### 196.関係代名詞2:thatの用法
+1.主格のthatの用法
+* The plate that fell off the table was broken.
+
+2.目的格のthatの用法
+* I lost the CD that she had given me for my birthday.
+
 ### 197.関係代名詞3:whatの用法
+1.what節が文の主語・補語になる場合
+* What is interesting to him may not be attractive to her.
+* Thank you, Hiromi. This book is exactly what I wanted.
+
+2.what節が目的語になる場合
+* Do what you believe is right.
+* She is content with what she is now.
+
 ### 198.関係副詞:when、where
+1.時を先行詞にするwhenの用法
+* August 6th is the day when the atomic bomb was dropped for the first time in history.
+
+2.場所を先行詞にするwhereの用法
+* Hawaii is a place where the warm sun shines all year round.
+
 ### 199.複合関係詞の用法
+1.複合関係代名詞whoever、whichever、whateverの用法
+* I will lend this book to whoever wants to read it.
+* Whatever he says, I will go to New York.
+
+2.複合関係副詞whenever、whereverの用法
+* You can go wherever you like, as long as you are back in time.
+* However careful you may be, accidents will happen.
+
 ### 200.複合関係詞のno matter 〜への書き換え
+1.複合関係代名詞のno matter 〜への書き換え
+* No matter what happens, he will not accept your offer.
+
+2.複合関係副詞のno matter 〜への書き換え
+* Some people cannot sleep well no matter how tired they are.
 
 ## 17.前置詞
 ### 201.前置詞とは？
