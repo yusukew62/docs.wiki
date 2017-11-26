@@ -613,27 +613,53 @@
 
 ### 93.時を表す副詞still、yet、alreadyの用法
 1.「まだ」を表すstillとyet
+* He didn't move to Dublin. He still lives in London.
+* "What do you want to do after you graduate?" "I haven't decided yet."
+* Have you read today's paper yet?
+
 2.「もう、既に」を表すalready
+* When Bill got to school, the class had started already.
 
 ### 94.時を表す副詞ago、begoreの用法
 1.「今よりA前に」を表すA ago
+* "Where are Bob and Susan?" "I saw them watching television in the family room a few minutes ago."
+
 2.「過去のある時点よりもA前に」を表すA before
+* Last week he sold the TV set which he had bought only a few months before.
 
 ### 95.程度を表す副詞soとtooの用法
 1.「とても、非常に」を表すso
+* The meat was so tough that it felt like rubber.
+* It's so beautiful a day today that we should go outside.
+
 2.「あまりに、度を超えて」を表すtoo
+* This question is too difficult for me to answer at once.
+* This is too good an opportunity to lose.
 
 ### 96.程度を表す副詞almostの用法
 1.「ほとんど」を表すalmost
+* Her work was almost completed.
+* I think I did well on the English listening test. I understood almost everything on the tape.
+
 2.注意すべきalmostと代名詞・形容詞のmostの使い分け
+* Almost all Japanese like to eat rice.
+* Most Japanese have a TV.
 
 ### 97.弱い否定を表す副詞の用法
 1.「ほとんど〜ない」を表すhardly、scarcely
+* The stereo next door was so loud that we could hardly [scarcely] hear the television in our room.
+* There are hardly [scarcely] any flowers in our garden.
+
 2.「めったに〜ない」を表すrarely、seldom
+* He rarely [seldom] visits me even though he lives nearby.
 
 ### 98.副詞のeither、neitherの用法
-1.
-2.
+1.否定文に続けて「〜もまた（・・・ない）」を表すeither
+* "I don't want to go out tonight." "I don't, either. Why don't we watch TV together?"
+
+2.否定文に続けて「Sもまた〜ない」を表す「neither [nor]+V+S」
+* My wife usually doesn't drink coffee at night, and neither do I.
+* He couldn't make it to the party, and neither could I.
 
 ## 8.不定詞
 
