@@ -5,4 +5,5 @@
 5.[System-Tool](https://github.com/yusukew62/docs/wiki#5system-tool)  
 6.[Language / Framework](https://github.com/yusukew62/docs/wiki#6language--framework)  
 7.[Command](https://github.com/yusukew62/docs/wiki#7command)  
-8.[Other](https://github.com/yusukew62/docs/wiki#8other)  
+8.[Management](https://github.com/yusukew62/docs/wiki#8management)
+9.[Other](https://github.com/yusukew62/docs/wiki#9other)  
