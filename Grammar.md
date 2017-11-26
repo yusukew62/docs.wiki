@@ -1359,10 +1359,21 @@
 
 ## 18.一致と倒置
 ### 211.一致
+1.主語と動詞の一致
+* Recently the number of young people traveling abroad has remarkably increased.
+* Not only Tom but also Kent was fired due to their poor sales averages.
+
+2.並列表現の一致
+* When she goes on vacation, Carol prefers swimming and surfing to lying on the beach and eating ice cream.
+
 ### 212.倒置
+1.否定語による倒置
+* At no time was John ever serious about his studies.
+
+2.「There+be動詞」構文
+* There are several shops in this town that provide discounts on cans of tomato soup.
 
 ## 備考
-
 ### 補助ツール
 
 * 文法チェック: [Grammarly](https://app.grammarly.com/)
