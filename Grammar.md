@@ -1168,17 +1168,55 @@
 
 ## 15.仮定法
 ### 179.仮定法とは？
+* If the weather is good tomorrow, we will go for a drive.
+* If the weather were[was] good, we would go for a drive.
 
 ### 180.仮定法の種類
+* Her father suggested that she study law.
+* If I were [was] you, I would study medicine.
+* If I had studied harder, I would have passed the exam.
 
 ### 181.仮定法現在形の形
+* It is essential that you be present at every class.
+
 ### 182.仮定法過去の基本形
+* If I knew her phone number, I would call her.
+
 ### 183.仮定法過去完了の基本形
+* If I had known her phone number, I would have called her.
+
 ### 184.仮定法を用いた重要表現
+* It's time I went home.
+* I wish I knew her phone number.
+
 ### 185.仮定法現在の用法
+1.提案・必要・要求などを表す動詞に続くthat節中で用いられる
+* His father insisted that John stop smoking at home.
+
+2.必要・要求などを表す形容詞に続くthat節中で用いられる
+* It is essential that every child have the same educational opportunities.
+
 ### 186.仮定法過去と仮定法過去完了の用法
+1.仮定法過去
+* If I were 10 years younger, I would learn karate.
+
+2.仮定法過去完了
+* If I had known that she was there, I would have gone to see her.
+
 ### 187.注意すべきif節の仮定表現
+1.「もしAがなければ」を表すif it were not for A
+* If it were not for water, we could not live.
+
+2.「仮に〜するならば」を表すif S were to [should] do
+* If you were to fall from that bridge, it would be almost impossible to rescue you.
+
 ### 188.ifが出てこない仮定法
+1.ifが省略されて倒置が起きる場合
+* Had I arrived five minutes earlier, I could have been in time for the train.
+
+2.if it were not for Aに代わるbut for A、without A
+* Without your advice, I couldn't have done it.  
+= But for your advice, I couldn't have done it.
 
 ## 16.関係詞
 ### 189.関係詞とは？
