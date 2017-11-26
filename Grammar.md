@@ -1295,15 +1295,67 @@
 
 ## 17.前置詞
 ### 201.前置詞とは？
+* I leave for school at eight every day.
+* There were many people in the amusement park on that day.
+
 ### 202.前置詞の種類
+* I was late because of the traffic accident.
+* There is a bus stop in front of the hotel.
+
 ### 203.前置詞の表す意味
+* She was surprised at the news.
+* What do you want for dinner?
+* I commute by train.
+* This spoon is made of silver.
+
 ### 204.前置詞を含む句の働き1:副詞句を作る
+* My wife and I went to Ginza for dinner yesterday.
+* Bob is good at mathematics.
+* To my delight, I passed the entrance exam.
+
 ### 205.前置詞を含む句の働き2:形容詞句を作る
+* This is a question of great importance.
+* My grandfather is in good health.
+* They found the elevator out of order.
+
 ### 206.基本9前置詞の用法
+* He is at work now.
+* This is a book on Chinese history.
+* Nick is from New York.
+* I want a house with a garage.
+* I'm older than my wife by four years.
+
 ### 207.注意すべき前置詞の使い分け1:until、by
+1.「〜まで（ずっと）」という継続を表すuntil[till]
+* We have to stay in the room until 2:30 p.m.
+* He didn't come until 10 o'clock last night.
+
+2.「〜までに（は）」という期限を表すby
+* I'll try to finish the report by this weekend at the latest.
+
 ### 208.注意すべき前置詞の使い分け2:for、during
+1.「（期間の長さ）の間」を表すfor
+* The heavy rainfall has caused vegetable prices to rise daily for the last two months.
+
+2.「（特定の期間）の間中;の間に」を表すduring
+* Using your mobile phone during class is strictly forbidden.
+
 ### 209.群前置詞
+1.2語から成る群前置詞
+* Apart from some rainy days, our trip to Hokkaido was great.
+* Thanks to your kind cooperation, we were able to finish the project within three days.
+
+2.3語以上から成る群前置詞
+* The foreign minister attended the United Nations on behalf of the government.
+* Mr.Suzuki gave up smoking for the sake of his health.
+
 ### 210.動詞・形容詞+前置詞
+1.動詞+前置詞/動詞+目的語+前置詞
+* Modern society relies heavily on fossil fuels.
+* I owe my success to your kindness.
+
+2.be動詞+形容詞+前置詞
+* Professor Tanaka is familiar with criminal law.
 
 ## 18.一致と倒置
 ### 211.一致
