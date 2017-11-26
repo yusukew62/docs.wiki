@@ -711,19 +711,53 @@
 
 ### 107.to不定詞の副詞的用法1:動詞を修飾する
 1.目的を表す
+* To protect the urban wildlife, she joined the conservation activities in the town.
+* Sally got up early so as not to miss the first train.
+
 2.結果を表す
+* I awoke to find Kate staring at me.
+* She studied hard only to fail in the examination.
 
 ### 108.to不定詞の副詞的用法2:形容詞を修飾する
 1.感情の原因・判断の根拠を表す
+* I was very sorry to have missed the beginning of the concert.
+* You must be happy to be able to continue your work in such pleasant surroundings.
+
 2.意志・難易などを表す形容詞を修飾する
+* She was reluctant to join the club.
+* Mary is hard to talk to.
 
 ### 109.「疑問詞+to do」の用法
 1.疑問代名詞+to do
+* Harry knew what to do next.
+
 2.疑問副詞+to do
+* They were fighting over where to go for dinner.
 
 ### 110.「動詞+to do」の用法
+1.自動詞+to do
+* I seem to have lost my camera somewhere.
+* I happened to see my old friends in the train heading for London.
+
+2.他動詞+to do
+* She decided not to rely on him.
+
 ### 111.「動詞+目的語+to do」の用法
+1.動詞+目的語+to do
+* Mr.Brown told his son not to touch his piano.
+* Please remind me to ring up the client after lunch.
+
+2.help+目的語+(to) do
+* The boys were kind enough to help her carry the luggage.
+
 ### 112.「動詞+目的語+do」の用法
+1.使役動詞+目的語+do
+* Keiko's parents wouldn't let her go out alone.
+* This dress makes me look fat.
+* He said he would have his students participate in the drama contest.
+
+2.知覚動詞+目的語+do
+* Sometimes I hear you and my sister talk on the phone at midnight.
 
 ## 9.動名詞
 
