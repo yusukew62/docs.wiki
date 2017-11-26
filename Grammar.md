@@ -1123,16 +1123,48 @@
 * They had no sooner finished washing the dishes than their father came home.
 
 ### 173.理由の副詞節を導く:because、since
+1.「〜だから」を表すbecause
+* I won't go to the event because I have a cold.
+
+2.既知の理由を述べる際に使うsince
+* I couldn't get in touch with you since your phone was busy all day.
 
 ### 174.目的の副詞節を導く:so that 〜、lest
+1.「〜するために」を表すso that〜
+* She got a job so that she could be independent of her parents.
+
+2.「〜しないように」を表すlest
+* My father hurried to the train station lest he should be late for the train.
 
 ### 175.結果の副詞節を導く:so[such] A that 〜
+1.「非常にAなので〜」を表すso A that 〜
+* The morning was so beautiful that we decided to walk.
+
+2.「非常にAなので〜」を表すsuch A that 〜
+* It was such a bad snowstorm that they shut the airport down.
 
 ### 176.条件の副詞節を導く:if、in case 〜
+1.「もし〜ならば」を表すif、「もし〜でなければ」を表すunless
+* Please let me know if you are not satisfied with the dinner.
+* The laundry won't dry quickly unless it's sunny.
+
+2.「〜の場合に備えて」を表すin case 〜
+* Take this sweater with you in case it should get cold in the evening.
 
 ### 177.譲歩の副詞節を導く:though、as
+1.「〜だけれども」を表すthoughとalthough
+* Although walking is good exercise, it does not use up a lot of calories.
+
+2.「SはAだけれども」を表す「A as S+V」
+* Exhausted as she was, she stayed up all night to finish the job.
 
 ### 178.様態の副詞節を導く:as、as if 〜
+1.「〜のように」を表すas
+* You had better do as you were told.
+
+2.「まるで〜のように」を表すas if[though] 〜
+* He speaks as if he knew everything.
+* From what I heard from Bill, it sounds as if he and Diane are going to get married.
 
 ## 15.仮定法
 ### 179.仮定法とは？
