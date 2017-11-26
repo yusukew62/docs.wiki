@@ -693,11 +693,21 @@
 
 ### 105.to不定詞の名詞的用法
 1.文の主語・補語・目的語になる
+* To be on time is one of the duties of a businessman.
+* Her dream was to be a bridge between her country and the world.
+* Try not to hurt others.
+
 2.形式主語・形式目的語itの真の主語・目的語になる
+* It is often hard to remember to take vitamin pills three times a day after meals.
+* The Internet has made it possible for people to express their opinions on a wide variety of subjects.
 
 ### 106.to不定詞の形容詞的用法
 1.直前の名詞を修飾する1(名詞がto不定詞の主語・目的語になる)
+* My boss is the last person to be influenced by the opinions of those around him.
+* I have more to learn from my students than I have to teach them.
+
 2.直前の名詞を修飾する2(名詞の内容を説明する)
+* The country has the capacity to export two million barrels of oil per day.
 
 ### 107.to不定詞の副詞的用法1:動詞を修飾する
 1.目的を表す
