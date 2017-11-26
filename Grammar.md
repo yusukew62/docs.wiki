@@ -762,32 +762,62 @@
 ## 9.動名詞
 
 ### 113.動名詞とは?
+* Exercising is good for your health.
+* Kenji admitted stealing the money.
 
 ### 114.動名詞の性質
+* Kazuo denied stealing the money.
+* Seeing is believing.
 
 ### 115.動名詞の基本用法
+* Driving in rain is very different from driving in dry conditions.
+* My hobby is collecting antiques.
+* She finished writing the report.
 
 ### 116.動名詞の形
+* Lucy regrets not having bought the dress.
+* I hate being laughed at.
 
 ### 117.動名詞とto不定詞の共通点と相違点
+* Seeing [To see] is believing [to believe].
+* My daughter likes playing [to play] the piano.
+* I'm interested in seeing [(☓) to see] the movie.
 
 ### 118.動名詞を用いた慣用表現
+* The real estate agent had trouble selling the building and had to lower the price.
+* There is no telling what might come next in the present political situation.
 
 ### 119.動名詞の用法
 1.主語・補語になる
+* Giving robots a sense of touch is an important way to make them more human.
+* One of the many benefits of foreign travel is learning how to cope with the unexpected.
+
 2.動詞・前置詞の目的語になる
+* I regret not having worked harder.
+* I have a strong objection to being treated like this.
 
 ### 120.動名詞の意味上の主語
 1.人称代名詞の場合
+* Would you mind my borrowing your history book until tomorrow?
+
 2.名詞の場合
+* Not a week passed without our class having a small quiz.
 
 ### 121.to不定詞・動名詞の一方を目的語に取る動詞
 1.to不定詞だけを目的語に取る動詞
+* Tom asked if we would like to ride to work in his car today.
+
 2.動名詞だけを目的語に取る動詞
+* I always enjoy listening to jazz while I'm driving.
 
 ### 122.to不定詞・動名詞の両方を目的語に取る動詞
 1.どちらを取っても意味があまり変わらない動詞
+* I prefer reading at home to going out to parties.  
+= I prefer to read at home rather than (to) go out to parties.
+
 2.どちらを取るかで意味が異なる動詞
+* I clearly remember locking the door before going to school.
+* This bicycle needs fixing.
 
 ## 10.分詞
 
