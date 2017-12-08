@@ -26,6 +26,8 @@ Topology Paletteからオブジェクトの配置と結線
 Build Initial configurationでコンフィグを生成  
 * コンフィグを自動生成しない場合  
 AutoNetKitで"Auto-generate the configuration 〜"を無効後、Build Initial configurationする  
+※ノードへのログイン設定等を作成したほうが良いため、コンフィグを自動生成後、不要設定を削除してから開始したほうが良い  
+※サーバへのtelnet/ssh等でログインできない場合は、コンフィグが作成されていない場合が多い  
 
 ### 3-4.シミュレーションの開始
 Launch simucationを実行  
