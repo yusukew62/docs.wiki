@@ -22,7 +22,7 @@ Topology Paletteからオブジェクトの配置と結線
 
 ### 3-3.コンフィグの生成
 基本的な初期ノード設定を行ったほうが良いため、初回は"Auto-generate the configuration"でコンフィグを自動生成する  
-手動でコンフィグを更新したい場合は次回から"Auto-generation the configuration"のチェックを外す
+手動でコンフィグを更新したい場合は次回から"Auto-generation the configuration"のチェックを外す  
 * コンフィグを自動生成する場合  
 Build Initial configurationでコンフィグを生成  
 * コンフィグを自動生成しない場合  
@@ -84,6 +84,10 @@ SimulationタブのLXCを右クリックし、"Launch-Live Visualization"を開�
 * server
 VM Maestroのコンフィグからeth1のIPアドレスを設定する  
 server-1(172.16.1.1)とserver-2(172.16.2.1)として設定した  
+```
+ifconfig eth1 up 172.16.1.1 netmask 255.255.255.0
+route add -net 172.16.0.0/16 gw 172.16.1.254
+```
 サーバ起動後routeコマンドでデフォルトルートをserver-1(172.16.1.254)とserver-2(172.16.2.254)として設定した  
 * L2SW
 VM Maestroのコンフィグからvlanをそれぞれserver-1よりのNIC(10)、server-2よりのNIC(20)として設定したが、  
