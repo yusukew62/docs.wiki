@@ -16,18 +16,19 @@ VM作成時にOVFファイルとVMDKファイルからVMを作成する
 ### 3-1.プロジェクトの作成
 Projects workspaceから作成  
 PropertiesのManagement Networkで"Private simulation network"を選択  
-Enable CDP、IP Address Familyの選択は任意  
 
 ### 3-2.オブジェクトの配置／結線
 Topology Paletteからオブジェクトの配置と結線  
 
 ### 3-3.コンフィグの生成
+基本的な初期ノード設定を行ったほうが良いため、初回は"Auto-generate the configuration"でコンフィグを自動生成する  
+手動でコンフィグを更新したい場合は次回から"Auto-generation the configuration"のチェックを外す
 * コンフィグを自動生成する場合  
 Build Initial configurationでコンフィグを生成  
 * コンフィグを自動生成しない場合  
 AutoNetKitで"Auto-generate the configuration 〜"を無効後、Build Initial configurationする  
-※ノードへのログイン設定等を作成したほうが良いため、コンフィグを自動生成後、不要設定を削除してから開始したほうが良い  
-※サーバへのtelnet/ssh等でログインできない場合は、コンフィグが作成されていない場合が多い  
+* よくあるトラブル
+サーバへのtelnet/ssh等でログインできない場合は、コンフィグが作成されていない場合が多い  
 
 ### 3-4.シミュレーションの開始
 Launch simucationを実行  
@@ -35,20 +36,20 @@ Launch simucationを実行
 ### 3-5.機器のログイン情報確認
 VM Maestroのシミュレーションモード実行後、正常ノードを右クリックしSSH接続先を確認する  
 
-### 3-5.機器へコンソール接続
+### 3-5.ノードへのログイン
+おすすめはCisco機器はVM Maestoro上でのコンソール接続、serverもVM Maestro上でのVNCが手間がかからず良い
 * VM Maestoro上でログインする場合  
-ネットワークノードを右クリックしtelnetで接続  
+ネットワークノードを右クリックしtelnet/VNC等で接続  
+操作はVM Maestoro上から行う  
 * SSHクライアントからログインする場合  
 mgmx LXCを踏み台にして各ノードへログインする  
-
-mgmx LXCへクライアント端末（MacOS等）からSSHログイン  
-ID/PWは"guest/guest"
+操作はクライアント端末（Windows/MacOX等）で行う　　
+LXCへのログイン(ID/PWは"guest/guest")  
 ```
 $ ssh -p 10000 guest@192.168.1.13
 guest@192.168.1.13's password:
 ```
-LXCからノードへSSH接続  
-ID/PWは"cisco/cisco"
+LXCからノードへSSH接続(ID/PWは"cisco/cisco")  
 ```
 guest@mgmt-d17fgS$ ssh cisco@10.255.0.5
 Warning: Permanently added '10.255.0.5' (RSA) to the list of known hosts.
