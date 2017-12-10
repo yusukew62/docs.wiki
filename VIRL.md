@@ -78,7 +78,20 @@ Extract configuration(s)でシミュレーションで稼働中のコンフィ�
 SimulationタブのLXCを右クリックし、"Launch-Live Visualization"を開く  
 ノード間のicmpテストやリンクダウン等のテストができる  
 
-## 5.参考
+## 5.構築メモ
+
+### 5-1.VLAN間ルーティング
+* server
+VM Maestroのコンフィグからeth1のIPアドレスを設定する  
+server-1(172.16.1.1)とserver-2(172.16.2.1)として設定した  
+サーバ起動後routeコマンドでデフォルトルートをserver-1(172.16.1.254)とserver-2(172.16.2.254)として設定した  
+* L2SW
+VM Maestroのコンフィグからvlanをそれぞれserver-1よりのNIC(10)、server-2よりのNIC(20)として設定したが、  
+L2SWの細かい設定はコンソール接続後に行う  
+* Router
+こちらもL2SW同様、細かい設定はコンソール接続後に行う  
+
+## 6.参考
 
 * [VIRL公式ページ](http://virl-dev-innovate.cisco.com/)
 * [Youtube CiscoVIRL](https://www.youtube.com/c/CiscoVIRL)
