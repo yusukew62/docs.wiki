@@ -81,18 +81,23 @@ SimulationタブのLXCを右クリックし、"Launch-Live Visualization"を開�
 ## 5.構築メモ
 
 ### 5-1.VLAN間ルーティング
-* server
-VM Maestroのコンフィグからeth1のIPアドレスを設定する  
+#### server
+VM Maestroで自動コンフィグを生成する  
+コンフィグ生成後、自動コンフィグをOFFにし、コンフィグからeth1のIPアドレスとルーティングを設定する  
 server-1(172.16.1.1)とserver-2(172.16.2.1)として設定した  
 ```
 ifconfig eth1 up 172.16.1.1 netmask 255.255.255.0
 route add -net 172.16.0.0/16 gw 172.16.1.254
 ```
+```
+ifconfig eth1 up 172.16.2.1 netmask 255.255.255.0
+route add -net 172.16.0.0/16 gw 172.16.2.254
+```
 サーバ起動後routeコマンドでデフォルトルートをserver-1(172.16.1.254)とserver-2(172.16.2.254)として設定した  
-* L2SW
+#### L2SW
 VM Maestroのコンフィグからvlanをそれぞれserver-1よりのNIC(10)、server-2よりのNIC(20)として設定したが、  
 L2SWの細かい設定はコンソール接続後に行う  
-* Router
+#### Router
 こちらもL2SW同様、細かい設定はコンソール接続後に行う  
 
 ## 6.参考
