@@ -2,6 +2,8 @@
 
 ## 1.基本設定
 
+### 1-1.コンソール設定
+
 ホスト名変更
 ```
 Router#conf t
@@ -16,6 +18,9 @@ RT1(config-line)#logging synchronous
 ```
 RT1(config-line)#exec-timeout 720
 ```
+
+### 1-2.パスワード設定
+
 コンソール接続のパスワード設定
 ```
 RT1#conf t
@@ -44,6 +49,13 @@ RT1(config)#enable secret cisco_enable_secret
 RT1#show run | sec enable
 enable secret 5 $1$pF.7$2rr.iWh5uspggJCXFnRqs/
 enable password cisco_enable
+```
+既存の平文パスワードを暗号化する場合は下記のとおり
+```
+RT1(config)#enable password cisco_enable
+RT1(config)#service password-encryption 
+RT1(config)#do show run | sec enable    
+enable password 7 094F471A1A0A2817050D06262E
 ```
 
 ## 2.インターフェイス設定
