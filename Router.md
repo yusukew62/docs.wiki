@@ -431,3 +431,22 @@ RT1#show ip rip database
 172.16.4.0/24
     [2] via 172.16.2.2, 00:00:18, GigabitEthernet0/1
 ```
+RIPのデバッグでパケット確認
+```
+RT1#debug ip rip 
+RIP protocol debugging is on
+RT1#
+*Jan 13 11:57:15.548: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
+*Jan 13 11:57:15.548:      172.16.3.0/24 via 0.0.0.0 in 1 hops
+*Jan 13 11:57:15.549:      172.16.4.0/24 via 0.0.0.0 in 2 hops
+RT1#
+*Jan 13 11:57:22.285: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/2 (172.16.1.1)
+*Jan 13 11:57:22.285: RIP: build update entries
+*Jan 13 11:57:22.286:   172.16.2.0/24 via 0.0.0.0, metric 1, tag 0
+*Jan 13 11:57:22.286:   172.16.3.0/24 via 0.0.0.0, metric 2, tag 0
+*Jan 13 11:57:22.286:   172.16.4.0/24 via 0.0.0.0, metric 3, tag 0
+RT1#
+*Jan 13 11:57:23.700: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/1 (172.16.2.1)
+*Jan 13 11:57:23.700: RIP: build update entries
+*Jan 13 11:57:23.701:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
+```
