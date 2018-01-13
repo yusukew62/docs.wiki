@@ -456,3 +456,42 @@ RT1#
 *Jan 13 12:22:26.622: RIP: build update entries
 *Jan 13 12:22:26.623:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
 ```
+アップデート情報でデフォルトルートの配布（オプション）  
+RT1の対向のRT2のgi0/1のネクストホップをデフォルトゲートウェイに指定
+```
+RT1(config)#ip route 0.0.0.0 0.0.0.0 172.16.2.2
+RT1(config)#router rip
+RT1(config-router)#default-information originate 
+```
+ルーティングを確認(RT1)
+```
+RT1#show ip route rip
+（割愛）
+Gateway of last resort is 172.16.2.2 to network 0.0.0.0
+
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+R        172.16.3.0/24 [120/1] via 172.16.2.2, 00:00:01, GigabitEthernet0/1
+R        172.16.4.0/24 [120/2] via 172.16.2.2, 00:00:01, GigabitEthernet0/1
+```
+ルーティングを確認(RT2)
+```
+RT2#show ip route rip
+（割愛）
+Gateway of last resort is 172.16.2.1 to network 0.0.0.0
+
+R*    0.0.0.0/0 [120/1] via 172.16.2.1, 00:00:15, GigabitEthernet0/1
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+R        172.16.1.0/24 [120/1] via 172.16.2.1, 00:00:15, GigabitEthernet0/1
+R        172.16.4.0/24 [120/1] via 172.16.3.3, 00:00:06, GigabitEthernet0/2
+```
+ルーティングを確認(RT3)
+```
+RT3#show ip route rip
+（割愛）
+Gateway of last resort is 172.16.3.2 to network 0.0.0.0
+
+R*    0.0.0.0/0 [120/2] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+R        172.16.1.0/24 [120/2] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
+R        172.16.2.0/24 [120/1] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
+```
