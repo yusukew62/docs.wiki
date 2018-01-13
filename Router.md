@@ -1,18 +1,25 @@
 # Router
 
-## 1.事前準備
+## 1.基本設定
 
-## 2.基本設定
-
-ホスト名
+ホスト名変更
 ```
 Router#conf t
 Router(config)#hostname RT1
 ```
+割り込みメッセージのコマンド再表示
+```
+RT1(config)#line con 0
+RT1(config-line)#logging synchronous 
+```
+セッションタイムアウト時間の変更
+```
+RT1(config-line)#exec-timeout 720
+```
 
-## 3.インターフェイス設定
+## 2.インターフェイス設定
 
-### 3-1.スタティック
+### 2-1.スタティック
 
 IPアドレスとサブネットマスク
 ```
@@ -20,7 +27,7 @@ RT1(config-if)#ip address 172.16.1.1 255.255.255.0
 RT1(config-if)#no shutdown
 ```
 
-### 3-2.DHCPクライアント
+### 2-2.DHCP
 
 Fa1をDHCPクライアントとしてIPアドレス取得
 ```text
@@ -29,7 +36,7 @@ RT1(config-if)#ip address dhcp
 RT1(config-if)#no shutdown
 ```
 
-### 3-3.二重モードと速度
+### 2-3.二重モードと速度
 
 二重モードと速度の設定
 ```
@@ -37,9 +44,7 @@ RT1(config-if)#duplex auto
 RT1(config-if)#speed auto
 ```
 
-## 4.DHCPサーバ
-
-DHCPサーバの設定手順
+## 3.DHCPサーバ
 
 DHCPプールの作成
 ```
