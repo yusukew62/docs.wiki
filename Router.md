@@ -58,6 +58,21 @@ RT1(config)#do show run | sec enable
 enable password 7 094F471A1A0A2817050D06262E
 ```
 
+### 1-3.ユーザ認証による管理アクセス
+
+ユーザアカウントを作成
+```
+RT1#conf t
+RT1(config)#username permit password permit
+```
+ローカル認証の有効化
+```
+RT1(config)#line con 0
+RT1(config-line)#login local
+RT1(config)#line vty 0 4
+RT1(config-line)#login local
+```
+
 ## 2.インターフェイス設定
 
 ### 2-1.スタティック
