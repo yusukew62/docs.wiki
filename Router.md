@@ -409,20 +409,21 @@ RT1#show ip protocols | sec rip
 Routing Protocol is "rip"
   Outgoing update filter list for all interfaces is not set
   Incoming update filter list for all interfaces is not set
-  Sending updates every 30 seconds, next due in 19 seconds
+  Sending updates every 30 seconds, next due in 13 seconds
   Invalid after 180 seconds, hold down 180, flushed after 240
   Redistributing: rip
   Default version control: send version 2, receive version 2
     Interface                           Send  Recv  Triggered RIP  Key-chain
     GigabitEthernet0/1                  2     2          No        none            
-    GigabitEthernet0/2                  2     2          No        none            
   Automatic network summarization is in effect
   Maximum path: 4
   Routing for Networks:
     172.16.0.0
+  Passive Interface(s):
+    GigabitEthernet0/2
   Routing Information Sources:
     Gateway         Distance      Last Update
-    172.16.2.2           120      00:00:27
+    172.16.2.2           120      00:00:26
   Distance: (default is 120)
 ```
 RIPデータベースの確認
@@ -444,20 +445,14 @@ RIP protocol debugging is on
 アップデート情報の受信
 ```
 RT1#
-*Jan 13 11:57:15.548: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
-*Jan 13 11:57:15.548:      172.16.3.0/24 via 0.0.0.0 in 1 hops
-*Jan 13 11:57:15.549:      172.16.4.0/24 via 0.0.0.0 in 2 hops
+*Jan 13 12:22:15.508: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
+*Jan 13 12:22:15.509:      172.16.3.0/24 via 0.0.0.0 in 1 hops
+*Jan 13 12:22:15.509:      172.16.4.0/24 via 0.0.0.0 in 2 hops
 ```
 アップデート情報の送信
 ```
 RT1#
-*Jan 13 11:57:22.285: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/2 (172.16.1.1)
-*Jan 13 11:57:22.285: RIP: build update entries
-*Jan 13 11:57:22.286:   172.16.2.0/24 via 0.0.0.0, metric 1, tag 0
-*Jan 13 11:57:22.286:   172.16.3.0/24 via 0.0.0.0, metric 2, tag 0
-*Jan 13 11:57:22.286:   172.16.4.0/24 via 0.0.0.0, metric 3, tag 0
-RT1#
-*Jan 13 11:57:23.700: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/1 (172.16.2.1)
-*Jan 13 11:57:23.700: RIP: build update entries
-*Jan 13 11:57:23.701:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
+*Jan 13 12:22:26.622: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/1 (172.16.2.1)
+*Jan 13 12:22:26.622: RIP: build update entries
+*Jan 13 12:22:26.623:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
 ```
