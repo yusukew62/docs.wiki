@@ -18,7 +18,7 @@ Note to self
 
 ### 3.Network
 
-[[VIRL]], [[IOS]], [[L2Switch]], [[Router]], [[L3Switch]], [[vThunder]]
+[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[vThunder]]
 
 ### 4.Middleware
 
