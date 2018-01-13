@@ -16,6 +16,35 @@ RT1(config-line)#logging synchronous
 ```
 RT1(config-line)#exec-timeout 720
 ```
+コンソール接続のパスワード設定
+```
+RT1#conf t
+RT1(config)#line con 0
+RT1(config-line)#password cisco_con    
+RT1(config-line)#login
+```
+リモート接続のパスワード設定（ここではtelnetとsshのみ許可)
+```
+RT1(config)#line vty 0 4
+RT1(config-line)#password cisco_vty
+RT1(config-line)#login
+RT1(config-line)#transport input ssh telnet
+```
+イネーブルパスワードの設定
+```
+RT1(config)#enable password cisco_enable
+```
+イネーブルシークレットパスワードの設定
+```
+RT1(config)#enable secret cisco_enable_secret
+```
+イネーブルシークレットパスワードは暗号化されて保存される  
+イネーブルとイネーブルシークレットをともに設定した場合はイネーブルシークレットが優先される
+```
+RT1#show run | sec enable
+enable secret 5 $1$pF.7$2rr.iWh5uspggJCXFnRqs/
+enable password cisco_enable
+```
 
 ## 2.インターフェイス設定
 
