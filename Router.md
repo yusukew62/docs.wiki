@@ -4,43 +4,23 @@
 
 ## 2.基本設定
 
-主にルータの基本設定は以下を行う
-
-* ホスト名
-* IPアドレスとサブネットマスク
-* 二重モードと速度の設定
-* 設定の保存
-
-### 2-1.ホスト名
-
-```text
+ホスト名
+```
+Router#conf t
 Router(config)#hostname RT1
 ```
 
-### 2-2.IPアドレスとサブネットマスク
+## 3.インターフェイス設定
 
-```text
+### 3-1.スタティック
+
+IPアドレスとサブネットマスク
+```
 RT1(config-if)#ip address 172.16.1.1 255.255.255.0
 RT1(config-if)#no shutdown
 ```
 
-### 2-3.二重モードと速度の設定
-
-```text
-RT1(config-if)#duplex auto
-RT1(config-if)#speed auto
-```
-
-### 2-4.設定の保存
-
-```text
-RT1#copy running-config startup-config
-Destination filename [startup-config]?
-```
-
-## 3.DHCP
-
-### 3-1.DHCPクライアント
+### 3-2.DHCPクライアント
 
 Fa1をDHCPクライアントとしてIPアドレス取得
 ```text
@@ -49,57 +29,44 @@ RT1(config-if)#ip address dhcp
 RT1(config-if)#no shutdown
 ```
 
-### 3-2.DHCPサーバ
+### 3-3.二重モードと速度
+
+二重モードと速度の設定
+```
+RT1(config-if)#duplex auto
+RT1(config-if)#speed auto
+```
+
+## 4.DHCPサーバ
 
 DHCPサーバの設定手順
 
-1.DHCPプールの作成
-2.ネットワークアドレスの指定
-3.デフォルトゲートウェイの指定
-4.DHCPオプションの設定
-5.リース期間の設定（オプション）
-6.除外するIPアドレスの指定
-
-#### 3-2-1.DHCPプールの作成
-
-```text
+DHCPプールの作成
+```
 RT1(config)#ip dhcp pool LANUser
 ```
-
-#### 3-2-2.ネットワークアドレスの指定
-
-```text
+ネットワークアドレスの指定
+```
 RT1(dhcp-config)#network 172.16.20.0 255.255.255.0
 ```
-
-#### 3-2-3.デフォルトゲートウェイの指定
-
-```text
+デフォルトゲートウェイの指定
+```
 RT1(dhcp-config)#default-router 172.16.20.254
 ```
-
-#### 3-2-4.DHCPオプションの設定
-
-```text
+DHCPオプションの設定
+```
 RT1(dhcp-config)#domain-name yusukew62.com
 ```
-
-#### 3-2-5.リース期間の設定（オプション）
-
-```text
+リース期間の設定（オプション）
+```
 RT1(dhcp-config)#lease 0 12
 ```
-
-#### 3-2-6.除外するIPアドレスの指定
-
-```text
+除外するIPアドレスの指定
+```
 RT1(config)#ip dhcp excluded-address 172.16.20.101 172.16.20.254
 ```
-
-#### 3-2-7.DHCPサーバ機能の確認
-
 DHCPプールの表示、アドレスバインディング情報の表示、アドレス競合の表示
-```text
+```
 RT1#show ip dhcp pool
 RT1#show ip dhcp binding
 RT1#show ip dhcp conflict
@@ -380,4 +347,63 @@ SW1#show interfaces vlan 1
 デフォルトゲートウェイの確認
 ```text
 SW1#show running-config | include default-gateway
+```
+
+## 7.RIP
+
+Interfaceに設定したIPアドレスを確認
+```
+RT1#show ip int bri
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         10.255.0.3      YES NVRAM  up                    up      
+GigabitEthernet0/1         172.16.2.1      YES manual up                    up      
+GigabitEthernet0/2         172.16.1.1      YES manual up                    up      
+Loopback0                  192.168.0.1     YES NVRAM  up                    up
+```
+RIPの設定
+```
+RT1#conf t
+RT1(config)#router rip
+RT1(config-router)#version 2
+RT1(config-router)#network 172.16.0.0
+```
+設定の確認
+```
+RT1#show run | sec router rip
+router rip
+ version 2
+ network 172.16.0.0
+```
+各種パラメータと現在の値の確認
+```
+RT1#show ip protocols | sec rip
+Routing Protocol is "rip"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Sending updates every 30 seconds, next due in 19 seconds
+  Invalid after 180 seconds, hold down 180, flushed after 240
+  Redistributing: rip
+  Default version control: send version 2, receive version 2
+    Interface                           Send  Recv  Triggered RIP  Key-chain
+    GigabitEthernet0/1                  2     2          No        none            
+    GigabitEthernet0/2                  2     2          No        none            
+  Automatic network summarization is in effect
+  Maximum path: 4
+  Routing for Networks:
+    172.16.0.0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.2.2           120      00:00:27
+  Distance: (default is 120)
+```
+RIPデータベースの確認
+```
+RT1#show ip rip database 
+172.16.0.0/16    auto-summary
+172.16.1.0/24    directly connected, GigabitEthernet0/2
+172.16.2.0/24    directly connected, GigabitEthernet0/1
+172.16.3.0/24
+    [1] via 172.16.2.2, 00:00:18, GigabitEthernet0/1
+172.16.4.0/24
+    [2] via 172.16.2.2, 00:00:18, GigabitEthernet0/1
 ```
