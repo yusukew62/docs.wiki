@@ -1,4 +1,4 @@
-# Catalyst
+# L2Switch
 
 ## 1.事前準備
 
