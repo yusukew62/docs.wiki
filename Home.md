@@ -8,9 +8,9 @@ Note to self
 
 ## Note
 
-### 1.Linux / Windows
+### 1.OS
 
-[[Linux Kernel]], [[CentOS6]], [[CentOS7]], [[Windows Server]], [[VyOS]]
+[[CentOS6]], [[CentOS7]], [[Windows Server]], [[VyOS]]
 
 ### 2.Virtualization
 
