@@ -379,6 +379,25 @@ router rip
  version 2
  network 172.16.0.0
 ```
+ルーティングの確認
+```
+RT1#show ip route rip
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+R        172.16.3.0/24 [120/1] via 172.16.2.2, 00:00:17, GigabitEthernet0/1
+R        172.16.4.0/24 [120/2] via 172.16.2.2, 00:00:17, GigabitEthernet0/1
+```
 各種パラメータと現在の値の確認
 ```
 RT1#show ip protocols | sec rip
