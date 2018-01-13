@@ -39,7 +39,7 @@ RT1(config)#enable password cisco_enable
 RT1(config)#enable secret cisco_enable_secret
 ```
 イネーブルシークレットパスワードは暗号化されて保存される  
-イネーブルシークレットとイネーブルを同時に設定した場合イネーブルシークレットが優先される
+イネーブルシークレットとイネーブルを同時に設定した場合イネーブルシークレットが優先
 ```
 RT1#show run | sec enable
 enable secret 5 $1$pF.7$2rr.iWh5uspggJCXFnRqs/
