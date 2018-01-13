@@ -356,6 +356,9 @@ SW1#show running-config | include default-gateway
 
 ## 7.RIP
 
+下記の構成  
+SV1-(gi0/2)RT1(gi0/1)-(gi0/1)RT2(gi0/2)-(gi0/1)RT3(gi0/2)-SV2
+
 Interfaceに設定したIPアドレスを確認
 ```
 RT1#show ip int bri
@@ -371,12 +374,14 @@ RT1#conf t
 RT1(config)#router rip
 RT1(config-router)#version 2
 RT1(config-router)#network 172.16.0.0
+RT1(config-router)#passive-interface gi 0/2
 ```
-設定の確認
+設定の確認  
 ```
 RT1#show run | sec router rip
 router rip
  version 2
+ passive-interface GigabitEthernet0/2
  network 172.16.0.0
 ```
 ルーティングの確認
