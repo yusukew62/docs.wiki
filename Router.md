@@ -435,10 +435,16 @@ RIPのデバッグでパケット確認
 ```
 RT1#debug ip rip 
 RIP protocol debugging is on
+```
+アップデート情報の受信
+```
 RT1#
 *Jan 13 11:57:15.548: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
 *Jan 13 11:57:15.548:      172.16.3.0/24 via 0.0.0.0 in 1 hops
 *Jan 13 11:57:15.549:      172.16.4.0/24 via 0.0.0.0 in 2 hops
+```
+アップデート情報の送信
+```
 RT1#
 *Jan 13 11:57:22.285: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/2 (172.16.1.1)
 *Jan 13 11:57:22.285: RIP: build update entries
