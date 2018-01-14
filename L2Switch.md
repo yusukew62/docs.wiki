@@ -1,87 +1,47 @@
 # L2Switch
 
-## 1.事前準備
+## 1.基本設定
 
-* BBルータのLAN設定「LAN側MDI/MDI-Xモード」を自動設定にしておく  
+### 1-1.管理アクセス共通設定
+
+BBルータのLAN設定
+```
+「LAN側MDI/MDI-Xモード」を自動設定にしておく
 PR500KIの場合) 詳細設定->高度な設定->LAN側MDI/MDI-Xモードを自動設定
-
-## 2.基本設定
-
-主にスイッチの基本設定は以下を行う
-
-* ホスト名
-* 管理用IPアドレス
-* デフォルトゲートウェイ
-* 二重モードと速度の設定
-* Auto MDI/MDIXの設定
-* リモート接続設定
-* パスワード設定
-* 設定の保存
-
-### 2-1.ホスト名
-
-```text
+```
+ホスト名
+```
 Switch(config)#hostname SW1
 ```
-
-### 2-2.管理用IPアドレス
-
-```text
+管理用IPアドレス
+```
 SW1(config)#interface vlan 1
 SW1(config-if)#ip address 192.168.1.80 255.255.255.0
 SW1(config-if)#no shutdown
 ```
-
-### 2-3.デフォルトゲートウェイ
-
+デフォルトゲートウェイ
 ```
 SW1(config)#ip default-gateway 192.168.1.1
 ```
-
-### 2-4.二重モードと速度の設定
-
-Fa0/1の設定を変更する  
-
-```text
+二重モードと速度の設定  
+```
 SW1(config)#interface fastEthernet 0/1
 SW1(config-if)#speed auto
 SW1(config-if)#duplex auto
 ```
-
-### 2-5.Auto MDI/MDIXの設定
-
-設定前の確認
-
-```text
+Auto MDI/MDIXの設定
+```
 SW1(config-if)#mdix auto
 ```
-
-### 2-6.リモート接続設定
-
-```text
+リモート接続設定
+```
 SW1(config)#line vty 0 4
 SW1(config-line)#password password
 SW1(config-line)#login
 ```
-
 MacOSXのターミナルからtelnet接続確認
-
 ```bash
 $ telnet 192.168.1.80
-```
-
-### 2-7.パスワード設定
-
-```
-SW1(config)#enable password password
-```
-
-### 2-8.設定の保存
-
-現在のコンフィグをNVLAMに保存
-
-```text
-SW1#copy running-config startup-config
 ```
 
 ## 3.スタティックVLANの設定
