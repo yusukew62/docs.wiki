@@ -166,6 +166,18 @@ Password:
 （メッセージは割愛）
 RT1>  
 ```
+ACLを使用したvtyのアクセス制御  
+10.0.0.100からのアクセスのみ許可するACLを作成し、vtyにACL適用
+```
+RT1(config)#access-list 1 permit 10.0.0.100
+RT1(config)#line vty 0 4
+RT1(config-line)#access-class 1 in 
+```
+再度RT2(10.0.0.10）からssh接続すると接続拒否されることを確認
+```
+RT2#ssh -l permit 10.0.0.9
+% Connection refused by remote host
+```
 
 ## 2.インターフェイス設定
 
