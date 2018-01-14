@@ -158,6 +158,14 @@ Connection Version Mode Encryption  Hmac         State                 Username
 0          1.99     IN   aes128-ctr  hmac-sha1    Session started       permit
 0          1.99     OUT  aes128-ctr  hmac-sha1    Session started       permit
 ```
+RT2からRT1(10.0.0.9)へのssh接続
+```
+RT2#ssh -l permit 10.0.0.9
+（メッセージは割愛）
+Password: 
+（メッセージは割愛）
+RT1>  
+```
 
 ## 2.インターフェイス設定
 
