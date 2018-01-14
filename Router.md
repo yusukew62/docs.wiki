@@ -179,6 +179,24 @@ RT2#ssh -l permit 10.0.0.9
 % Connection refused by remote host
 ```
 
+### 1-4.バナー設定
+
+バナーを設定、ここでは「### exec ###」とした   
+exec以外にも motd, login, incomingなどがある
+```
+RT1(config)#banner exec $
+Enter TEXT message.  End with the character '$'.
+### exec ###
+$
+```
+running-configには区切り文字は「^C」で表される
+```
+RT1#show run | begin banner
+banner exec ^C
+### exec ###
+^C
+```
+
 ## 2.インターフェイス設定
 
 ### 2-1.スタティック
