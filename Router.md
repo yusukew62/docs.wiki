@@ -107,6 +107,57 @@ RT1(config)#line vty 0 4
 RT1(config-line)#transport input ssh 
 RT1(config-line)#login local
 ```
+作成した秘密鍵・公開鍵の確認
+```
+RT1#show crypto key mypubkey rsa
+% Key pair was generated at: 02:16:22 UTC Jan 14 2018
+Key name: RT1.yusukew62.net
+Key type: RSA KEYS
+ Storage Device: not specified
+ Usage: General Purpose Key
+ Key is not exportable.
+ Key Data:
+  30819F30 0D06092A 864886F7 0D010101 05000381 8D003081 89028181 00A72742 
+  34EA123A 2BF0ABC0 2C34E1B2 7A39389A 72A8FBA3 848183B8 AB1ED596 DD7ADFF0 
+  0BE32817 B3FF2D0B 3C9E46A3 CFF86514 DB9EA602 90B7862F 9C059938 DED442A6 
+  7A1525C6 D3D7315B AD6AFEAD C2B3BC3F C46B5C43 EC64EC47 0718D893 3EA9F53C 
+  EBC05E40 F3646CEE 9BA9A216 CB5D9508 E4ED709C B65C50E4 2CC840F8 DB020301 
+  0001
+% Key pair was generated at: 02:16:23 UTC Jan 14 2018
+Key name: RT1.yusukew62.net.server
+Key type: RSA KEYS
+Temporary key
+ Usage: Encryption Key
+ Key is not exportable.
+ Key Data:
+  307C300D 06092A86 4886F70D 01010105 00036B00 30680261 00E7D052 9A8E8773 
+  AE05CDA9 70D8DF94 0AEF5707 3D0A41FD 7B69FB49 EEC8461C E33E231B 74B589CB 
+  123690BF 30F7B1FB 2B3EAAEE 90973CC4 9B34227E 4B2F3412 171D847B 6D0EE097 
+  204E173C 308FC65B AEEB7397 BDF01AC2 CEE6A954 77EBFFC2 41020301 0001
+```
+sshの設定情報の確認
+```
+RT1#show ip ssh
+SSH Enabled - version 2.0
+Authentication methods:password
+Authentication Publickey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Hostkey Algorithms:x509v3-ssh-rsa,ssh-rsa
+Encryption Algorithms:aes128-ctr,aes192-ctr,aes256-ctr
+MAC Algorithms:hmac-sha1,hmac-sha1-96
+Authentication timeout: 120 secs; Authentication retries: 3
+Minimum expected Diffie Hellman key size : 1024 bits
+IOS Keys in SECSH format(ssh-rsa, base64 encoded): RT1.yusukew62.net
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCnJ0I06hI6K/CrwCw04bJ6OTiacqj7o4SBg7irHtWW
+3Xrf8AvjKBez/y0LPJ5Go8/4ZRTbnqYCkLeGL5wFmTje1EKmehUlxtPXMVutav6twrO8P8RrXEPsZOxH
+BxjYkz6p9TzrwF5A82Rs7pupohbLXZUI5O1wnLZcUOQsyED42w==                            
+```
+ssh接続状態を確認（下記は対向のRT2からSSH接続している）
+```
+RT1#show ssh
+Connection Version Mode Encryption  Hmac         State                 Username
+0          1.99     IN   aes128-ctr  hmac-sha1    Session started       permit
+0          1.99     OUT  aes128-ctr  hmac-sha1    Session started       permit
+```
 
 ## 2.インターフェイス設定
 
