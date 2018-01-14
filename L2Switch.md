@@ -44,127 +44,54 @@ MacOSXのターミナルからtelnet接続確認
 $ telnet 192.168.1.80
 ```
 
-## 3.スタティックVLANの設定
+## 2.スタティックVLANの設定
 
-* VLANの作成
-* VLAN名の設定（オプション）
-* アクセスポートの設定（オプション）
-* スイッチポートにVLANを割り当てる（VLANメンバーシップ）
-
-### 3-1.VLANの作成
-
-```text
-SW1(config)#vlan 2
+vlan 10(Dev)とvlan 99(NativeVLAN用)を作成
 ```
-
-### 3-2.LAN名の設定（オプション）
-
-```text
+SW1(config)#vlan 10,99
+```
+LAN名の設定（オプション）
+```
+SW1(config)#vlan 10
 SW1(config-vlan)#name Dev
 ```
-
-### 3-3.アクセスポートの設定（オプション）
-
-```text
+アクセスポートの設定（オプション）
+```
+SW1(config)#interface fastEthernet 0/1
 SW1(config-if)#switchport mode access
 ```
-
-### 3-4.スイッチポートにVLANを割り当てる（VLANメンバーシップ）
-
+スイッチポートにVLANを割り当てる（VLANメンバーシップ）
 ```text
-SW1(config-if)#switchport access vlan 2
+SW1(config-if)#switchport access vlan 10
 ```
 
-## 4.トランクポートの設定
+## 3.トランクポートの設定
 
-* トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
-* トランクポートの設定
-* ネイティブVLANの設定（オプション）
-* DTPの無効化（オプション）
-
-### 4-1.トランクプロトコルの設定（IEEE 802.1QとISLの両方サポートの場合）
-
-Catalyst 2940
-
-```text
-サポート対象外のため割愛
+トランクポートの設定
 ```
-
-```text
-SW1#show interfaces fastEthernet 0/3 capabilities | include Trunk encap
-  Trunk encap. type:     802.1Q
-```
-
-Catalyst 3560
-
-```text
-SW2(config-if)#switchport trunk encapsulation dot1q
-```
-
-```text
-SW2#show interfaces fastEthernet 0/3 capabilities | include Trunk encap
-  Trunk encap. type:     802.1Q,ISL
-```
-
-### 4-2.トランクポートの設定
-
-```text
+SW1(config)#interface fastEthernet 0/2
 SW1(config-if)#switchport mode trunk
 ```
-
-```text
-SW2(config-if)#switchport mode trunk
+DTPの無効化（オプション）
 ```
-
-### 4-3.DTPの無効化（オプション）
-
-```text
 SW1(config-if)#switchport nonegotiate
 ```
-
-```text
-SW2(config-if)#switchport nonegotiate
+ネイティブVLANの設定
 ```
-
-### 4-4.ネイティブVLANの設定（オプション）
-
-作成したスタティックVLANをトランクポートのネイティブVLANとする
-
-```text
-SW1(config-if)#switchport trunk native vlan 2
+SW1(config-if)#switchport trunk native vlan 99
 ```
-
-```text
-SW2(config-if)#switchport trunk native vlan 2
+トランクポートの設定確認
 ```
-
-### 4-5.トランクポートの設定確認
-
-```text
 SW1#show interfaces trunk
 ```
 
-```text
-SW2#show interfaces trunk
-```
+## 3.ACL
 
-トランクポートとして動作している場合、show vlanコマンドでPorts表示されない
-
-```text
-SW1#show vlan brief
-```
-
-```text
-SW2#show vlan brief
-```
-
-## 5.ACL
-
-## 5-1.番号付き標準ACL
+## 3-1.番号付き標準ACL
 
 送信元IPアドレスのみ指定できる
 
-### 5-1-1.番号付き標準ACLの作成
+### 3-1-1.番号付き標準ACLの作成
 
 例として、拒否したいIPアドレスを登録するブラックリストとして作成  
 172.16.20.1を拒否  
@@ -174,20 +101,20 @@ RT1(config)#access-list 1 deny 172.16.20.1 0.0.0.0
 RT1(config)#access-list 1 permit any
 ```
 
-### 5-1-2.インタフェースへのACL適用
+### 3-1-2.インタフェースへのACL適用
 
 ```text
 RT1(config)#interface fastEthernet 0.10
 RT1(config-subif)#ip access-group 1 out
 ```
 
-### 5-1-3.設定の確認
+### 3-1-3.設定の確認
 
 ```text
 RT1#show access-lists 1
 ```
 
-### 5-1-3.PCでの動作確認
+### 3-1-3.PCでの動作確認
 
 ```text
 1.access-listに設定したIPで疎通できないことを確認(172.16.20.1)
@@ -195,11 +122,11 @@ RT1#show access-lists 1
 3.疎通できることを確認
 ```
 
-## 5-2.番号付き拡張ACL
+## 3-2.番号付き拡張ACL
 
 宛先／送信元IPアドレス、ポート、プロトコルごとに設定できる
 
-### 5-2-1.番号付き拡張ACLの作成
+### 3-2-1.番号付き拡張ACLの作成
 
 例として、許可したいIPアドレスを登録するホワイトリストとして作成  
 172.16.20.1を許可  
@@ -208,14 +135,14 @@ RT1#show access-lists 1
 RT1(config)#access-list 100 deny icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
 ```
 
-### 5-2-2.インタフェースへのACL適用
+### 3-2-2.インタフェースへのACL適用
 
 ```text
 RT1(config)#interface fastEthernet 0.10
 RT1(config-subif)#ip access-group 100 out
 ```
 
-### 5-2-3.PCでの動作確認
+### 3-2-3.PCでの動作確認
 
 ```text
 1.access-listに設定したIPで疎通できることを確認(172.16.20.1)
@@ -223,9 +150,9 @@ RT1(config-subif)#ip access-group 100 out
 3.疎通できないことを確認
 ```
 
-## 5-3.名前付き標準ACL
+## 3-3.名前付き標準ACL
 
-### 5-3-1.名前付き標準ACLの作成
+### 3-3-1.名前付き標準ACLの作成
 
 例として、拒否したいIPアドレスを登録するブラックリストとして作成  
 Private-Blockという名前付き標準ACLを作成  
@@ -237,14 +164,14 @@ RT1(config-std-nacl)#deny 172.16.20.1 0.0.0.0
 RT1(config-std-nacl)#permit 0.0.0.0 255.255.255.255
 ```
 
-### 5-3-2.インタフェースへのACL適用
+### 3-3-2.インタフェースへのACL適用
 
 ```text
 RT1(config)#interface fastEthernet 0.10
 RT1(config-subif)#ip access-group Private-Block out
 ```
 
-### 5-3-3.PCでの動作確認
+### 3-3-3.PCでの動作確認
 
 ```text
 1.access-listに設定したIPで疎通できないことを確認(172.16.20.1)
@@ -252,9 +179,9 @@ RT1(config-subif)#ip access-group Private-Block out
 3.疎通できることを確認
 ```
 
-## 5-4.名前付き拡張ACL
+## 3-4.名前付き拡張ACL
 
-### 5-4-1.名前付き拡張ACLの作成
+### 3-4-1.名前付き拡張ACLの作成
 
 例として、許可したいIPアドレスを登録するホワイトリストとして作成  
 INSIDE-Blockという名前付き標準ACLを作成  
@@ -265,14 +192,14 @@ RT1(config)#ip access-list extended INSIDE-Block
 RT1(config-ext-nacl)#permit icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
 ```
 
-### 5-4-2.インタフェースへのACL適用
+### 3-4-2.インタフェースへのACL適用
 
 ```text
 RT1(config)#interface fastEthernet 0.10
 RT1(config-subif)#ip access-group INSIDE-Block out
 ```
 
-### 5-4-3.PCでの動作確認
+### 3-4-3.PCでの動作確認
 
 ```text
 1.access-listに設定したIPで疎通できることを確認(172.16.20.1)
@@ -280,7 +207,7 @@ RT1(config-subif)#ip access-group INSIDE-Block out
 3.疎通できないことを確認
 ```
 
-## 8.スイッチの設定
+## 4.スイッチの設定
 
 ### スタティックMACアドレスの登録／削除
 
@@ -334,7 +261,7 @@ Vlan    Mac Address       Type        Ports
 Total Mac Addresses for this criterion: 4
 ```
 
-## 7.復旧
+## 6.復旧
 
 ### イメージ破損からの復旧方法
 
@@ -342,66 +269,3 @@ Total Mac Addresses for this criterion: 4
 * [Catalyst Switch - Password Recovery](http://www.infraexpert.com/study/ciscoios13.html)
 * [Catalyst 2940 Image File](https://doc.lagout.org/network/Cisco/IOS%20Collection/CAT2940/)
 * [Loading an IOS on a switch via Xmodem](https://supportforums.cisco.com/blog/151336/loading-ios-switch-xmodem)
-
-## 9.VLAN
-
-### 9-1.VLANメリット
-
-* 通信効率の向上
-* 柔軟なネットワーク設計
-* セキュリティの強化
-
-### 9-2.VLANの動作
-
-* CatalystスイッチにはデフォルトでVLAN1が「default」という名前で生成されている
-* このVLAN1をデフォルトVLANといい、スイッチのすべてのイーサネットポートにデフォルトで割り当てられている
-
-```text
-SW1#show vlan name default
-```
-
-### 9-3.スイッチポートとは
-
-* スイッチポートとはレイヤ２専用の物理ポートのこと
-* スイッチポートにはアクセスポートとトランクポートがある
-
-|*スイッチ* |*説明*                                                              |
-|:---------|:-------------------------------------------------------------------|
-|L2スイッチ |すべての物理ポートはスイッチポート                                    |
-|L3スイッチ |レイヤ２処理を行うスイッチポートやレイヤ３処理を行うルーテッドポートにきる|
-
-### 9-4.スイッチポートの種類
-
-|*種類*       |*説明*                                                      |
-|:------------|:-----------------------------------------------------------|
-|アクセスポート |１つのVLANを割り当てることができ、そのVLANフレームのみを転送する |
-|トランクポート |複数のVLANを割り当てることができ、複数のVLANフレームを転送する  |
-
-#### 9-4-1.アクセスポート
-
-* 一般的に、クライアントPCやサーバが接続されるポートはアクセスポートとして使用される
-* スタティックVLANとダイナミックVLANがある  
-
-|*種類*         |*説明*                                                        |
-|:--------------|:-------------------------------------------------------------|
-|スタティックVLAN  |ポートにVLANを手動で割り当てる（ポートベースVLAN）                 |
-|ダイナミックVLAN |送信元MACアドレスに基づいて動的にVLANを割り当てる（MACベースVLAN） | 
-
-#### 9-4-2.トランクポート
-
-* 一般的に、スイッチやルータなどのネットワーク機器が接続されるポートとして使用される
-* スイッチ間の接続  
-  アクセスポートで接続: VLANの数だけスイッチ間を接続するためのスイッチポートが必要となる  
-  トランクポートで接続: VLANの数とは関係なしに、スイッチ間を接続するためのスイッチポートは最低１つだけで済む
-
-|*トランクプロトコル* |*説明*                                                 |
-|:------------------|:-----------------------------------------------------|
-|IEEE 802.1Q        |IEEEで標準化され、他ベンダのスイッチとトランクを構成できる |
-|ISL                |シスコ独自のプロトコルであり、ほとんど使用されていない      |
-
-#### 9-4-3.IEEE 802.1Q
-
-* IEEE 802.1Qは、トランクポートからフレームを送信する際にVLAN IDなどの識別情報を挿入する方法などを規定した標準プロトコル
-* IEEE 802.1Qは、ネイティブVLANという機能があり、タグを挿入しないでそのまま送信する  
-  トランクポートでタグなしのフレームを受信するとネイティブVLANからのトラフィックであると認識される  
-  トランクリンクの両端でネイティブVLANの番号を一致させておく必要がある
