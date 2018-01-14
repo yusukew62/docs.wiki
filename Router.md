@@ -2,7 +2,7 @@
 
 ## 1.基本設定
 
-### 1-1.コンソール設定
+### 1-1.管理アクセス共通設定
 
 ホスト名変更
 ```
@@ -18,23 +18,14 @@ RT1(config-line)#logging synchronous
 ```
 RT1(config-line)#exec-timeout 720
 ```
-
-### 1-2.パスワード設定
-
 コンソール接続のパスワード設定
 ```
-RT1#conf t
-RT1(config)#line con 0
 RT1(config-line)#password cisco_con    
 RT1(config-line)#login
 ```
-リモート接続のパスワード設定（ここではtelnetとsshのみ許可)
-```
-RT1(config)#line vty 0 4
-RT1(config-line)#password cisco_vty
-RT1(config-line)#login
-RT1(config-line)#transport input ssh telnet
-```
+
+### 1-2.パスワード設定
+
 イネーブルパスワードの設定
 ```
 RT1(config)#enable password cisco_enable
@@ -57,9 +48,24 @@ RT1(config)#service password-encryption
 RT1(config)#do show run | sec enable    
 enable password 7 094F471A1A0A2817050D06262E
 ```
+特権レベルの確認
+```
+RT1>show privilege
+Current privilege level is 1
+RT1>en
+RT1#show privilege
+Current privilege level is 15
+```
 
-### 1-3.ユーザ認証による管理アクセス
+### 1-3.telnet接続設定
 
+リモート接続のパスワード設定
+```
+RT1(config)#line vty 0 4
+RT1(config-line)#password cisco_vty
+RT1(config-line)#login
+RT1(config-line)#transport input telnet
+```
 ユーザアカウントを作成
 ```
 RT1#conf t
@@ -72,13 +78,34 @@ RT1(config-line)#login local
 RT1(config)#line vty 0 4
 RT1(config-line)#login local
 ```
-特権レベルの確認
+
+### 1-4.ssh接続設定
+
+ホスト名の設定、ユーザアカウントの設定、ドメインの設定
 ```
-RT1>show privilege
-Current privilege level is 1
-RT1>en
-RT1#show privilege
-Current privilege level is 15
+iosv-1#conf t
+iosv-1(config)#hostname RT1
+RT1(config)#username permit password permit
+RT1(config)#ip domain-name yusukew62.net
+```
+秘密鍵の作成（ここではkey-sizeは1024bitで作成）
+```
+RT1(config)#crypto key generate rsa 
+% You already have RSA keys defined named RT1.yusukew62.net.
+% Do you really want to replace them? [yes/no]: yes
+How many bits in the modulus [512]: 1024
+% Generating 1024 bit RSA keys, keys will be non-exportable...
+[OK] (elapsed time was 1 seconds)
+```
+SSHバージョンの設定
+```
+RT1(config)#ip ssh version 2
+```
+vty接続時のssh許可、ローカル認証の設定
+```
+RT1(config)#line vty 0 4
+RT1(config-line)#transport input ssh 
+RT1(config-line)#login local
 ```
 
 ## 2.インターフェイス設定
