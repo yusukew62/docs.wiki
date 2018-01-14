@@ -179,7 +179,7 @@ RT2#ssh -l permit 10.0.0.9
 % Connection refused by remote host
 ```
 
-### 1-4.バナー設定
+### 1-5.バナー設定
 
 バナーを設定、ここでは「### exec ###」とした   
 exec以外にも motd, login, incomingなどがある
