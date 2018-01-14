@@ -72,6 +72,14 @@ RT1(config-line)#login local
 RT1(config)#line vty 0 4
 RT1(config-line)#login local
 ```
+特権レベルの確認
+```
+RT1>show privilege
+Current privilege level is 1
+RT1>en
+RT1#show privilege
+Current privilege level is 15
+```
 
 ## 2.インターフェイス設定
 
