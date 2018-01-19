@@ -345,8 +345,7 @@ Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 
 ### 6-2.セキュアMACアドレスを別のポートで使用
 
-あるセキュアポートで登録されているセキュアMACアドレスが、同じVLANのセキュアポートで  
-送信元MACアドレスのフレームとして受信するとセキュリティ違反  
+あるセキュアポートで登録されているセキュアMACアドレスが、同じVLANのセキュアポートで送信元MACアドレスのフレームとして受信するとセキュリティ違反  
 Gi0/1をセキュアポートに設定
 ```
 SW1(config)#int gi 0/1
@@ -370,41 +369,6 @@ Gi0/1     to unmanagedswitch connected    2          a-full   auto RJ45
 Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 ```
 登録されているセキュアMACアドレスを確認
-```
-SW1#show port-security address 
-               Secure Mac Address Table
------------------------------------------------------------------------------
-Vlan    Mac Address       Type                          Ports   Remaining Age
-                                                                   (mins)    
-----    -----------       ----                          -----   -------------
-   2    fa16.3e54.5669    SecureConfigured              Gi0/2        -
-   2    fa16.3e55.dee5    SecureDynamic                 Gi0/2        -
------------------------------------------------------------------------------
-Total Addresses in System (excluding one mac per port)     : 1
-Max Addresses limit in System (excluding one mac per port) : 4096
-```
-
-```
-
-```
-SW1#show int status
-
-Port      Name               Status       Vlan       Duplex  Speed Type 
-Gi0/0     OOB management     connected    routed     a-full   auto RJ45
-Gi0/1     to unmanagedswitch err-disabled 2            auto   auto RJ45
-Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
-```
-```
-SW1#show port-security 
-Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
-                (Count)       (Count)          (Count)
----------------------------------------------------------------------------
-      Gi0/1              1            0                  1         Shutdown
-      Gi0/2             10            2                  0         Shutdown
----------------------------------------------------------------------------
-Total Addresses in System (excluding one mac per port)     : 1
-Max Addresses limit in System (excluding one mac per port) : 4096
-```
 ```
 SW1#show port-security address 
                Secure Mac Address Table
