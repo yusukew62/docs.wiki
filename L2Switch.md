@@ -261,7 +261,89 @@ Vlan    Mac Address       Type        Ports
 Total Mac Addresses for this criterion: 4
 ```
 
-## 6.復旧
+## 6.セキュリティ
+
+### 違反フレームの受信
+
+最大数のセキュアMACアドレスを超過したフレームを違反フレームとする  
+下記では最大数を1に設定し、ダミーMACアドレスをスタティック登録、ping
+```
+SW1(config)#int gi 0/1
+SW1(config-if)#switchport port-security maximum 1
+SW1(config)#switchport port-security mac-address fa:16:3e:54:56:00
+SW1(config-if)#switchport port-security
+SW1(config-if)#^Z
+```
+Gi0/1のセキュアMACの最大登録数が1であることを確認、超過時のアクションでデフォルトのShutdown
+```
+SW1#show port-security   
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi0/1              1            1                  0         Shutdown
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+ダミーMACアドレスが登録されていることを確認
+```
+SW1#show port-security address 
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)    
+----    -----------       ----                          -----   -------------
+   2    fa16.3e54.5600    SecureConfigured              Gi0/1        -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+Port Securityが有効なことを確認
+```
+SW1#show port-security int gi 0/1
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 1
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0000.0000.0000:0
+Security Violation Count   : 0
+```
+Gi0/1を別ホストからpingで通過させるとPort Securityで遮断される
+```
+cisco@server-1:~$ ping 10.0.128.2
+PING 10.0.128.2 (10.0.128.2) 56(84) bytes of data.
+From 10.0.0.2 icmp_seq=1 Destination Host Unreachable
+```
+Gi0/1が err-disabledになっていることを確認
+```
+SW1#show int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     OOB management     connected    routed     a-full   auto RJ45
+Gi0/1     to unmanagedswitch err-disabled 2            auto   auto RJ45
+Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
+```
+err-disabledからの復旧
+```
+SW1(config)#int gi 0/1
+SW1(config-if)#shutdown
+SW1(config-if)#no shutdown
+SW1(config-if)#^Z
+SW1#show int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     OOB management     connected    routed     a-full   auto RJ45
+Gi0/1     to unmanagedswitch connected    2          a-full   auto RJ45
+Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
+```
+
+## 7.復旧
 
 ### イメージ破損からの復旧方法
 
