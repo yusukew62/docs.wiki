@@ -343,6 +343,145 @@ Gi0/1     to unmanagedswitch connected    2          a-full   auto RJ45
 Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 ```
 
+### セキュアMACアドレスを別のポートで使用
+
+```
+SW1(config)#int gi 0/1
+SW1(config-if)#switchport port-security 
+SW1(config-if)#exit
+```
+```
+SW1(config)#int gi 0/2
+SW1(config-if)#switchport port-security maximum 10
+SW1(config-if)#switchport port-security mac-address fa:16:3e:54:56:69
+SW1(config-if)#exit
+```
+```
+SW1#show int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     OOB management     connected    routed     a-full   auto RJ45
+Gi0/1     to unmanagedswitch connected    2          a-full   auto RJ45
+Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
+```
+```
+SW1#show port-security address 
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)    
+----    -----------       ----                          -----   -------------
+   2    fa16.3e54.5669    SecureConfigured              Gi0/2        -
+   2    fa16.3e55.dee5    SecureDynamic                 Gi0/2        -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 1
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+```
+SW1#show port-security 
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi0/1              1            0                  0         Shutdown
+      Gi0/2             10            2                  0         Shutdown
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 1
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+```
+SW1#show port-security int gi 0/1
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 0
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : 0000.0000.0000:0
+Security Violation Count   : 0
+
+SW1#show port-security int gi 0/2
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 10
+Total MAC Addresses        : 2
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : fa16.3e55.dee5:2
+Security Violation Count   : 0
+```
+
+```
+SW1#show int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     OOB management     connected    routed     a-full   auto RJ45
+Gi0/1     to unmanagedswitch err-disabled 2            auto   auto RJ45
+Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
+```
+```
+SW1#show port-security 
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+      Gi0/1              1            0                  1         Shutdown
+      Gi0/2             10            2                  0         Shutdown
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 1
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+```
+SW1#show port-security address 
+               Secure Mac Address Table
+-----------------------------------------------------------------------------
+Vlan    Mac Address       Type                          Ports   Remaining Age
+                                                                   (mins)    
+----    -----------       ----                          -----   -------------
+   2    fa16.3e54.5669    SecureConfigured              Gi0/2        -
+   2    fa16.3e55.dee5    SecureDynamic                 Gi0/2        -
+-----------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 1
+Max Addresses limit in System (excluding one mac per port) : 4096
+```
+SW1#show port-security int gi 0/1
+Port Security              : Enabled
+Port Status                : Secure-shutdown
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 1
+Total MAC Addresses        : 0
+Configured MAC Addresses   : 0
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : fa16.3e54.5669:2
+Security Violation Count   : 1
+
+SW1#show port-security int gi 0/2
+Port Security              : Enabled
+Port Status                : Secure-up
+Violation Mode             : Shutdown
+Aging Time                 : 0 mins
+Aging Type                 : Absolute
+SecureStatic Address Aging : Disabled
+Maximum MAC Addresses      : 10
+Total MAC Addresses        : 2
+Configured MAC Addresses   : 1
+Sticky MAC Addresses       : 0
+Last Source Address:Vlan   : fa16.3e55.dee5:2
+Security Violation Count   : 0
+
+SW1#
+```
+
+
 ## 7.復旧
 
 ### イメージ破損からの復旧方法
