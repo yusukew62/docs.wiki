@@ -1077,5 +1077,8 @@ RT1#resume 2
 [Resuming connection 2 to RT2 ... ]
 
 [Connection to RT2 closed by foreign host]
-RT1#
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     9 RT2
+*  3 RT2                 10.0.0.13              0     0 
 ```
