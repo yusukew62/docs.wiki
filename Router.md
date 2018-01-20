@@ -706,3 +706,75 @@ Prot               Local Address             Foreign Address                  Se
  tcp                       *:443                         *:0                HTTP CORE   LISTEN
  udp                     *:18999                         *:0     udp_transport Server   LISTEN
 ```
+
+## 9.ネットワークデバイス管理
+
+CDPの有効化
+```
+RT1(config)#cdp run
+```
+CDPのグローバルな情報の確認
+```
+RT1#show cdp 
+Global CDP information:
+        Sending CDP packets every 60 seconds
+        Sending a holdtime value of 180 seconds
+        Sending CDPv2 advertisements is  enabled
+```
+CDPネイバー情報の表示
+```
+RT1#show cdp neighbors 
+Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
+                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone, 
+                  D - Remote, C - CVTA, M - Two-port Mac Relay 
+
+Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
+RT2.virl.info    Gig 0/2           132              R B             Gig 0/1
+RT2.virl.info    Gig 0/0           166              R B             Gig 0/0
+
+Total cdp entries displayed : 2
+```
+CDPで取得した詳細情報の確認
+```
+RT1#show cdp neighbors detail 
+-------------------------
+Device ID: RT2.virl.info
+Entry address(es): 
+  IP address: 10.0.0.10
+Platform: Cisco ,  Capabilities: Router Source-Route-Bridge 
+Interface: GigabitEthernet0/2,  Port ID (outgoing port): GigabitEthernet0/1
+Holdtime : 171 sec
+
+Version :
+Cisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.6(3)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2017 by Cisco Systems, Inc.
+Compiled Wed 29-Mar-17 14:05 by prod_rel_team
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.0.0.10
+
+-------------------------
+Device ID: RT2.virl.info
+Entry address(es): 
+  IP address: 10.255.0.50
+Platform: Cisco ,  Capabilities: Router Source-Route-Bridge 
+Interface: GigabitEthernet0/0,  Port ID (outgoing port): GigabitEthernet0/0
+Holdtime : 159 sec
+
+Version :
+Cisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.6(3)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2017 by Cisco Systems, Inc.
+Compiled Wed 29-Mar-17 14:05 by prod_rel_team
+
+advertisement version: 2
+Duplex: full
+Management address(es): 
+  IP address: 10.255.0.50
+
+
+Total cdp entries displayed : 2
+```
