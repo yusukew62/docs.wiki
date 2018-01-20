@@ -207,7 +207,7 @@ RT1(config-if)#ip address 172.16.1.1 255.255.255.0
 RT1(config-if)#no shutdown
 ```
 
-### 2-2.DHCP
+### 2-2.DHCPクライアント
 
 Fa1をDHCPクライアントとしてIPアドレス取得
 ```text
@@ -1081,4 +1081,36 @@ RT1#show sessions
 Conn Host                Address             Byte  Idle Conn Name
    1 RT2                 10.0.0.13              0     9 RT2
 *  3 RT2                 10.0.0.13              0     0 
+```
+
+### 9-5.syslog
+
+syslogサーバの設定
+```
+RT1(config)#logging 10.0.0.6
+```
+ファシリティはデフォルトでlocal7であることがわかる
+```
+root@server-1:~# tcpdump -i eth1 -nn port 514
+22:33:05.061821 IP 10.0.0.5.57392 > 10.0.0.6.514: SYSLOG local7.info, length: 117
+```
+syslogファシリティの変更
+```
+RT1(config)#logging facility syslog
+```
+ファシリティがsyslogへ変更されたことを確認
+```
+22:36:54.779254 IP 10.0.0.5.57392 > 10.0.0.6.514: SYSLOG syslog.notice, length: 81
+```
+コンソールへのロギング出力の無効
+```
+RT1(config)#no logging console
+```
+コンソールへのロギングをシビリティを指定（ここでは1:Alert、デフォルトは7:Debug）
+```
+RT1(config)#logging console 1
+```
+syslogサーバへ転送するシビリティレベルを設定（ここでは2:Critical
+```
+RT1(config)#logging trap 2
 ```
