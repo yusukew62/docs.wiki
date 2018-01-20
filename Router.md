@@ -776,5 +776,35 @@ Management address(es):
   IP address: 10.255.0.50
 
 
-Total cdp entries displayed : 2
+Total CDP entries displayed : 2
+```
+CDPのインタフェース情報の表示
+```
+RT1#show cdp interface 
+GigabitEthernet0/0 is up, line protocol is up
+  Encapsulation ARPA
+  Sending CDP packets every 60 seconds
+  Holdtime is 180 seconds
+GigabitEthernet0/1 is up, line protocol is up
+  Encapsulation ARPA
+  Sending CDP packets every 60 seconds
+  Holdtime is 180 seconds
+GigabitEthernet0/2 is up, line protocol is up
+  Encapsulation ARPA
+  Sending CDP packets every 60 seconds
+  Holdtime is 180 seconds
+
+ cdp enabled interfaces : 3
+ interfaces up          : 3
+ interfaces down        : 0
+```
+CDPのトラフィック情報の表示
+```
+RT1#show cdp traffic 
+CDP counters :
+        Total packets output: 86, Input: 56
+        Hdr syntax: 0, Chksum error: 0, Encaps failed: 0
+        No memory: 0, Invalid packet: 0, 
+        CDP version 1 advertisements output: 0, Input: 0
+        CDP version 2 advertisements output: 86, Input: 56
 ```
