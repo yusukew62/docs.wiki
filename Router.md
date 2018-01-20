@@ -675,3 +675,34 @@ R*    0.0.0.0/0 [120/2] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
 R        172.16.1.0/24 [120/2] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
 R        172.16.2.0/24 [120/1] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
 ```
+
+## 8.セキュリティ
+
+CDPの停止
+```
+RT1(config)#no cdp run
+RT1(config)#no ^Z
+RT1#show cdp neighbors 
+% CDP is not enabled
+```
+httpサーバの停止、httpsサーバの起動（WebUIを使用する場合）
+```
+RT1(config)#no ip http server
+RT1(config)#ip http secure-server
+```
+TCP/UDPスモールサーバの無効化
+```
+RT1(config)#no service tcp-small-servers 
+RT1(config)#no service udp-small-servers 
+```
+有効状態のサービス確認
+```
+RT1#show control-plane host open-ports 
+Active internet connections (servers and established)
+Prot               Local Address             Foreign Address                  Service    State
+ tcp                        *:22                         *:0               SSH-Server   LISTEN
+ tcp                        *:23                         *:0                   Telnet   LISTEN
+ tcp                       *:443                         *:0                HTTP CORE   LISTEN
+ tcp                       *:443                         *:0                HTTP CORE   LISTEN
+ udp                     *:18999                         *:0     udp_transport Server   LISTEN
+```
