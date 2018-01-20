@@ -947,6 +947,9 @@ Codes: UN - unknown, EX - expired, OK - OK, ?? - revalidate
 Host                      Port  Flags      Age Type   Address(es)
 RT2                       None  (perm, OK)  0   IP    10.0.0.13
 ```
+
+### 9-4.telnet
+
 接続状況の確認
 ```
 RT2#show users
@@ -990,4 +993,74 @@ Conn Host                Address             Byte  Idle Conn Name
 *  3 RT2                 10.0.0.13              0     0 
    4 RT2                 10.0.0.13              0     1 
    5 RT2                 10.0.0.13              0     1 
+```
+リモートデバイスでセッションの終了  
+リモートデバイス側でexit or logout
+```
+RT2>
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     0 RT2
+   2 RT2                 10.0.0.13              0     0 
+   3 RT2                 10.0.0.13              0     0 
+   4 RT2                 10.0.0.13              0     0 
+*  5 RT2                 10.0.0.13              0     0 
+
+RT1#resume 5
+[Resuming connection 5 to RT2 ... ]
+
+RT2>exit
+
+[Connection to RT2 closed by foreign host]
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     1 RT2
+   2 RT2                 10.0.0.13              0     1 
+   3 RT2                 10.0.0.13              0     0 
+*  4 RT2                 10.0.0.13              0     0 
+```
+クライアント側でリモートデバイスのセッションを切断
+```
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     2 RT2
+   2 RT2                 10.0.0.13              0     2 
+   3 RT2                 10.0.0.13              0     2 
+*  4 RT2                 10.0.0.13              0     0 
+
+RT1#disco
+RT1#disconnect ?
+  <1-4>  The number of an active network connection
+  WORD   The name of an active network connection
+  qdm    Disconnect QDM web-based clients
+  ssh    Disconnect an active SSH connection
+  <cr>
+
+RT1#disconnect 4
+Closing connection to RT2 [confirm]
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     3 RT2
+   2 RT2                 10.0.0.13              0     2 
+*  3 RT2                 10.0.0.13              0     2 
+```
+サーバ側でセッションを切断（ただし自分自身のセッションを切断はできない）
+```
+RT2#show users
+    Line       User       Host(s)              Idle       Location
+ 578 vty 0                idle                 00:04:58 10.0.0.9
+ 579 vty 1                idle                 00:04:48 10.0.0.9
+*580 vty 2                idle                 00:00:00 10.0.0.9
+
+  Interface    User               Mode         Idle     Peer Address
+
+RT2#clear line 579
+[confirm]
+ [OK]
+RT2#show users
+    Line       User       Host(s)              Idle       Location
+ 578 vty 0                idle                 00:05:09 10.0.0.9
+*580 vty 2                idle                 00:00:00 10.0.0.9
+
+  Interface    User               Mode         Idle     Peer Address
 ```
