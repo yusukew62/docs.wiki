@@ -709,6 +709,8 @@ Prot               Local Address             Foreign Address                  Se
 
 ## 9.ネットワークデバイス管理
 
+### 9-1.CDP
+
 CDPの有効化
 ```
 RT1(config)#cdp run
@@ -807,4 +809,121 @@ CDP counters :
         No memory: 0, Invalid packet: 0, 
         CDP version 1 advertisements output: 0, Input: 0
         CDP version 2 advertisements output: 86, Input: 56
+```
+
+### 9-2.LLDP
+
+LLDPの有効化
+```
+RT1(config)#lldp run
+```
+LLDPのグローバルな情報の確認
+```
+RT1#show lldp 
+
+Global LLDP Information:
+    Status: ACTIVE
+    LLDP advertisements are sent every 30 seconds
+    LLDP hold time advertised is 120 seconds
+    LLDP interface reinitialisation delay is 2 seconds
+```
+LLDPネイバー情報の表示
+```
+RT1#show lldp neighbors 
+Capability codes:
+    (R) Router, (B) Bridge, (T) Telephone, (C) DOCSIS Cable Device
+    (W) WLAN Access Point, (P) Repeater, (S) Station, (O) Other
+
+Device ID           Local Intf     Hold-time  Capability      Port ID
+RT2.virl.info       Gi0/2          120        R               Gi0/1
+RT2.virl.info       Gi0/0          120        R               Gi0/0
+
+Total entries displayed: 2
+```
+LLDPで取得した詳細情報の確認
+```
+RT1#show lldp neighbors detail 
+------------------------------------------------
+Local Intf: Gi0/2
+Chassis id: 5e00.0003.0000
+Port id: Gi0/1
+Port Description: to iosv-1
+System Name: RT2.virl.info
+
+System Description: 
+Cisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.6(3)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2017 by Cisco Systems, Inc.
+Compiled Wed 29-Mar-17 14:05 by prod_rel_team
+
+Time remaining: 95 seconds
+System Capabilities: B,R
+Enabled Capabilities: R
+Management Addresses:
+    IP: 10.0.0.10
+Auto Negotiation - not supported
+Physical media capabilities - not advertised
+Media Attachment Unit type - not advertised
+Vlan ID: - not advertised
+          
+------------------------------------------------
+Local Intf: Gi0/0
+Chassis id: 5e00.0003.0000
+Port id: Gi0/0
+Port Description: OOB Management
+System Name: RT2.virl.info
+
+System Description: 
+Cisco IOS Software, IOSv Software (VIOS-ADVENTERPRISEK9-M), Version 15.6(3)M2, RELEASE SOFTWARE (fc2)
+Technical Support: http://www.cisco.com/techsupport
+Copyright (c) 1986-2017 by Cisco Systems, Inc.
+Compiled Wed 29-Mar-17 14:05 by prod_rel_team
+
+Time remaining: 95 seconds
+System Capabilities: B,R
+Enabled Capabilities: R
+Management Addresses:
+    IP: 10.255.0.55
+Auto Negotiation - not supported
+Physical media capabilities - not advertised
+Media Attachment Unit type - not advertised
+Vlan ID: - not advertised
+          
+
+Total entries displayed: 2
+```
+LLDPのインタフェース情報の表示
+```
+RT1#show lldp interface 
+
+GigabitEthernet0/0:
+    Tx: enabled
+    Rx: enabled
+    Tx state: IDLE
+    Rx state: WAIT FOR FRAME
+
+GigabitEthernet0/1:
+    Tx: enabled
+    Rx: enabled
+    Tx state: IDLE
+    Rx state: WAIT FOR FRAME
+
+GigabitEthernet0/2:
+    Tx: enabled
+    Rx: enabled
+    Tx state: IDLE
+    Rx state: WAIT FOR FRAME
+```
+LLDPのトラフィック情報の表示
+```
+RT1#show lldp traffic 
+
+LLDP traffic statistics:
+    Total frames out: 30
+    Total entries aged: 0
+    Total frames in: 20
+    Total frames received in error: 0
+    Total frames discarded: 0
+    Total TLVs discarded: 0
+    Total TLVs unrecognized: 0
 ```
