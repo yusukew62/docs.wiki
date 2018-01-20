@@ -1077,4 +1077,5 @@ RT1#resume 2
 [Resuming connection 2 to RT2 ... ]
 
 [Connection to RT2 closed by foreign host]
+RT1#
 ```
