@@ -927,3 +927,67 @@ LLDP traffic statistics:
     Total TLVs discarded: 0
     Total TLVs unrecognized: 0
 ```
+
+### 9-3.名前解決
+
+名前とIPアドレスのマッピング
+```
+RT1(config)#ip host RT2 10.0.0.13
+```
+hostsの表示
+```
+RT1#show hosts
+Default domain is virl.info
+Name/address lookup uses static mappings
+
+Codes: UN - unknown, EX - expired, OK - OK, ?? - revalidate
+       temp - temporary, perm - permanent
+       NA - Not Applicable None - Not defined
+
+Host                      Port  Flags      Age Type   Address(es)
+RT2                       None  (perm, OK)  0   IP    10.0.0.13
+```
+接続状況の確認
+```
+RT2#show users
+    Line       User       Host(s)              Idle       Location
+   0 con 0                idle                 00:06:45   
+*578 vty 0                idle                 00:00:00 10.0.0.9
+
+  Interface    User               Mode         Idle     Peer Address
+```
+telnetセッションの中断
+```
+RT2(config)# （Ctl+Shift+6キーを同時押下後、xキーを押下）
+RT1#
+```
+直前のtelnetセッションの再開
+```
+RT1#resume
+[Resuming connection 1 to RT2 ... ]
+
+RT2(config)#
+```
+特定のtelnetセッションの再開  
+RT1からRT2のセッション３へ接続後、セッション中断を行い直前セッションがセッション３であることを確認
+```
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     2 RT2
+   2 RT2                 10.0.0.13              0     1 
+   3 RT2                 10.0.0.13              0     1 
+   4 RT2                 10.0.0.13              0     0 
+*  5 RT2                 10.0.0.13              0     0 
+
+RT1#resume 3
+[Resuming connection 3 to RT2 ... ]
+
+RT2(config-if)#
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     3 RT2
+   2 RT2                 10.0.0.13              0     2 
+*  3 RT2                 10.0.0.13              0     0 
+   4 RT2                 10.0.0.13              0     1 
+   5 RT2                 10.0.0.13              0     1 
+```
