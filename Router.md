@@ -1064,3 +1064,17 @@ RT2#show users
 
   Interface    User               Mode         Idle     Peer Address
 ```
+サーバ側からセッション切断した場合、クライアント側にはセッションは残っているようにみえる  
+セッションを再開しようとするとエラーが表示される
+```
+RT1#show sessions
+Conn Host                Address             Byte  Idle Conn Name
+   1 RT2                 10.0.0.13              0     7 RT2
+   2 RT2                 10.0.0.13              6     6 
+*  3 RT2                 10.0.0.13              0     0 
+
+RT1#resume 2
+[Resuming connection 2 to RT2 ... ]
+
+[Connection to RT2 closed by foreign host]
+```
