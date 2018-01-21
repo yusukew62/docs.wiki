@@ -1350,3 +1350,26 @@ RT1#show clock detail
 *13:18:34.101 UTC Sun Jan 21 2018
 Time source is NTP
 ```
+
+## 11.IPv6
+
+RT1からRT2へのicmpv6による疎通確認
+```
+RT1#ping ipv6 2001:DB8:A:0:1:1:0:B        
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 2001:DB8:A:0:1:1:0:B, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 1/3/11 ms
+```
+RT2側でicmpv6のデバッグモードをOnにした状態での確認
+```
+RT2#debug ipv6 icmp 
+  ICMPv6 Packet debugging is on
+RT2#
+*Jan 21 16:08:53.828: ICMPv6: Received echo request, Src=2001:DB8:A:0:1:1:0:A, Dst=2001:DB8:A:0:1:1:0:B
+*Jan 21 16:08:53.829: ICMPv6: Sent echo reply, Src=2001:DB8:A:0:1:1:0:B, Dst=2001:DB8:A:0:1:1:0:A
+```
+I/Fへipv6アドレスの設定
+```
+RT2(config-if)#ipv6 address 2001:DB8:A:0:1:1:0:B/126
+```
