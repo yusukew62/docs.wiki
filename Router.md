@@ -1114,3 +1114,50 @@ syslogサーバへ転送するシビリティレベルを設定（ここでは2:
 ```
 RT1(config)#logging trap 2
 ```
+ロギングバッファサイズを4096-2147483647の範囲から選択（ここでは4096）
+```
+RT1(config)#logging buffered 4096
+```
+ロギングバッファのシビリティを0-6の範囲で選択（ここでは6:information）
+```
+RT1(config)#logging buffered 6
+```
+ロギングバッファを表示
+```
+RT1#show logging 
+Syslog logging: enabled (0 messages dropped, 3 messages rate-limited, 0 flushes, 0 overruns, xml disabled, filtering disabled)
+
+No Active Message Discriminator.
+
+
+
+No Inactive Message Discriminator.
+
+
+    Console logging: level debugging, 59 messages logged, xml disabled,
+                     filtering disabled
+    Monitor logging: level debugging, 0 messages logged, xml disabled,
+                     filtering disabled
+    Buffer logging:  level debugging, 2 messages logged, xml disabled,
+                    filtering disabled
+    Exception Logging: size (8192 bytes)
+    Count and timestamp logging messages: disabled
+    Persistent logging: disabled
+
+No active filter modules.
+
+    Trap logging: level debugging, 68 message lines logged
+        Logging to 10.0.0.6  (udp port 514, audit disabled,
+              link up),
+              25 message lines logged, 
+              0 message lines rate-limited, 
+              0 message lines dropped-by-MD, 
+              xml disabled, sequence number disabled
+              filtering disabled
+        Logging Source-Interface:       VRF Name:
+
+Log Buffer (4096 bytes):
+
+*Jan 21 00:11:46.177: %SYS-5-LOG_CONFIG_CHANGE: Buffer logging: level debugging, xml disabled, filtering disabled, size (4096)
+*Jan 21 00:11:51.504: %SYS-5-CONFIG_I: Configured from console by console
+```
