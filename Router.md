@@ -1275,3 +1275,20 @@ vios-adventerprisek9-m
 フィーチャセット：adventerprisek9
 イメージの実行場所/ファイルの暗号：m(RAM)
 ```
+
+### 10-4.IOSイメージのバックアップ
+
+IOSイメージの確認
+```
+RT1#show flash:  
+（割愛）
+267  147988420 Mar 29 2017 09:00:00 +09:00 vios-adventerprisek9-m
+（割愛）
+```
+tftpサーバへのIOSイメージのバックアップ
+```
+RT1#copy flash: tftp:
+Source filename [boot]? vios-adventerprisek9-m 
+Address or name of remote host []? 10.0.0.6
+Destination filename [vios-adventerprisek9-m]? 
+```
