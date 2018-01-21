@@ -1292,3 +1292,61 @@ Source filename [boot]? vios-adventerprisek9-m
 Address or name of remote host []? 10.0.0.6
 Destination filename [vios-adventerprisek9-m]? 
 ```
+
+### 10-5.ntpによる時刻同期
+
+下記ではRT1をntpクライアント、RT2をntpサーバとして設定している  
+RT2をntpサーバとして設定  
+```
+RT2(config)#ntp master 3
+```
+RT2のntpのアソシエーション（ntpを実行しているマシン間の通信）を確認
+```
+RT2#show ntp associations 
+
+  address         ref clock       st   when   poll reach  delay  offset   disp
+*~127.127.1.1     .LOCL.           2     10     16     1  0.000   0.000 7937.5
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+```
+RT2のntpのステータス確認
+```
+RT2#show ntp status
+Clock is unsynchronized, stratum 3, reference is 127.127.1.1    
+nominal freq is 1000.0003 Hz, actual freq is 1000.0003 Hz, precision is 2**15
+ntp uptime is 6700 (1/100 of seconds), resolution is 1000
+reference time is DE0F0DAB.03EEDC7D (22:01:31.015 JST Sun Jan 21 2018)
+clock offset is 0.0000 msec, root delay is 0.00 msec
+root dispersion is 437.80 msec, peer dispersion is 437.72 msec
+loopfilter state is 'FREQ' (Drift being measured), drift is 0.000000000 s/s
+system poll interval is 16, last update was 3 sec ago.
+```
+RT1をntpクライアントとして設定
+```
+RT1(config)#ntp server 10.0.0.10 
+```
+RT1のntpアソシエーションを確認
+```
+RT1#show ntp associations 
+
+  address         ref clock       st   when   poll reach  delay  offset   disp
+*~10.0.0.10       127.127.1.1      3     17     64     1  3.986 -63.490 187.61
+ * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured
+```
+RT1のntpステータスを確認
+```
+RT1#show ntp status 
+Clock is unsynchronized, stratum 4, reference is 10.0.0.10      
+nominal freq is 1000.0003 Hz, actual freq is 1000.0003 Hz, precision is 2**14
+ntp uptime is 88300 (1/100 of seconds), resolution is 1000
+reference time is DE0F1166.A4A27772 (13:17:26.643 UTC Sun Jan 21 2018)
+clock offset is -89.8436 msec, root delay is 4.12 msec
+root dispersion is 203.63 msec, peer dispersion is 63.03 msec
+loopfilter state is 'FREQ' (Drift being measured), drift is 0.000000000 s/s
+system poll interval is 64, last update was 8 sec ago.
+```
+RT1のソフトウェアクロックを確認
+```
+RT1#show clock detail
+*13:18:34.101 UTC Sun Jan 21 2018
+Time source is NTP
+```
