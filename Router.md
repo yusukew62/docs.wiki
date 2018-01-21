@@ -1232,3 +1232,46 @@ NVRAM内にstartup-configがある場合は、RAMへrunning-configとしてロ�
 NVRAM内にstartup-configがない場合は、セットアップモードを起動  
 5.IOSの実行  
 running-configを使用してIOSを実行
+
+### 10-2.Ciscoイメージの管理　
+
+コンフィグレーションレジスタの確認
+```
+RT1#show version
+（割愛）
+
+Configuration register is 0x0
+```
+Cisco IOSファイルシステム（IFS）のファイルシステムの表示
+```
+RT1#show file systems 
+File Systems:
+
+       Size(b)       Free(b)      Type  Flags  Prefixes
+*   2142715904    1989595136      disk     rw   flash0: flash:#
+             -             -      disk     rw   flash1:
+             -             -      disk     rw   flash2:
+      10192896      10192384      disk     rw   flash3:#
+             -             -    opaque     rw   archive:
+             -             -    opaque     rw   system:
+        262144        254872     nvram     rw   nvram:
+（割愛）
+```
+
+### 10-3.IOSの命名規則
+
+IOSのバージョン表記
+```
+Version 15.6(3)M2
+バージョン番号:15.6
+フィーチャリリース番号：(3)
+トレイン：M（M:拡張メンテナンスリリース、Tは標準メンテナンスリリース）
+リビルト番号：2（機能追加なしでBugfixを行った回数）
+```
+IOSイメージの命名規則
+```
+vios-adventerprisek9-m
+プラットフォーム：vios
+フィーチャセット：adventerprisek9
+イメージの実行場所/ファイルの暗号：m(RAM)
+```
