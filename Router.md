@@ -1161,3 +1161,32 @@ Log Buffer (4096 bytes):
 *Jan 21 00:11:46.177: %SYS-5-LOG_CONFIG_CHANGE: Buffer logging: level debugging, xml disabled, filtering disabled, size (4096)
 *Jan 21 00:11:51.504: %SYS-5-CONFIG_I: Configured from console by console
 ```
+CPU使用率確認
+```
+RT1#show processes 
+CPU utilization for five seconds: 2%/0%; one minute: 3%; five minutes: 2%
+ PID QTy       PC Runtime (ms)    Invoked   uSecs    Stacks TTY Process
+   1 Cwe  409D80B            1         11      9011044/12000  0 Chunk Manager   
+   2 Csp   27415D           21       2074      10 5300/6000   0 Load Meter      
+   3 Mwe  2FD64F7         2248      10196     220 8812/12000  0 OSPF-1 Router   
+   4 Mwe  3E1EEBE            0          1       011500/12000  0 RO Notify Timers
+   5 Lst  3DD5261         1115       1392     80110668/12000  0 Check heaps     
+   6 Cwe  3DCE00D          455        347    131110796/12000  0 Pool Manager    
+   7 Mwe  3DCDEE6            0          1       011484/12000  0 DiscardQ Backgro
+   8 Mst  1116ED7            1          2     50011180/12000  0 Timers          
+   9 Mwe  1181CEF           21        158     132 5516/6000   0 WATCH_AFS       
+  10 Mwe   19FD25            1          1    100031404/32000  0 Crash writer  
+（割愛）  
+```
+システムクロックの表示  
+先頭に"*"が付いている場合は時刻が正確ではない
+```
+RT1#show clock
+*01:06:42.576 UTC Sun Jan 21 2018
+```
+手動でシステムクロックを設定
+```
+RT1#clock set 10:11:00 21 Jan 2018
+RT1#show clock
+10:11:04.494 UTC Sun Jan 21 2018
+```
