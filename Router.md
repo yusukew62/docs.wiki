@@ -1207,3 +1207,12 @@ RT1#show clock detail
 10:20:03.766 JST Sun Jan 21 2018
 Time source is user configuration
 ```
+ハードウェアクロックの確認
+```
+RT1#show calendar 
+10:24:33 JST Sun Jan 21 2018
+```
+ソフトウェアクロックをハードウェアクロックに同期
+```
+RT1#clock update-calendar 
+```
