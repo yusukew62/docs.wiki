@@ -1183,10 +1183,27 @@ CPU utilization for five seconds: 2%/0%; one minute: 3%; five minutes: 2%
 ```
 RT1#show clock
 *01:06:42.576 UTC Sun Jan 21 2018
+Time source is hardware calendar
 ```
 手動でシステムクロックを設定
 ```
 RT1#clock set 10:11:00 21 Jan 2018
-RT1#show clock
-10:11:04.494 UTC Sun Jan 21 2018
+```
+手動設定されたことがわかる
+```
+RT1#show clock detail
+10:12:55.267 UTC Sun Jan 21 2018
+Time source is user configuration
+```
+タイムゾーンをUTCからJST（UTC+9）に修正する  
+先にタイムゾーンを設定した後に時刻を設定する
+```
+RT1(config)#clock timezone JST 9
+RT1#clock set 10:20:00 21 Jan 2018
+```
+UTCからJFTに変更したことがわかる
+```
+RT1#show clock detail             
+10:20:03.766 JST Sun Jan 21 2018
+Time source is user configuration
 ```
