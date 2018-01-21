@@ -1216,3 +1216,19 @@ RT1#show calendar
 ```
 RT1#clock update-calendar 
 ```
+
+## 10.ルータの管理
+
+### 10-1.ルータの起動シーケンス
+
+1.POSTの実行  
+ルータのすべてのコンポーネント（CPU、I/F、メモリ）の機能確認  
+2.ブートストラップコードのロードと実行  
+NVRAM内のコンフィグレーションレジスタのチェック  
+3.IOSのロード  
+IOSをRAMへロード  
+4.コンフィグレーションファイルの検出  
+NVRAM内にstartup-configがある場合は、RAMへrunning-configとしてロード  
+NVRAM内にstartup-configがない場合は、セットアップモードを起動  
+5.IOSの実行  
+running-configを使用してIOSを実行
