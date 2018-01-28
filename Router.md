@@ -1370,6 +1370,7 @@ GigabitEthernet0/2     [up/up]
     2001:DB8:A:0:1:1:0:A
 ```
 
+インターフェイスIDをeui-64で自動生成
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0::/126 eui-64
