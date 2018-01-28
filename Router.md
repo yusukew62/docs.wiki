@@ -1389,6 +1389,21 @@ RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address FE80::F816:3EFF:FE8B:C0F7 link-local
 ```
 
+### 11-2.IPv6アドレスの自動設定
+
+RT1にRA（ルータ広告）の設定
+```
+RT1(config)#ipv6 unicast-routing 
+```
+
+RT2のgi0/1はRAを受信してIPv6の自動設定をするよう設定
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ipv6 address autoconfig
+```
+
+### 11-3.IPv6アドレス設定の動作確認
+
 RT1からRT2へのicmpv6による疎通確認
 ```
 RT1#ping ipv6 2001:DB8:A:0:1:1:0:B        
@@ -1407,21 +1422,9 @@ RT2#
 *Jan 21 16:08:53.829: ICMPv6: Sent echo reply, Src=2001:DB8:A:0:1:1:0:B, Dst=2001:DB8:A:0:1:1:0:A
 ```
 
-### 11-2.IPv6アドレスの自動設定
+### 11-4.RIPngの設定
 
-RT1にRA（ルータ広告）の設定
-```
-RT1(config)#ipv6 unicast-routing 
-```
-
-RT2のgi0/1はRAを受信してIPv6の自動設定をするよう設定
-```
-RT2(config)#int gi 0/1
-RT2(config-if)#ipv6 address autoconfig
-```
-
-### 11-3.RIPngの設定
-
+RT1にRIPngの設定（RT2も同様に設定する）
 ```
 RT1(config)#ipv6 router rip RIPng
 RT1(config-rtr)#int gi 0/1
@@ -1430,6 +1433,7 @@ RT1(config-if)#int gi 0/2
 RT1(config-if)#ipv6 rip RIPng enable
 ```
 
+IPv6のRIPngの確認
 ```
 RT1#show ipv6 rip
 RIP process "RIPng", port 521, multicast-group FF02::9, pid 48
@@ -1446,11 +1450,32 @@ RIP process "RIPng", port 521, multicast-group FF02::9, pid 48
   Redistribution:
     None
 ```
+
+IPv6ルーティングの確認
+```
+RT1#show ipv6 route rip
+IPv6 Routing Table - default - 7 entries
+Codes: C - Connected, L - Local, S - Static, U - Per-user Static route
+       B - BGP, HA - Home Agent, MR - Mobile Router, R - RIP
+       H - NHRP, I1 - ISIS L1, I2 - ISIS L2, IA - ISIS interarea
+       IS - ISIS summary, D - EIGRP, EX - EIGRP external, NM - NEMO
+       ND - ND Default, NDp - ND Prefix, DCE - Destination, NDr - Redirect
+       RL - RPL, O - OSPF Intra, OI - OSPF Inter, OE1 - OSPF ext 1
+       OE2 - OSPF ext 2, ON1 - OSPF NSSA ext 1, ON2 - OSPF NSSA ext 2
+       la - LISP alt, lr - LISP site-registrations, ld - LISP dyn-eid
+       lA - LISP away, a - Application
+R   2001:DB8:A:0:1:1:0:C/126 [120/2]
+     via FE80::F816:3EFF:FE5B:AD6D, GigabitEthernet0/2
+```
+
+IPv6のネクストホップの確認
 ```
 RT1#show ipv6 rip next-hops 
  RIP process "RIPng", Next Hops
   FE80::F816:3EFF:FE5B:AD6D/GigabitEthernet0/2 [2 paths]
+```
 
+RIPngの経路情報の確認
 ```
 RT1#show ipv6 rip database 
 RIP process "RIPng", local RIB
