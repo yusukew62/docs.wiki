@@ -1353,6 +1353,8 @@ Time source is NTP
 
 ## 11.IPv6
 
+### 11-1.IPv6アドレス手動設定
+
 IPv6のIFの無効
 ```
 RT1(config)#int gi 0/2
@@ -1405,12 +1407,55 @@ RT2#
 *Jan 21 16:08:53.829: ICMPv6: Sent echo reply, Src=2001:DB8:A:0:1:1:0:B, Dst=2001:DB8:A:0:1:1:0:A
 ```
 
+### 11-2.IPv6アドレスの自動設定
+
 RT1にRA（ルータ広告）の設定
 ```
 RT1(config)#ipv6 unicast-routing 
 ```
+
 RT2のgi0/1はRAを受信してIPv6の自動設定をするよう設定
 ```
 RT2(config)#int gi 0/1
 RT2(config-if)#ipv6 address autoconfig
+```
+
+### 11-3.RIPngの設定
+
+```
+RT1(config)#ipv6 router rip RIPng
+RT1(config-rtr)#int gi 0/1
+RT1(config-if)#ipv6 rip RIPng enable
+RT1(config-if)#int gi 0/2
+RT1(config-if)#ipv6 rip RIPng enable
+```
+
+```
+RT1#show ipv6 rip
+RIP process "RIPng", port 521, multicast-group FF02::9, pid 48
+     Administrative distance is 120. Maximum paths is 16
+     Updates every 30 seconds, expire after 180
+     Holddown lasts 0 seconds, garbage collect after 120
+     Split horizon is on; poison reverse is off
+     Default routes are not generated
+     Periodic updates 8, trigger updates 3
+     Full Advertisement 0, Delayed Events 0
+  Interfaces:
+    GigabitEthernet0/2
+    GigabitEthernet0/1
+  Redistribution:
+    None
+```
+```
+RT1#show ipv6 rip next-hops 
+ RIP process "RIPng", Next Hops
+  FE80::F816:3EFF:FE5B:AD6D/GigabitEthernet0/2 [2 paths]
+
+```
+RT1#show ipv6 rip database 
+RIP process "RIPng", local RIB
+ 2001:DB8:A:0:1:1:0:8/126, metric 2
+     GigabitEthernet0/2/FE80::F816:3EFF:FE5B:AD6D, expires in 176 secs
+ 2001:DB8:A:0:1:1:0:C/126, metric 2, installed
+     GigabitEthernet0/2/FE80::F816:3EFF:FE5B:AD6D, expires in 176 secs
 ```
