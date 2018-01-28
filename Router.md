@@ -1359,7 +1359,7 @@ RT1(config)#int gi 0/2
 RT1(config-if)#no ipv6 address 2001:DB8:A:0:1:1:0:A/126
 ```
 
-IPv6のIFの静的設定
+IPv6アドレスの手動設定（インターフェイスIDは手動設定）
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0:A/126
@@ -1370,7 +1370,7 @@ GigabitEthernet0/2     [up/up]
     2001:DB8:A:0:1:1:0:A
 ```
 
-インターフェイスIDをeui-64で自動生成
+IPv6アドレスの手動設定（インターフェイスIDはeui-64で自動生成）
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0::/126 eui-64
@@ -1404,7 +1404,13 @@ RT2#
 *Jan 21 16:08:53.828: ICMPv6: Received echo request, Src=2001:DB8:A:0:1:1:0:A, Dst=2001:DB8:A:0:1:1:0:B
 *Jan 21 16:08:53.829: ICMPv6: Sent echo reply, Src=2001:DB8:A:0:1:1:0:B, Dst=2001:DB8:A:0:1:1:0:A
 ```
-I/Fへipv6アドレスの設定
+
+RT1にRA（ルータ広告）の設定
 ```
-RT2(config-if)#ipv6 address 2001:DB8:A:0:1:1:0:B/126
+RT1(config)#ipv6 unicast-routing 
+```
+RT2のgi0/1はRAを受信してIPv6の自動設定をするよう設定
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ipv6 address autoconfig
 ```
