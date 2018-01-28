@@ -1353,6 +1353,39 @@ Time source is NTP
 
 ## 11.IPv6
 
+IPv6のIFの無効
+```
+RT1(config)#int gi 0/2
+RT1(config-if)#no ipv6 address 2001:DB8:A:0:1:1:0:A/126
+```
+
+IPv6のIFの静的設定
+```
+RT1(config)#int gi 0/2
+RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0:A/126
+RT1(config-if)#^Z
+RT1#show ipv6 int bri gi 0/2
+GigabitEthernet0/2     [up/up]
+    FE80::F816:3EFF:FE8B:C0F7
+    2001:DB8:A:0:1:1:0:A
+```
+
+```
+RT1(config)#int gi 0/2
+RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0::/126 eui-64
+RT1(config-if)#^Z
+RT1#show ipv6 int bri gi 0/2
+GigabitEthernet0/2     [up/up]
+    FE80::F816:3EFF:FE8B:C0F7
+    2001:DB8:A:0:1:1:0:3
+```
+
+リンクローカルアドレスの設定
+```
+RT1(config)#int gi 0/2
+RT1(config-if)#ipv6 address FE80::F816:3EFF:FE8B:C0F7 link-local
+```
+
 RT1からRT2へのicmpv6による疎通確認
 ```
 RT1#ping ipv6 2001:DB8:A:0:1:1:0:B        
@@ -1361,6 +1394,7 @@ Sending 5, 100-byte ICMP Echos to 2001:DB8:A:0:1:1:0:B, timeout is 2 seconds:
 !!!!!
 Success rate is 100 percent (5/5), round-trip min/avg/max = 1/3/11 ms
 ```
+
 RT2側でicmpv6のデバッグモードをOnにした状態での確認
 ```
 RT2#debug ipv6 icmp 
