@@ -25,7 +25,6 @@ SW1(config)#ip default-gateway 192.168.1.1
 ```
 二重モードと速度の設定  
 ```
-SW1(config)#interface fastEthernet 0/1
 SW1(config-if)#speed auto
 SW1(config-if)#duplex auto
 ```
@@ -242,7 +241,6 @@ Total Mac Addresses for this criterion: 5
 
 ```text
 SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
-SW1(config)#exit
 ```
 
 削除されたことを確認
@@ -272,7 +270,6 @@ SW1(config)#int gi 0/1
 SW1(config-if)#switchport port-security maximum 1
 SW1(config)#switchport port-security mac-address fa:16:3e:54:56:00
 SW1(config-if)#switchport port-security
-SW1(config-if)#^Z
 ```
 Gi0/1のセキュアMACの最大登録数が1であることを確認、超過時のアクションでデフォルトのShutdown
 ```
@@ -334,7 +331,6 @@ err-disabledからの復旧
 SW1(config)#int gi 0/1
 SW1(config-if)#shutdown
 SW1(config-if)#no shutdown
-SW1(config-if)#^Z
 SW1#show int status
 
 Port      Name               Status       Vlan       Duplex  Speed Type 
@@ -350,14 +346,12 @@ Gi0/1をセキュアポートに設定
 ```
 SW1(config)#int gi 0/1
 SW1(config-if)#switchport port-security 
-SW1(config-if)#exit
 ```
 Gi0/2をセキュアポートに設定し、Gi0/1と接続しているホストのMACアドレスをスタティック登録
 ```
 SW1(config)#int gi 0/2
 SW1(config-if)#switchport port-security maximum 10
 SW1(config-if)#switchport port-security mac-address fa:16:3e:54:56:69
-SW1(config-if)#exit
 ```
 各インタフェースが有効なことを確認
 ```
