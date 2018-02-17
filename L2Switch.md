@@ -397,3 +397,55 @@ Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 * [Catalyst Switch - Password Recovery](http://www.infraexpert.com/study/ciscoios13.html)
 * [Catalyst 2940 Image File](https://doc.lagout.org/network/Cisco/IOS%20Collection/CAT2940/)
 * [Loading an IOS on a switch via Xmodem](https://supportforums.cisco.com/blog/151336/loading-ios-switch-xmodem)
+
+## 7.STP
+
+STPの設定確認
+
+```
+SW1#show run | inc spanning
+spanning-tree mode pvst
+spanning-tree extend system-id
+```
+
+SW1-SW2-SW3-SW1のループ構成を作成しSTPのFWDとBLKを確認する
+
+SW1はFWDのみ
+```
+SW1#show spanning-tree vlan 1 | inc Gi
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+```
+SW2はFWDのみ
+```
+SW2#show spanning-tree vlan 1 | inc Gi
+Gi0/1               Root FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p
+```
+SW3はBLKを含む
+```
+SW3#show spanning-tree vlan 1 | inc Gi
+Gi0/1               Altn BLK 4         128.2    P2p 
+Gi0/2               Root FWD 4         128.3    P2p
+```
+STPの詳細を確認
+```
+SW1#show spanning-tree vlan 1         
+
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     5e00.0000.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     5e00.0000.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+```
