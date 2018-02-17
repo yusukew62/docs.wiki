@@ -403,7 +403,7 @@ Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 STPの設定確認
 
 ```
-SW1#show run | inc spanning
+SW1#show run | inc span
 spanning-tree mode pvst
 spanning-tree extend system-id
 ```
@@ -412,25 +412,36 @@ SW1-SW2-SW3-SW1のループ構成を作成しSTPのFWDとBLKを確認する
 
 SW1はFWDのみ
 ```
-SW1#show spanning-tree vlan 1 | inc Gi
+SW1#show span vlan 1 | inc Gi
 Gi0/1               Desg FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p 
 ```
 SW2はFWDのみ
 ```
-SW2#show spanning-tree vlan 1 | inc Gi
+SW2#show span vlan 1 | inc Gi
 Gi0/1               Root FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p
 ```
 SW3はBLKを含む
 ```
-SW3#show spanning-tree vlan 1 | inc Gi
+SW3#show span vlan 1 | inc Gi
 Gi0/1               Altn BLK 4         128.2    P2p 
 Gi0/2               Root FWD 4         128.3    P2p
 ```
+ルートブリッジの情報確認
+```
+SW1#show span root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5e00.0000.0000         0    2   20  15                  
+VLAN0010         32778 5e00.0000.0000         0    2   20  15                  
+VLAN0020         32788 5e00.0000.0000         0    2   20  15    
+```
 STPの詳細を確認
 ```
-SW1#show spanning-tree vlan 1         
+SW1#show span vlan 1         
 
 VLAN0001
   Spanning tree enabled protocol ieee
