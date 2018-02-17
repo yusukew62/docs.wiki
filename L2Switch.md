@@ -15,7 +15,7 @@ Switch(config)#hostname SW1
 ```
 管理用IPアドレス
 ```
-SW1(config)#interface vlan 1
+SW1(config)#int vlan 1
 SW1(config-if)#ip address 192.168.1.80 255.255.255.0
 SW1(config-if)#no shutdown
 ```
@@ -56,7 +56,7 @@ SW1(config-vlan)#name Dev
 ```
 アクセスポートの設定（オプション）
 ```
-SW1(config)#interface fastEthernet 0/1
+SW1(config)#int fa 0/1
 SW1(config-if)#switchport mode access
 ```
 スイッチポートにVLANを割り当てる（VLANメンバーシップ）
@@ -68,7 +68,7 @@ SW1(config-if)#switchport access vlan 10
 
 トランクポートの設定
 ```
-SW1(config)#interface fastEthernet 0/2
+SW1(config)#int fa 0/2
 SW1(config-if)#switchport mode trunk
 ```
 DTPの無効化（オプション）
@@ -81,7 +81,7 @@ SW1(config-if)#switchport trunk native vlan 99
 ```
 トランクポートの設定確認
 ```
-SW1#show interfaces trunk
+SW1#show int trunk
 ```
 
 ## 3.ACL
@@ -103,7 +103,7 @@ RT1(config)#access-list 1 permit any
 ### 3-1-2.インタフェースへのACL適用
 
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip access-group 1 out
 ```
 
@@ -137,7 +137,7 @@ RT1(config)#access-list 100 deny icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
 ### 3-2-2.インタフェースへのACL適用
 
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip access-group 100 out
 ```
 
@@ -166,7 +166,7 @@ RT1(config-std-nacl)#permit 0.0.0.0 255.255.255.255
 ### 3-3-2.インタフェースへのACL適用
 
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip access-group Private-Block out
 ```
 
@@ -194,7 +194,7 @@ RT1(config-ext-nacl)#permit icmp 172.16.20.1 0.0.0.0 host 172.16.10.1
 ### 3-4-2.インタフェースへのACL適用
 
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip access-group INSIDE-Block out
 ```
 
@@ -214,10 +214,7 @@ RT1(config-subif)#ip access-group INSIDE-Block out
 MACアドレスはダミーで登録時間(YYYY.mmdd.HHMM)とした
 
 ```text
-SW1#configure terminal 
-Enter configuration commands, one per line.  End with CNTL/Z.
-SW1(config)#mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
-SW1(config)#exit
+SW1(config)#mac-address-table static 2017.0320.1750 vlan 2 int fa 0/3
 ```
 
 スタティックMACアドレスが登録されたことを確認
@@ -240,7 +237,7 @@ Total Mac Addresses for this criterion: 5
 スタティックMACアドレスの削除
 
 ```text
-SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 interface fastEthernet 0/3
+SW1(config)#no mac-address-table static 2017.0320.1750 vlan 2 int fa 0/3
 ```
 
 削除されたことを確認
@@ -259,9 +256,9 @@ Vlan    Mac Address       Type        Ports
 Total Mac Addresses for this criterion: 4
 ```
 
-## 6.セキュリティ
+## 5.セキュリティ
 
-### 6-1.違反フレームの受信
+### 5-1.違反フレームの受信
 
 最大数のセキュアMACアドレスを超過したフレームを違反フレームとする  
 下記では最大数を1に設定し、ダミーMACアドレスをスタティック登録、ping
@@ -339,7 +336,7 @@ Gi0/1     to unmanagedswitch connected    2          a-full   auto RJ45
 Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 ```
 
-### 6-2.セキュアMACアドレスを別のポートで使用
+### 5-2.セキュアMACアドレスを別のポートで使用
 
 あるセキュアポートで登録されているセキュアMACアドレスが、同じVLANのセキュアポートで送信元MACアドレスのフレームとして受信するとセキュリティ違反  
 Gi0/1をセキュアポートに設定
@@ -392,7 +389,7 @@ Gi0/1     to unmanagedswitch err-disabled 2            auto   auto RJ45
 Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 ```
 
-## 7.復旧
+## 6.復旧
 
 ### イメージ破損からの復旧方法
 
