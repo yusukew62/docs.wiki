@@ -6,7 +6,6 @@
 
 ホスト名変更
 ```
-Router#conf t
 Router(config)#hostname RT1
 ```
 割り込みメッセージのコマンド再表示
@@ -68,7 +67,6 @@ RT1(config-line)#transport input telnet
 ```
 ユーザアカウントを作成
 ```
-RT1#conf t
 RT1(config)#username permit password permit
 ```
 ローカル認証の有効化
@@ -83,7 +81,6 @@ RT1(config-line)#login local
 
 ホスト名の設定、ユーザアカウントの設定、ドメインの設定
 ```
-iosv-1#conf t
 iosv-1(config)#hostname RT1
 RT1(config)#username permit password permit
 RT1(config)#ip domain-name yusukew62.net
@@ -211,7 +208,7 @@ RT1(config-if)#no shutdown
 
 Fa1をDHCPクライアントとしてIPアドレス取得
 ```text
-RT1(config)#interface fastEthernet 1
+RT1(config)#int fa 1
 RT1(config-if)#ip address dhcp
 RT1(config-if)#no shutdown
 ```
@@ -263,13 +260,13 @@ RT1#show ip dhcp conflict
 
 Fa0.10をOutsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
 Fa0.20をInsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.20
+RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
@@ -291,13 +288,13 @@ icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 
 Fa0.10をOutsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
 Fa0.20をInsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.20
+RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
@@ -324,13 +321,13 @@ udp 172.16.10.4:53     172.16.10.254:53   172.16.10.1:63636  172.16.10.1:63636
 
 Fa0.10をOutsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
 Fa0.20をInsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.20
+RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
@@ -354,13 +351,13 @@ udp 172.16.20.4:3      172.16.10.254:53   172.16.10.1:62835  172.16.10.1:62835
 
 Fa0.10をOutsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
 Fa0.20をInsideとして設定
 ```text
-RT1(config)#interface fastEthernet 0.20
+RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
@@ -368,7 +365,7 @@ RT1(config-subif)#ip nat inside
 PATの定義  
 ```text
 RT1(config)#access-list 1 permit 172.16.20.0 0.0.0.255
-RT1(config)#ip nat inside source list 1 interface fastEthernet 0.10 overload
+RT1(config)#ip nat inside source list 1 int fa 0.10 overload
 ```
 
 PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
@@ -391,34 +388,34 @@ icmp 172.16.10.254:1   172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 
 管理VLAN用サブインタフェースの作成
 ```text
-RT1(config)#interface fastEthernet 0.1
+RT1(config)#int fa 0.1
 RT1(config-subif)#encapsulation dot1q 1
 RT1(config-subif)#ip address 172.16.1.254 255.255.255.0
 ```
 
 VLAN10用サブインタフェースの作成
 ```text
-RT1(config)#interface fastEthernet 0.10
+RT1(config)#int fa 0.10
 RT1(config-subif)#encapsulation dot1q 10
 RT1(config-subif)#ip address 172.16.10.254 255.255.255.0
 ```
 
 VLAN20用サブインタフェースの作成
 ```text
-RT1(config)#interface fastEthernet 0.20
+RT1(config)#int fa 0.20
 RT1(config-subif)#encapsulation dot1q 20
 RT1(config-subif)#ip address 172.16.20.254 255.255.255.0
 ```
 
 ネイティブVLAN用サブインタフェースの作成
 ```text
-RT1(config)#interface fastEthernet 0.99
+RT1(config)#int fa 0.99
 RT1(config-subif)#encapsulation dot1q 99 native
 ```
 
 インタフェースの有効化
 ```text
-RT1(config)#interface fastEthernet 0
+RT1(config)#int fa 0
 RT1(config-if)#no shutdown
 ```
 
@@ -432,26 +429,26 @@ SW1(config)#vlan 10,20,99
 Fa0/1-3はアクセスポート（Fa0/1は管理VLAN用、Fa0/2-3はVLAN用）  
 Fa0/4はトランクポート
 ```text
-SW1(config)#interface range fastEthernet 0/1 - 3
+SW1(config)#int range fa 0/1 - 3
 SW1(config-if-range)#switchport mode access
 ```
 
 Fa0/2-3のアクセスポートにVLANを割り当てる  
 Fa0/2
 ```text
-SW1(config)#interface fastEthernet 0/2
+SW1(config)#int fa 0/2
 SW1(config-if)#switchport access vlan 10
 ```
 
 Fa0/3
 ```text
-SW1(config)#interface fastEthernet 0/3
+SW1(config)#int fa 0/3
 SW1(config-if)#switchport access vlan 20
 ```
 
 Fa0/4
 ```text
-SW1(config)#interface fastEthernet 0/4
+SW1(config)#int fa 0/4
 SW1(config-if)#switchport mode trunk
 SW1(config-if)#switchport nonegotiate
 SW1(config-if)#switchport trunk native vlan 99
@@ -459,7 +456,7 @@ SW1(config-if)#switchport trunk native vlan 99
 
 Fa0/1
 ```text
-SW1(config)#interface vlan 1
+SW1(config)#int vlan 1
 SW1(config-if)#ip address 172.16.1.100 255.255.255.0
 SW1(config-if)#no shutdown
 ```
@@ -483,12 +480,12 @@ Windowsでの場合
 
 IPアドレスの確認
 ```text
-RT1#show ip interface brief
+RT1#show ip int bri
 ```
 
 ルーティングの確認
 ```text
-RT1#show ip route | include 172
+RT1#show ip route | inc 172
 ```
 
 サブインタフェースで受信されたパケット数の確認
@@ -500,12 +497,12 @@ RT1#show vlans
 
 トランクポートの確認
 ```text
-SW1#show interfaces trunk
+SW1#show int trunk
 ```
 
 アクセスポートの確認
 ```text
-SW1#show interfaces switchport
+SW1#show int switchport
 ```
 
 VLANとアクセスポートの確認
@@ -515,12 +512,12 @@ SW1#show vlan brief
 
 管理用VLANの確認
 ```text
-SW1#show interfaces vlan 1
+SW1#show int vlan 1
 ```
 
 デフォルトゲートウェイの確認
 ```text
-SW1#show running-config | include default-gateway
+SW1#show run | inc default-gateway
 ```
 
 ## 7.RIP
