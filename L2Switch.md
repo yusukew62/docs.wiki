@@ -775,6 +775,8 @@ Gi1/0               Altn BLK 4         128.5    P2p
 
 ### 10-2.EtherChannelの設定（スタティック）
 
+**設定**
+
 SW1の4本をポートチャネル1で束ねる
 ```
 SW1(config)#int range gi 0/1-3, gi 1/0
@@ -786,6 +788,8 @@ SW1(config-if-range)#switchport trunk native vlan 1
 SW1(config-if-range)#switchport mode trunk 
 SW1(config-if-range)#switchport trunk allowed vlan 1,10
 ```
+
+**running-config上の設定確認**
 
 Port-channelの設定確認
 ```
@@ -810,6 +814,8 @@ interface GigabitEthernet0/1
 （割愛）
 ```
 
+**インタフェース上の設定確認**
+
 インタフェース状態の確認
 ```
 SW1#show int status
@@ -823,7 +829,9 @@ Gi1/0     to iosvl2-2        err-disabled 1            auto   auto RJ45
 Po1                          err-disabled 1            auto   auto 
 ```
 
-channel-groupの確認
+**etherchannel上の設定確認**
+
+チャネルグループの確認
 ```
 SW1#show etherchannel 
                 Channel-group listing: 
@@ -845,6 +853,7 @@ SW1#show etherchannel summary | inc Gi
                                  Gi1/0(D)    
 ```
 
+ポートチャネルの状態確認
 ```
 SW1#show etherchannel port-channel 
                 Channel-group listing: 
@@ -869,7 +878,7 @@ Time since last port bundled:    0d:00h:22m:05s    Gi1/0
 Time since last port Un-bundled: 0d:00h:21m:23s    Gi1/0
 ```
 
-etherchannelのロードバランス方式の確認
+ロードバランス方式の確認
 ```
 SW1#show etherchannel load-balance 
 EtherChannel Load-Balancing Configuration:
