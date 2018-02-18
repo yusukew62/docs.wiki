@@ -956,3 +956,99 @@ Interface           Role Sts Cost      Prio.Nbr Type
 Po1                 Desg FWD 3         128.65   P2p 
 Po2                 Desg FWD 3         128.66   P2p 
 ```
+
+## 10.HSRP
+
+RT1とRT2でHSRPでデフォルトルートの冗長化をする
+
+**HSRPの設定**
+
+RT1のIPアドレス設定
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#ip address 192.168.1.100 255.255.255.0
+RT1(config)#int gi 0/2
+RT1(config-if)#ip address 192.168.2.100 255.255.255.0
+```
+
+RT1のHSRPの設定
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#standby 10 ip 192.168.1.254
+RT1(config-if)#standby 10 priority 200
+*Feb 18 22:52:17.474: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Standby -> Active
+RT1(config-if)#standby 10 preempt
+```
+
+RT2のIPアドレスの設定
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ip address 192.168.1.200 255.255.255.0
+RT2(config)#int gi 0/2
+RT2(config-if)#ip address 192.168.2.200 255.255.255.0
+```
+
+RT2のHSRPの設定
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#standby 10 ip 192.168.1.254 
+*Feb 18 22:53:11.343: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Speak -> Standby
+```
+
+**設定の確認**
+
+RT1のHSRPの確認
+```
+RT1#show standby bri
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1       10   200 P Active  local           192.168.1.200   192.168.1.254
+```
+
+RT2のHSRPの確認
+```
+RT2#show standby bri
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1       10   100   Standby 192.168.1.100   local           192.168.1.254
+```
+
+**動作確認(RT1のIF停止)**
+
+RT1のIFをshutdownすると、RT2がアクティブになる
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#shutdown
+*Feb 18 23:08:53.556: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Active -> Init
+*Feb 18 23:08:55.528: %LINK-5-CHANGED: Interface GigabitEthernet0/1, changed state to administratively down
+*Feb 18 23:08:56.100: %SYS-5-CONFIG_I: Configured from console by console
+*Feb 18 23:08:56.528: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to down
+```
+
+RT2がStandbyからActiveになったことがわかる
+```
+RT2#
+*Feb 18 23:08:52.903: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Standby -> Active
+```
+
+**動作確認(RT1の停止後の戻し)**
+
+RT1の停止させたIFを上げる
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#no shutdown
+*Feb 18 23:09:54.920: %LINK-3-UPDOWN: Interface GigabitEthernet0/1, changed state to up
+*Feb 18 23:09:55.920: %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+*Feb 18 23:09:57.872: %SYS-5-CONFIG_I: Configured from console by console
+*Feb 18 23:09:57.937: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Listen -> Active
+```
+
+RT2がActiveからStandbyへ戻る
+```
+RT2#
+*Feb 18 23:09:57.249: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Active -> Speak
+RT2#
+*Feb 18 23:10:07.604: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Speak -> Standby
+```
