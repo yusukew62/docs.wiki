@@ -710,6 +710,8 @@ Portfast Edge BPDU Guard Default        is enabled
 
 以下の構成はServer1とServer2はSW1に結線、SW1はSW2とSW3と結線、SW2とSW3はそれぞれ結線
 
+**RSTP/PortFastの有効化**
+
 RSTPを有効化
 ```
 SW1(config)#spanning-tree mode rapid-pvst
@@ -718,6 +720,8 @@ SW1(config)#spanning-tree mode rapid-pvst
 ```
 SW1(config-if-range)#spanning-tree portfast
 ```
+
+**vlan作成とプライオリティの設定**
 
 SW2とSW3はそれぞれvlan10を作成
 ```
@@ -735,6 +739,8 @@ SW3もvlan1と10のプライオリティをスタティックで8192に設定
 SW3(config)#spanning-tree mode rapid-pvst 
 SW3(config)#spanning-tree vlan 1,10 priority 8192
 ```
+
+**RSTPの確認**
 
 RSTPに設定されていることを確認
 ```
