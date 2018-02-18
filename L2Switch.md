@@ -789,7 +789,7 @@ SW1(config-if-range)#exit
 ```
 SW1(config)#int port-channel 1
 SW1(config-if)#switchport mode trunk 
-SW1(config-if)#switchport trunk allowed vlan 1,2,10,20
+SW1(config-if)#switchport trunk allowed vlan 1
 ```
 
 **ポートチャネル2の設定**
@@ -808,7 +808,7 @@ SW1(config)#int port-channel 2
 SW1(config-if)#switchport mode trunk 
 SW1(config-if)#switchport trunk encapsulation dot1q 
 SW1(config-if)#switchport mode trunk 
-SW1(config-if)#switchport trunk allowed vlan 1,2,10,20
+SW1(config-if)#switchport trunk allowed vlan 1
 ```
 
 **インタフェースの確認**
