@@ -400,7 +400,7 @@ Gi0/2     to iosv-1          connected    2          a-full   auto RJ45
 
 ## 7.STP
 
-STPの設定確認
+### 7-1.STPの設定確認
 
 ```
 SW1#show run | inc span
@@ -458,5 +458,132 @@ VLAN0001
 Interface           Role Sts Cost      Prio.Nbr Type
 ------------------- ---- --- --------- -------- --------------------------------
 Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+```
+
+### 7-2.スタティックなルートブリッジの設定
+
+SW2のvlan10を4096に設定
+```
+SW2(config)#spanning-tree vlan 10 priority 4096
+```
+
+```
+SW1#show span root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5e00.0000.0000         0    2   20  15                  
+VLAN0010          4106 5e00.0001.0000         4    2   20  15  Gi0/1           
+VLAN0020         32788 5e00.0000.0000         0    2   20  15                  
+```
+
+### 7-3.ダイナミックなルートブリッジの設定
+
+#### プライマリのみ設定
+
+SW3のvlan10をプライマリのルートブリッジに設定
+```
+SW3(config)#spanning-tree vlan 10 root primary 
+```
+SW3のvlan10のプライオリティが24586へ上がった
+```
+SW3#show span vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24586
+             Address     5e00.0002.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    24586  (priority 24576 sys-id-ext 10)
+             Address     5e00.0002.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+```
+
+SW1で確認するとSW3がルートブリッジになっている
+```
+SW1#show span root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5e00.0000.0000         0    2   20  15                  
+VLAN0010         24586 5e00.0002.0000         4    2   20  15  Gi0/2           
+VLAN0020         32788 5e00.0000.0000         0    2   20  15                  
+```
+
+### プライマリとセカンダリの設定
+
+SW2をルート・プライマリへ設定
+```
+SW2(config)#span vlan 10 root primary 
+```
+
+SW3をルート・セカンダリへ設定
+```
+SW3(config)#span vlan 10 root secondary 
+```
+
+ルートブリッジの確認
+```
+SW1#show span root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0001         32769 5e00.0000.0000         0    2   20  15                  
+VLAN0010         24586 5e00.0001.0000         4    2   20  15  Gi0/1           
+VLAN0020         32788 5e00.0000.0000         0    2   20  15       
+```
+SW2はルートブリッジ、ブリッジIDのプライオリティは24586となっている
+```
+SW2#show span vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24586
+             Address     5e00.0001.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    24586  (priority 24576 sys-id-ext 10)
+             Address     5e00.0001.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  15  sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+```
+ブリッジIDは28682になっている
+```
+show span vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24586
+             Address     5e00.0001.0000
+             Cost        4
+             Port        2 (GigabitEthernet0/1)
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    28682  (priority 28672 sys-id-ext 10)
+             Address     5e00.0002.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  15  sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Root FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p 
 ```
