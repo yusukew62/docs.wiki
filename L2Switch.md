@@ -654,3 +654,54 @@ Interface           Role Sts Cost      Prio.Nbr Type
 Gi0/1               Root FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p 
 ```
+
+## 8.PortFast/BPDUガード
+
+### 8-1.PortFastの設定
+
+SW1のアクセスポートにPortFastを設定
+```
+SW1(config-if)#spanning-tree portfast 
+```
+
+Spanning-TreeでPortFastのデフォルトが有効になっていることを確認
+```
+SW1#show span summary | inc Portfast Default
+Portfast Default                        is edge
+```
+
+Spanning-TreeのType部分に"Edge"が表示されるようになる
+```
+SW1#show span vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32778
+             Address     5e00.0003.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32778  (priority 32768 sys-id-ext 10)
+             Address     5e00.0003.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p Edge 
+Gi0/3               Desg FWD 4         128.4    P2p 
+```
+
+### 8-2.BPDUガードの設定
+
+すべてのPortFastでBPDUガードを有効化
+```
+SW1(config)#spanning-tree portfast edge bpduguard 
+```
+
+BPDUガードの有効化の確認
+```
+SW1#show span summary | inc BPDU Guard
+Portfast Edge BPDU Guard Default        is enabled
+```
