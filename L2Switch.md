@@ -1021,6 +1021,42 @@ Interface   Grp  Pri P State   Active          Standby         Virtual IP
 Gi0/1       10   100   Standby 192.168.1.100   local           192.168.1.254
 ```
 
+RT1のHSRPの詳細確認
+```
+RT1#show standby 
+GigabitEthernet0/1 - Group 10
+  State is Active
+    6 state changes, last state change 00:04:37
+  Virtual IP address is 192.168.1.254
+  Active virtual MAC address is 0000.0c07.ac0a
+    Local virtual MAC address is 0000.0c07.ac0a (v1 default)
+  Hello time 3 sec, hold time 10 sec
+    Next hello sent in 1.760 secs
+  Preemption enabled
+  Active router is local
+  Standby router is 192.168.1.200, priority 100 (expires in 9.632 sec)
+  Priority 200 (configured 200)
+  Group name is "hsrp-Gi0/1-10" (default)
+```
+
+RT2の詳細確認
+```
+RT2#show standby 
+GigabitEthernet0/1 - Group 10
+  State is Standby
+    7 state changes, last state change 00:05:13
+  Virtual IP address is 192.168.1.254
+  Active virtual MAC address is 0000.0c07.ac0a
+    Local virtual MAC address is 0000.0c07.ac0a (v1 default)
+  Hello time 3 sec, hold time 10 sec
+    Next hello sent in 0.144 secs
+  Preemption disabled
+  Active router is 192.168.1.100, priority 200 (expires in 10.160 sec)
+  Standby router is local
+  Priority 100 (default 100)
+  Group name is "hsrp-Gi0/1-10" (default)
+```
+
 **動作確認(RT1のIF停止)**
 
 RT1のIFをshutdownすると、RT2がアクティブになる
@@ -1057,4 +1093,41 @@ RT2#
 *Feb 18 23:09:57.249: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Active -> Speak
 RT2#
 *Feb 18 23:10:07.604: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Speak -> Standby
+```
+
+**トラブルシュート**
+
+デバッグモードでHSRPのパケット確認
+
+RT1ルータ側
+```
+RT1#debug stand
+HSRP debugging is on
+RT1#
+*Feb 18 23:46:10.712: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:11.038: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.100 Active  pri 200 vIP 192.168.1.254
+RT1#
+*Feb 18 23:46:13.608: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:13.926: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.100 Active  pri 200 vIP 192.168.1.254
+*Feb 18 23:46:14.088: HSRP: Gi0/1 Interface adv in, Passive, active 0, passive 1, from 192.168.1.200
+RT1#
+*Feb 18 23:46:16.469: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:16.735: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.100 Active  pri 200 vIP 192.168.1.254
+```
+
+RT2ルータ側
+```
+RT2#debug stand
+HSRP debugging is on
+RT2#
+*Feb 18 23:46:08.589: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:08.923: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.100 Active  pri 200 vIP 192.168.1.254
+RT2#
+*Feb 18 23:46:11.508: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:11.832: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.100 Active  pri 200 vIP 192.168.1.254
+*Feb 18 23:46:11.988: HSRP: Gi0/1 Interface adv out, Passive, active 0 passive 1
+RT2#
+*Feb 18 23:46:14.363: HSRP: Gi0/1 Grp 10 Hello  out 192.168.1.200 Standby pri 100 vIP 192.168.1.254
+*Feb 18 23:46:14.636: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.100 Active  pri 200 vIP 192.168.1.254
+RT2#
 ```
