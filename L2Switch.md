@@ -775,61 +775,87 @@ Gi1/0               Altn BLK 4         128.5    P2p
 
 ### 10-2.EtherChannelの設定（スタティック）
 
-**設定**
+**ポートチャネル1の設定**
 
-SW1の4本をポートチャネル1で束ねる
+SW1のGi0/1-2でチャネルグループを組み、ポートチャネル1とする
 ```
-SW1(config)#int range gi 0/1-3, gi 1/0
+SW1(config)#int range gi 0/1-2
 SW1(config-if-range)#channel-group 1 mode on
 Creating a port-channel interface Port-channel 1
-
-SW1(config-if-range)#switchport trunk encapsulation dot1q 
-SW1(config-if-range)#switchport trunk native vlan 1
-SW1(config-if-range)#switchport mode trunk 
-SW1(config-if-range)#switchport trunk allowed vlan 1,10
+SW1(config-if-range)#exit
 ```
 
-**running-config上の設定確認**
-
-Port-channelの設定確認
+ポートチャネル1をtrunkポートとして設定、vlanは1,2,10,20を許可する
 ```
-SW1#show run | sec interface Port-channel
-interface Port-channel1
- switchport trunk encapsulation dot1q
- switchport mode trunk
+SW1(config)#int port-channel 1
+SW1(config-if)#switchport mode trunk 
+SW1(config-if)#switchport trunk allowed vlan 1,2,10,20
 ```
 
-各ポートがchannel-groupに属しているか設定の確認
+**ポートチャネル2の設定**
+
+SW1のGi0/3,Gi1/0でチャネルグループを組み、ポートチャネル2とする
 ```
-SW1#show run | sec interface Gi          
-（割愛）
-interface GigabitEthernet0/1
- description to iosvl2-2
- switchport trunk allowed vlan 1,10
- switchport trunk encapsulation dot1q
- switchport mode trunk
- media-type rj45
- negotiation auto
- channel-group 1 mode on
-（割愛）
+SW1(config)#int range gi 0/3, gi 1/0
+SW1(config-if-range)#channel-group 2 mode desirable 
+Creating a port-channel interface Port-channel 2
+SW1(config-if-range)#exit
 ```
 
-**インタフェース上の設定確認**
+ポートチャネル2もtrunkポートとして設定し、vlan1,2,10,20を許可する
+```
+SW1(config)#int port-channel 2
+SW1(config-if)#switchport mode trunk 
+SW1(config-if)#switchport trunk encapsulation dot1q 
+SW1(config-if)#switchport mode trunk 
+SW1(config-if)#switchport trunk allowed vlan 1,2,10,20
+```
 
-インタフェース状態の確認
+**インタフェースの確認**
+
+ポートチャネル1と2が作成されていることを確認
 ```
 SW1#show int status
 
 Port      Name               Status       Vlan       Duplex  Speed Type 
 Gi0/0     OOB management     connected    routed     a-full   auto RJ45
-Gi0/1     to iosvl2-2        err-disabled 1            auto   auto RJ45
-Gi0/2     to iosvl2-2        err-disabled 1            auto   auto RJ45
-Gi0/3     to iosvl2-2        err-disabled 1            auto   auto RJ45
-Gi1/0     to iosvl2-2        err-disabled 1            auto   auto RJ45
-Po1                          err-disabled 1            auto   auto 
+Gi0/1     to iosvl2-2        connected    trunk      a-full   auto RJ45
+Gi0/2     to iosvl2-2        connected    trunk      a-full   auto RJ45
+Gi0/3     to iosvl2-3        connected    trunk      a-full   auto RJ45
+Gi1/0     to iosvl2-3        connected    trunk      a-full   auto RJ45
+Po1                          connected    trunk      a-full   auto 
+Po2                          connected    trunk      a-full   auto 
 ```
 
-**etherchannel上の設定確認**
+**チャネルグループの確認**
+
+チャネルグループのサマリ確認
+```
+SW1#show etherchannel summary
+Flags:  D - down        P - bundled in port-channel
+        I - stand-alone s - suspended
+        H - Hot-standby (LACP only)
+        R - Layer3      S - Layer2
+        U - in use      N - not in use, no aggregation
+        f - failed to allocate aggregator
+
+        M - not in use, minimum links not met
+        m - not in use, port not aggregated due to minimum links not met
+        u - unsuitable for bundling
+        w - waiting to be aggregated
+        d - default port
+
+        A - formed by Auto LAG
+
+
+Number of channel-groups in use: 2
+Number of aggregators:           2
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+-----------------------------------------------
+1      Po1(SU)          -        Gi0/1(P)    Gi0/2(P)    
+2      Po2(SU)         PAgP      Gi0/3(P)    Gi1/0(P)    
+```
 
 チャネルグループの確認
 ```
@@ -840,52 +866,93 @@ SW1#show etherchannel
 Group: 1 
 ----------
 Group state = L2 
-Ports: 4   Maxports = 4
+Ports: 2   Maxports = 4
 Port-channels: 1 Max Port-channels = 1
 Protocol:    -
 Minimum Links: 0
-```
 
-channel-groupに割り当てられているインタフェースの確認
-```
-SW1#show etherchannel summary | inc Gi
-1      Po1(SD)          -        Gi0/1(D)    Gi0/2(D)    Gi0/3(D)    
-                                 Gi1/0(D)    
-```
 
-ポートチャネルの状態確認
-```
-SW1#show etherchannel port-channel 
-                Channel-group listing: 
-                ----------------------
 
-Group: 1 
+Group: 2 
 ----------
-                Port-channels in the group: 
-                ---------------------------
-
-Port-channel: Po1
-------------
-
-Age of the Port-channel   = 0d:00h:22m:05s
-Logical slot/port   = 16/0          Number of ports = 0
-GC                  = 0x00000000      HotStandBy port = null
-Port state          = Port-channel Ag-Not-Inuse 
-Protocol            =    -
-Port security       = Disabled
-
-Time since last port bundled:    0d:00h:22m:05s    Gi1/0
-Time since last port Un-bundled: 0d:00h:21m:23s    Gi1/0
+Group state = L2 
+Ports: 2   Maxports = 4
+Port-channels: 1 Max Port-channels = 1
+Protocol:   PAgP
+Minimum Links: 0
 ```
 
-ロードバランス方式の確認
-```
-SW1#show etherchannel load-balance 
-EtherChannel Load-Balancing Configuration:
-        src-dst-ip
+**ポートチャネルの確認**
 
-EtherChannel Load-Balancing Addresses Used Per-Protocol:
-Non-IP: Source XOR Destination MAC address
-  IPv4: Source XOR Destination IP address
-  IPv6: Source XOR Destination IP address
+ポートチャネル1のサマリ確認
+```
+SW1#show int port-channel 1 summary
+
+ *: interface is up
+ IHQ: pkts in input hold queue     IQD: pkts dropped from input queue
+ OHQ: pkts in output hold queue    OQD: pkts dropped from output queue
+ RXBS: rx rate (bits/sec)          RXPS: rx rate (pkts/sec)
+ TXBS: tx rate (bits/sec)          TXPS: tx rate (pkts/sec)
+ TRTL: throttle count
+
+  Interface                   IHQ       IQD       OHQ       OQD      RXBS      RXPS      TXBS      TXPS      TRTL
+-----------------------------------------------------------------------------------------------------------------
+* Port-channel1                 0         0         0         0         0         0         0         0         0
+```
+
+ポートチャネル1の確認
+```
+SW1#show int port-channel 1
+Port-channel1 is up, line protocol is up (connected) 
+  Hardware is EtherChannel, address is fa16.3e49.afd4 (bia fa16.3e49.afd4)
+  MTU 1500 bytes, BW 2000000 Kbit/sec, DLY 10 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation ARPA, loopback not set
+  Keepalive set (10 sec)
+  Full-duplex, Auto-speed, media type is RJ45
+  input flow-control is off, output flow-control is unsupported 
+  Members in this channel: Gi0/1 Gi0/2 
+  ARP type: ARPA, ARP Timeout 04:00:00
+  Last input 00:03:52, output never, output hang never
+  Last clearing of "show interface" counters never
+  Input queue: 0/2000/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/40 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     454 packets input, 26110 bytes, 0 no buffer
+     Received 0 broadcasts (0 multicasts)
+     0 runts, 0 giants, 0 throttles 
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored
+     0 input packets with dribble condition detected
+     1064 packets output, 65864 bytes, 0 underruns
+     0 output errors, 0 collisions, 0 interface resets
+     0 unknown protocol drops
+     0 babbles, 0 late collision, 0 deferred
+     0 lost carrier, 0 no carrier
+     0 output buffer failures, 0 output buffers swapped out
+```
+
+**STPの確認**
+
+STPの確認
+```
+SW1#show span vlan 1
+
+VLAN0001
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    32769
+             Address     5e00.0000.0000
+             This bridge is the root
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    32769  (priority 32768 sys-id-ext 1)
+             Address     5e00.0000.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  300 sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Po1                 Desg FWD 3         128.65   P2p 
+Po2                 Desg FWD 3         128.66   P2p 
 ```
