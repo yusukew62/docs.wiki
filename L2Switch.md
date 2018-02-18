@@ -742,3 +742,141 @@ SW2#show span vlan 10 summary | inc pvst
 Switch is in rapid-pvst mode
 PVST Simulation Default                 is enabled but inactive in rapid-pvst mode
 ```
+
+## 10.EtherChannel
+
+### 10-1.EtherChannelなしの場合
+
+SW1とSW2を４本で結線するとSTPでSW2の1本がルートポート（FWD）、3本が非指定ポート（BLK）になる
+
+SW1のSTP
+```
+SW1#show span vlan 1          
+（割愛）
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+Gi0/3               Desg FWD 4         128.4    P2p 
+Gi1/0               Desg FWD 4         128.5    P2p 
+```
+
+SW2のSTP
+```
+SW2#show span vlan 1         
+（割愛）
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Root FWD 4         128.2    P2p 
+Gi0/2               Altn BLK 4         128.3    P2p 
+Gi0/3               Altn BLK 4         128.4    P2p 
+Gi1/0               Altn BLK 4         128.5    P2p 
+```
+
+### 10-2.EtherChannelの設定（スタティック）
+
+SW1の4本をポートチャネル1で束ねる
+```
+SW1(config)#int range gi 0/1-3, gi 1/0
+SW1(config-if-range)#channel-group 1 mode on
+Creating a port-channel interface Port-channel 1
+
+SW1(config-if-range)#switchport trunk encapsulation dot1q 
+SW1(config-if-range)#switchport trunk native vlan 1
+SW1(config-if-range)#switchport mode trunk 
+SW1(config-if-range)#switchport trunk allowed vlan 1,10
+```
+
+Port-channelの設定確認
+```
+SW1#show run | sec interface Port-channel
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+```
+
+各ポートがchannel-groupに属しているか設定の確認
+```
+SW1#show run | sec interface Gi          
+（割愛）
+interface GigabitEthernet0/1
+ description to iosvl2-2
+ switchport trunk allowed vlan 1,10
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ media-type rj45
+ negotiation auto
+ channel-group 1 mode on
+（割愛）
+```
+
+インタフェース状態の確認
+```
+SW1#show int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type 
+Gi0/0     OOB management     connected    routed     a-full   auto RJ45
+Gi0/1     to iosvl2-2        err-disabled 1            auto   auto RJ45
+Gi0/2     to iosvl2-2        err-disabled 1            auto   auto RJ45
+Gi0/3     to iosvl2-2        err-disabled 1            auto   auto RJ45
+Gi1/0     to iosvl2-2        err-disabled 1            auto   auto RJ45
+Po1                          err-disabled 1            auto   auto 
+```
+
+channel-groupの確認
+```
+SW1#show etherchannel 
+                Channel-group listing: 
+                ----------------------
+
+Group: 1 
+----------
+Group state = L2 
+Ports: 4   Maxports = 4
+Port-channels: 1 Max Port-channels = 1
+Protocol:    -
+Minimum Links: 0
+```
+
+channel-groupに割り当てられているインタフェースの確認
+```
+SW1#show etherchannel summary | inc Gi
+1      Po1(SD)          -        Gi0/1(D)    Gi0/2(D)    Gi0/3(D)    
+                                 Gi1/0(D)    
+```
+
+```
+SW1#show etherchannel port-channel 
+                Channel-group listing: 
+                ----------------------
+
+Group: 1 
+----------
+                Port-channels in the group: 
+                ---------------------------
+
+Port-channel: Po1
+------------
+
+Age of the Port-channel   = 0d:00h:22m:05s
+Logical slot/port   = 16/0          Number of ports = 0
+GC                  = 0x00000000      HotStandBy port = null
+Port state          = Port-channel Ag-Not-Inuse 
+Protocol            =    -
+Port security       = Disabled
+
+Time since last port bundled:    0d:00h:22m:05s    Gi1/0
+Time since last port Un-bundled: 0d:00h:21m:23s    Gi1/0
+```
+
+etherchannelのロードバランス方式の確認
+```
+SW1#show etherchannel load-balance 
+EtherChannel Load-Balancing Configuration:
+        src-dst-ip
+
+EtherChannel Load-Balancing Addresses Used Per-Protocol:
+Non-IP: Source XOR Destination MAC address
+  IPv4: Source XOR Destination IP address
+  IPv6: Source XOR Destination IP address
+```
