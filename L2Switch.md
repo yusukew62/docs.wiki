@@ -589,6 +589,8 @@ Gi0/2               Desg FWD 4         128.3    P2p
 ```
 ルートのSW2を落下させるとSW3がルートに切り替わる
 ```
+（SW2をreload実行）
+
 SW3#show span vlan 10
 
 VLAN0010
@@ -602,14 +604,14 @@ VLAN0010
   Bridge ID  Priority    28682  (priority 28672 sys-id-ext 10)
              Address     5e00.0002.0000
              Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
-             Aging Time  300 sec
+             Aging Time  15  sec
 
 Interface           Role Sts Cost      Prio.Nbr Type
 ------------------- ---- --- --------- -------- --------------------------------
 Gi0/1               Root FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p 
 
-（SW2の落下情報がSW3に伝わり、SW3がルートとなる）
+（SW2がリロードされ、SW3がルートになる）
 
 SW3#show span vlan 10
 
@@ -628,5 +630,27 @@ VLAN0010
 Interface           Role Sts Cost      Prio.Nbr Type
 ------------------- ---- --- --------- -------- --------------------------------
 Gi0/1               Desg FWD 4         128.2    P2p 
+Gi0/2               Desg FWD 4         128.3    P2p 
+
+（SW2が復活しSW2がルート、SW3がセカンダリに戻る）
+
+SW3#show span vlan 10
+
+VLAN0010
+  Spanning tree enabled protocol ieee
+  Root ID    Priority    24586
+             Address     5e00.0001.0000
+             Cost        4
+             Port        2 (GigabitEthernet0/1)
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+
+  Bridge ID  Priority    28682  (priority 28672 sys-id-ext 10)
+             Address     5e00.0002.0000
+             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec
+             Aging Time  15  sec
+
+Interface           Role Sts Cost      Prio.Nbr Type
+------------------- ---- --- --------- -------- --------------------------------
+Gi0/1               Root FWD 4         128.2    P2p 
 Gi0/2               Desg FWD 4         128.3    P2p 
 ```
