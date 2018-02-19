@@ -1131,3 +1131,33 @@ RT2#
 *Feb 18 23:46:14.636: HSRP: Gi0/1 Grp 10 Hello  in  192.168.1.100 Active  pri 200 vIP 192.168.1.254
 RT2#
 ```
+
+**認証（オプション）**
+
+RT1に認証を設定
+```
+RT1(config-if)#standby 10 authentication test
+```
+
+RT2側には認証がないため認証エラーが起きる
+```
+RT2#
+*Feb 18 23:54:27.727: %HSRP-4-BADAUTH: Bad authentication from 192.168.1.100, group 10, remote state Active
+*Feb 18 23:54:46.313: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Active -> Speak
+RT2#show standby bri
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1       10   100   Speak   192.168.1.100   unknown         192.168.1.254
+```
+
+RT2で認証を設定すると再びStandby状態に戻る
+```
+RT2(config-if)#standby 10 authentication test
+*Feb 19 00:04:10.896: %HSRP-5-STATECHANGE: GigabitEthernet0/1 Grp 10 state Speak -> Standby
+RT2#show standby bri
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1       10   100   Standby 192.168.1.100   local           192.168.1.254
+```
