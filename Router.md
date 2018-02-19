@@ -1470,3 +1470,105 @@ RIP process "RIPng", local RIB
  2001:DB8:A:0:1:1:0:C/126, metric 2, installed
      GigabitEthernet0/2/FE80::F816:3EFF:FE5B:AD6D, expires in 176 secs
 ```
+
+## 12.EIGRP
+
+**インタフェースの設定**
+
+RT1のインタフェース設定
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#ip address 172.16.1.1 255.255.255.0
+RT1(config)#int gi 0/2
+RT1(config-if)#ip address 172.16.2.1 255.255.255.0
+```
+
+RT2のインタフェース設定
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ip address 172.16.2.2 255.255.255.0
+RT2(config)#int gi 0/2
+RT2(config-if)#ip address 172.16.3.2 255.255.255.0
+```
+
+RT3のインタフェース設定
+```
+RT3(config)#int gi 0/1     
+RT3(config-if)#ip address 172.16.3.3 255.255.255.0
+RT3(config)#int gi 0/2
+RT3(config-if)#ip address 172.16.4.3 255.255.255.0
+```
+
+**eigrpの設定**
+
+```
+RT1(config)#router eigrp 1
+RT1(config-router)#network 172.16.0.0
+```
+
+```
+RT2(config)#router eigrp 1
+RT2(config-router)#network 172.16.2.0 0.0.0.255
+RT2(config-router)#network 172.16.3.0 0.0.0.255
+```
+
+```
+RT3(config)#router eigrp 1
+RT3(config-router)#network 172.16.3.0 0.0.0.255
+RT3(config-router)#network 172.16.4.0 0.0.0.255
+```
+
+**eigrpのルーティング情報の確認**
+
+IPルーティングプロトコルに関するパラメータ確認
+```
+RT1#show ip protocols 
+（割愛）
+Routing Protocol is "eigrp 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Default networks flagged in outgoing updates
+  Default networks accepted from incoming updates
+  EIGRP-IPv4 Protocol for AS(1)
+    Metric weight K1=1, K2=0, K3=1, K4=0, K5=0
+    Soft SIA disabled
+    NSF-aware route hold timer is 240
+    Router-ID: 192.168.0.2
+    Topology : 0 (base) 
+      Active Timer: 3 min
+      Distance: internal 90 external 170
+      Maximum path: 4
+      Maximum hopcount 100
+      Maximum metric variance 1
+```
+
+**eigrpの各ネイバーの情報を確認**
+
+RT1
+```
+RT1#show ip eigrp neighbors 
+EIGRP-IPv4 Neighbors for AS(1)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+0   172.16.2.2              Gi0/2                    14 00:16:33    5   100  0  8
+```
+
+RT2
+```
+RT2#show ip eigrp neighbors 
+EIGRP-IPv4 Neighbors for AS(1)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+1   172.16.3.3              Gi0/2                    10 00:17:54    5   100  0  4
+0   172.16.2.1              Gi0/1                    14 00:19:04    5   100  0  4
+```
+
+RT3
+```
+RT3#show ip eigrp neighbors 
+EIGRP-IPv4 Neighbors for AS(1)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+0   172.16.3.2              Gi0/1                    12 00:18:27 1278  5000  0  7
+```
+
