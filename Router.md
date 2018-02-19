@@ -1518,7 +1518,7 @@ RT3(config-router)#network 172.16.3.0 0.0.0.255
 RT3(config-router)#network 172.16.4.0 0.0.0.255
 ```
 
-**eigrpのルーティング情報の確認**
+**eigrpのルーティングプロトコル情報の確認**
 
 IPルーティングプロトコルに関するパラメータ確認
 ```
@@ -1572,3 +1572,113 @@ H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  
 0   172.16.3.2              Gi0/1                    12 00:18:27 1278  5000  0  7
 ```
 
+**eigrpのルーティング情報の確認**
+
+RT1
+```
+RT1#show ip route eigrp 
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+D        172.16.3.0/24 [90/3072] via 172.16.2.2, 00:23:31, GigabitEthernet0/2
+D        172.16.4.0/24 [90/3328] via 172.16.2.2, 00:22:20, GigabitEthernet0/2
+```
+
+RT2
+```
+RT2#show ip route eigrp 
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+D        172.16.1.0/24 [90/3072] via 172.16.2.1, 00:24:59, GigabitEthernet0/1
+D        172.16.4.0/24 [90/3072] via 172.16.3.3, 00:23:42, GigabitEthernet0/2
+```
+
+RT3
+```
+RT3#show ip route eigrp 
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+D        172.16.1.0/24 [90/3328] via 172.16.3.2, 00:24:12, GigabitEthernet0/1
+D        172.16.2.0/24 [90/3072] via 172.16.3.2, 00:24:12, GigabitEthernet0/1
+```
+
+**eigrpのインタフェース情報の確認**
+
+RT1
+```
+RT1#show ip eigrp int
+EIGRP-IPv4 Interfaces for AS(1)
+                              Xmit Queue   PeerQ        Mean   Pacing Time   Multicast    Pending
+Interface              Peers  Un/Reliable  Un/Reliable  SRTT   Un/Reliable   Flow Timer   Routes
+Gi0/1                    0        0/0       0/0           0       0/0            0           0
+Gi0/2                    1        0/0       0/0           5       0/0           50           0
+```
+
+RT2
+```
+RT2#show ip eigrp int
+EIGRP-IPv4 Interfaces for AS(1)
+                              Xmit Queue   PeerQ        Mean   Pacing Time   Multicast    Pending
+Interface              Peers  Un/Reliable  Un/Reliable  SRTT   Un/Reliable   Flow Timer   Routes
+Gi0/1                    1        0/0       0/0           5       0/0           50           0
+Gi0/2                    1        0/0       0/0           5       0/0           50           0
+```
+
+RT3
+```
+RT3#show ip eigrp interfaces 
+EIGRP-IPv4 Interfaces for AS(1)
+                              Xmit Queue   PeerQ        Mean   Pacing Time   Multicast    Pending
+Interface              Peers  Un/Reliable  Un/Reliable  SRTT   Un/Reliable   Flow Timer   Routes
+Gi0/1                    1        0/0       0/0        1278       0/0         6388           0
+Gi0/2                    0        0/0       0/0           0       0/0            0           0
+```
+
+**eigrpトポロジーの確認**
+
+RT1
+```
+RT1#show ip eigrp topology 
+EIGRP-IPv4 Topology Table for AS(1)/ID(192.168.0.2)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status 
+
+P 172.16.2.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/2
+P 172.16.3.0/24, 1 successors, FD is 3072
+        via 172.16.2.2 (3072/2816), GigabitEthernet0/2
+P 172.16.1.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 172.16.4.0/24, 1 successors, FD is 3328
+        via 172.16.2.2 (3328/3072), GigabitEthernet0/2
+```
+
+RT2
+```
+RT2#show ip eigrp topology 
+EIGRP-IPv4 Topology Table for AS(1)/ID(192.168.0.4)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status 
+
+P 172.16.2.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 172.16.3.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/2
+P 172.16.1.0/24, 1 successors, FD is 3072
+        via 172.16.2.1 (3072/2816), GigabitEthernet0/1
+P 172.16.4.0/24, 1 successors, FD is 3072
+        via 172.16.3.3 (3072/2816), GigabitEthernet0/2
+```
+
+RT3
+```
+RT3#show ip eigrp topology 
+EIGRP-IPv4 Topology Table for AS(1)/ID(192.168.0.5)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status 
+
+P 172.16.2.0/24, 1 successors, FD is 3072
+        via 172.16.3.2 (3072/2816), GigabitEthernet0/1
+P 172.16.3.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 172.16.1.0/24, 1 successors, FD is 3328
+        via 172.16.3.2 (3328/3072), GigabitEthernet0/1
+P 172.16.4.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/2
+```
