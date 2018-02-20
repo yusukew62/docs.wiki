@@ -649,8 +649,11 @@ SW1#show run | inc default-gateway
 
 ## 7.RIP
 
-下記の構成  
+**試す構成**
+
+```
 SV1-(gi0/2)RT1(gi0/1)-(gi0/1)RT2(gi0/2)-(gi0/1)RT3(gi0/2)-SV2
+```
 
 Interfaceに設定したIPアドレスを確認
 ```
@@ -661,7 +664,9 @@ GigabitEthernet0/1         172.16.2.1      YES manual up                    up
 GigabitEthernet0/2         172.16.1.1      YES manual up                    up      
 Loopback0                  192.168.0.1     YES NVRAM  up                    up
 ```
-RIPの設定
+
+**RIPの設定**
+
 ```
 RT1#conf t
 RT1(config)#router rip
@@ -669,7 +674,9 @@ RT1(config-router)#version 2
 RT1(config-router)#network 172.16.0.0
 RT1(config-router)#passive-interface gi 0/2
 ```
-設定の確認  
+
+**設定の確認**
+
 ```
 RT1#show run | sec router rip
 router rip
@@ -677,7 +684,9 @@ router rip
  passive-interface GigabitEthernet0/2
  network 172.16.0.0
 ```
-ルーティングの確認
+
+**ルーティングの確認**
+
 ```
 RT1#show ip route rip
 Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
@@ -696,7 +705,9 @@ Gateway of last resort is not set
 R        172.16.3.0/24 [120/1] via 172.16.2.2, 00:00:17, GigabitEthernet0/1
 R        172.16.4.0/24 [120/2] via 172.16.2.2, 00:00:17, GigabitEthernet0/1
 ```
-各種パラメータと現在の値の確認
+
+**各種パラメータと現在の値の確認**
+
 ```
 RT1#show ip protocols | sec rip
 Routing Protocol is "rip"
@@ -719,7 +730,9 @@ Routing Protocol is "rip"
     172.16.2.2           120      00:00:26
   Distance: (default is 120)
 ```
-RIPデータベースの確認
+
+**RIPデータベースの確認**
+
 ```
 RT1#show ip rip database 
 172.16.0.0/16    auto-summary
@@ -730,33 +743,10 @@ RT1#show ip rip database
 172.16.4.0/24
     [2] via 172.16.2.2, 00:00:18, GigabitEthernet0/1
 ```
-RIPのデバッグでパケット確認
-```
-RT1#debug ip rip 
-RIP protocol debugging is on
-```
-アップデート情報の受信
-```
-RT1#
-*Jan 13 12:22:15.508: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
-*Jan 13 12:22:15.509:      172.16.3.0/24 via 0.0.0.0 in 1 hops
-*Jan 13 12:22:15.509:      172.16.4.0/24 via 0.0.0.0 in 2 hops
-```
-アップデート情報の送信
-```
-RT1#
-*Jan 13 12:22:26.622: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/1 (172.16.2.1)
-*Jan 13 12:22:26.622: RIP: build update entries
-*Jan 13 12:22:26.623:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
-```
-アップデート情報でデフォルトルートの配布（オプション）  
-RT1の対向のRT2のgi0/1のネクストホップをデフォルトゲートウェイに指定
-```
-RT1(config)#ip route 0.0.0.0 0.0.0.0 172.16.2.2
-RT1(config)#router rip
-RT1(config-router)#default-information originate 
-```
-ルーティングを確認(RT1)
+
+**ルーティング確認**
+
+RT1
 ```
 RT1#show ip route rip
 （割愛）
@@ -766,7 +756,8 @@ Gateway of last resort is 172.16.2.2 to network 0.0.0.0
 R        172.16.3.0/24 [120/1] via 172.16.2.2, 00:00:01, GigabitEthernet0/1
 R        172.16.4.0/24 [120/2] via 172.16.2.2, 00:00:01, GigabitEthernet0/1
 ```
-ルーティングを確認(RT2)
+
+RT2
 ```
 RT2#show ip route rip
 （割愛）
@@ -777,7 +768,8 @@ R*    0.0.0.0/0 [120/1] via 172.16.2.1, 00:00:15, GigabitEthernet0/1
 R        172.16.1.0/24 [120/1] via 172.16.2.1, 00:00:15, GigabitEthernet0/1
 R        172.16.4.0/24 [120/1] via 172.16.3.3, 00:00:06, GigabitEthernet0/2
 ```
-ルーティングを確認(RT3)
+
+RT3
 ```
 RT3#show ip route rip
 （割愛）
@@ -789,26 +781,72 @@ R        172.16.1.0/24 [120/2] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
 R        172.16.2.0/24 [120/1] via 172.16.3.2, 00:00:18, GigabitEthernet0/1
 ```
 
+**RIPのオプション**
+
+アップデート情報でデフォルトルートの配布  
+RT1の対向のRT2のgi0/1のネクストホップをデフォルトゲートウェイに指定
+```
+RT1(config)#ip route 0.0.0.0 0.0.0.0 172.16.2.2
+RT1(config)#router rip
+RT1(config-router)#default-information originate 
+```
+
+**RIPのトラブルシューティング**
+
+デバッグでパケット確認
+```
+RT1#debug ip rip 
+RIP protocol debugging is on
+```
+
+アップデート情報の受信
+```
+RT1#
+*Jan 13 12:22:15.508: RIP: received v2 update from 172.16.2.2 on GigabitEthernet0/1
+*Jan 13 12:22:15.509:      172.16.3.0/24 via 0.0.0.0 in 1 hops
+*Jan 13 12:22:15.509:      172.16.4.0/24 via 0.0.0.0 in 2 hops
+```
+
+アップデート情報の送信
+```
+RT1#
+*Jan 13 12:22:26.622: RIP: sending v2 update to 224.0.0.9 via GigabitEthernet0/1 (172.16.2.1)
+*Jan 13 12:22:26.622: RIP: build update entries
+*Jan 13 12:22:26.623:   172.16.1.0/24 via 0.0.0.0, metric 1, tag 0
+```
+
 ## 8.セキュリティ
 
-CDPの停止
+**CDPの停止**
+
 ```
 RT1(config)#no cdp run
 RT1(config)#no ^Z
 RT1#show cdp neighbors 
 % CDP is not enabled
 ```
-httpサーバの停止、httpsサーバの起動（WebUIを使用する場合）
+
+**httpサーバの停止**
+
 ```
 RT1(config)#no ip http server
+```
+
+**httpsサーバの起動（WebUIを使用する場合）**
+
+```
 RT1(config)#ip http secure-server
 ```
-TCP/UDPスモールサーバの無効化
+
+**TCP/UDPスモールサーバの無効化**
+
 ```
 RT1(config)#no service tcp-small-servers 
 RT1(config)#no service udp-small-servers 
 ```
-有効状態のサービス確認
+
+**有効状態のサービス確認**
+
 ```
 RT1#show control-plane host open-ports 
 Active internet connections (servers and established)
@@ -824,11 +862,14 @@ Prot               Local Address             Foreign Address                  Se
 
 ### 9-1.CDP
 
-CDPの有効化
+**CDPの有効化**
+
 ```
 RT1(config)#cdp run
 ```
-CDPのグローバルな情報の確認
+
+**CDPのグローバルな情報の確認**
+
 ```
 RT1#show cdp 
 Global CDP information:
@@ -836,7 +877,9 @@ Global CDP information:
         Sending a holdtime value of 180 seconds
         Sending CDPv2 advertisements is  enabled
 ```
-CDPネイバー情報の表示
+
+**CDPネイバー情報の表示**
+
 ```
 RT1#show cdp neighbors 
 Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
@@ -849,7 +892,9 @@ RT2.virl.info    Gig 0/0           166              R B             Gig 0/0
 
 Total cdp entries displayed : 2
 ```
-CDPで取得した詳細情報の確認
+
+**CDPで取得した詳細情報の確認**
+
 ```
 RT1#show cdp neighbors detail 
 -------------------------
@@ -893,7 +938,9 @@ Management address(es):
 
 Total CDP entries displayed : 2
 ```
-CDPのインタフェース情報の表示
+
+**CDPのインタフェース情報の表示**
+
 ```
 RT1#show cdp interface 
 GigabitEthernet0/0 is up, line protocol is up
@@ -913,7 +960,9 @@ GigabitEthernet0/2 is up, line protocol is up
  interfaces up          : 3
  interfaces down        : 0
 ```
-CDPのトラフィック情報の表示
+
+**CDPのトラフィック情報の表示**
+
 ```
 RT1#show cdp traffic 
 CDP counters :
@@ -926,11 +975,14 @@ CDP counters :
 
 ### 9-2.LLDP
 
-LLDPの有効化
+**LLDPの有効化**
+
 ```
 RT1(config)#lldp run
 ```
-LLDPのグローバルな情報の確認
+
+**LLDPのグローバルな情報の確認**
+
 ```
 RT1#show lldp 
 
@@ -940,7 +992,9 @@ Global LLDP Information:
     LLDP hold time advertised is 120 seconds
     LLDP interface reinitialisation delay is 2 seconds
 ```
-LLDPネイバー情報の表示
+
+**LLDPネイバー情報の表示**
+
 ```
 RT1#show lldp neighbors 
 Capability codes:
@@ -953,7 +1007,9 @@ RT2.virl.info       Gi0/0          120        R               Gi0/0
 
 Total entries displayed: 2
 ```
-LLDPで取得した詳細情報の確認
+
+**LLDPで取得した詳細情報の確認**
+
 ```
 RT1#show lldp neighbors detail 
 ------------------------------------------------
@@ -1005,7 +1061,9 @@ Vlan ID: - not advertised
 
 Total entries displayed: 2
 ```
-LLDPのインタフェース情報の表示
+
+**LLDPのインタフェース情報の表示**
+
 ```
 RT1#show lldp interface 
 
@@ -1027,7 +1085,9 @@ GigabitEthernet0/2:
     Tx state: IDLE
     Rx state: WAIT FOR FRAME
 ```
-LLDPのトラフィック情報の表示
+
+**LLDPのトラフィック情報の表示**
+
 ```
 RT1#show lldp traffic 
 
@@ -1043,11 +1103,14 @@ LLDP traffic statistics:
 
 ### 9-3.名前解決
 
-名前とIPアドレスのマッピング
+**名前とIPアドレスのマッピング**
+
 ```
 RT1(config)#ip host RT2 10.0.0.13
 ```
-hostsの表示
+
+**hostsの表示**
+
 ```
 RT1#show hosts
 Default domain is virl.info
@@ -1063,7 +1126,8 @@ RT2                       None  (perm, OK)  0   IP    10.0.0.13
 
 ### 9-4.telnet
 
-接続状況の確認
+**接続状況の確認**
+
 ```
 RT2#show users
     Line       User       Host(s)              Idle       Location
@@ -1072,19 +1136,25 @@ RT2#show users
 
   Interface    User               Mode         Idle     Peer Address
 ```
-telnetセッションの中断
+
+**telnetセッションの中断**
+
 ```
 RT2(config)# （Ctl+Shift+6キーを同時押下後、xキーを押下）
 RT1#
 ```
-直前のtelnetセッションの再開
+
+**直前のtelnetセッションの再開**
+
 ```
 RT1#resume
 [Resuming connection 1 to RT2 ... ]
 
 RT2(config)#
 ```
-特定のtelnetセッションの再開  
+
+**特定のtelnetセッションの再開**
+
 RT1からRT2のセッション３へ接続後、セッション中断を行い直前セッションがセッション３であることを確認
 ```
 RT1#show sessions
@@ -1107,7 +1177,9 @@ Conn Host                Address             Byte  Idle Conn Name
    4 RT2                 10.0.0.13              0     1 
    5 RT2                 10.0.0.13              0     1 
 ```
-リモートデバイスでセッションの終了  
+
+**リモートデバイスでセッションの終了**
+
 リモートデバイス側でexit or logout
 ```
 RT2>
@@ -1132,7 +1204,9 @@ Conn Host                Address             Byte  Idle Conn Name
    3 RT2                 10.0.0.13              0     0 
 *  4 RT2                 10.0.0.13              0     0 
 ```
-クライアント側でリモートデバイスのセッションを切断
+
+**クライアント側でリモートデバイスのセッションを切断**
+
 ```
 RT1#show sessions
 Conn Host                Address             Byte  Idle Conn Name
@@ -1140,14 +1214,6 @@ Conn Host                Address             Byte  Idle Conn Name
    2 RT2                 10.0.0.13              0     2 
    3 RT2                 10.0.0.13              0     2 
 *  4 RT2                 10.0.0.13              0     0 
-
-RT1#disco
-RT1#disconnect ?
-  <1-4>  The number of an active network connection
-  WORD   The name of an active network connection
-  qdm    Disconnect QDM web-based clients
-  ssh    Disconnect an active SSH connection
-  <cr>
 
 RT1#disconnect 4
 Closing connection to RT2 [confirm]
@@ -1157,6 +1223,7 @@ Conn Host                Address             Byte  Idle Conn Name
    2 RT2                 10.0.0.13              0     2 
 *  3 RT2                 10.0.0.13              0     2 
 ```
+
 サーバ側でセッションを切断（ただし自分自身のセッションを切断はできない）
 ```
 RT2#show users
@@ -1177,6 +1244,7 @@ RT2#show users
 
   Interface    User               Mode         Idle     Peer Address
 ```
+
 サーバ側からセッション切断した場合、クライアント側にはセッションは残っているようにみえる  
 セッションを再開しようとするとエラーが表示される
 ```
@@ -1198,43 +1266,62 @@ Conn Host                Address             Byte  Idle Conn Name
 
 ### 9-5.syslog
 
-syslogサーバの設定
+**syslogサーバの設定**
+
 ```
 RT1(config)#logging 10.0.0.6
 ```
+
 ファシリティはデフォルトでlocal7であることがわかる
 ```
 root@server-1:~# tcpdump -i eth1 -nn port 514
 22:33:05.061821 IP 10.0.0.5.57392 > 10.0.0.6.514: SYSLOG local7.info, length: 117
 ```
-syslogファシリティの変更
+
+**syslogファシリティの変更**
+
 ```
 RT1(config)#logging facility syslog
 ```
+
 ファシリティがsyslogへ変更されたことを確認
 ```
 22:36:54.779254 IP 10.0.0.5.57392 > 10.0.0.6.514: SYSLOG syslog.notice, length: 81
 ```
+
 コンソールへのロギング出力の無効
 ```
 RT1(config)#no logging console
 ```
-コンソールへのロギングをシビリティを指定（ここでは1:Alert、デフォルトは7:Debug）
+
+**コンソールへのロギングをシビリティを指定**
+
+ここでは1:Alert、デフォルトは7:Debug
 ```
 RT1(config)#logging console 1
 ```
-syslogサーバへ転送するシビリティレベルを設定（ここでは2:Critical
+
+**syslogサーバへ転送するシビリティレベルを設定**
+
+ここでは2:Critical
 ```
 RT1(config)#logging trap 2
 ```
-ロギングバッファサイズを4096-2147483647の範囲から選択（ここでは4096）
+
+**ロギングバッファサイズを設定**
+
+4096-2147483647の範囲から選択、ここでは4096に設定
 ```
 RT1(config)#logging buffered 4096
 ```
-ロギングバッファのシビリティを0-6の範囲で選択（ここでは6:information）
+
+**ロギングバッファのシビリティを設定**
+
+0-6の範囲で選択、ここでは6:information
 ```
 RT1(config)#logging buffered 6
 ```
+
 ロギングバッファを表示
 ```
 RT1#show logging 
@@ -1274,7 +1361,9 @@ Log Buffer (4096 bytes):
 *Jan 21 00:11:46.177: %SYS-5-LOG_CONFIG_CHANGE: Buffer logging: level debugging, xml disabled, filtering disabled, size (4096)
 *Jan 21 00:11:51.504: %SYS-5-CONFIG_I: Configured from console by console
 ```
-CPU使用率確認
+
+**CPU使用率確認**
+
 ```
 RT1#show processes 
 CPU utilization for five seconds: 2%/0%; one minute: 3%; five minutes: 2%
@@ -1291,41 +1380,52 @@ CPU utilization for five seconds: 2%/0%; one minute: 3%; five minutes: 2%
   10 Mwe   19FD25            1          1    100031404/32000  0 Crash writer  
 （割愛）  
 ```
-システムクロックの表示  
+
+**システムクロックの表示**
+
 先頭に"*"が付いている場合は時刻が正確ではない
 ```
 RT1#show clock
 *01:06:42.576 UTC Sun Jan 21 2018
 Time source is hardware calendar
 ```
-手動でシステムクロックを設定
+
+**手動でシステムクロックを設定**
+
 ```
 RT1#clock set 10:11:00 21 Jan 2018
 ```
+
 手動設定されたことがわかる
 ```
 RT1#show clock detail
 10:12:55.267 UTC Sun Jan 21 2018
 Time source is user configuration
 ```
-タイムゾーンをUTCからJST（UTC+9）に修正する  
+
+**タイムゾーンをUTCからJST（UTC+9）に変更**
+
 先にタイムゾーンを設定した後に時刻を設定する
 ```
 RT1(config)#clock timezone JST 9
 RT1#clock set 10:20:00 21 Jan 2018
 ```
+
 UTCからJFTに変更したことがわかる
 ```
 RT1#show clock detail             
 10:20:03.766 JST Sun Jan 21 2018
 Time source is user configuration
 ```
+
 ハードウェアクロックの確認
 ```
 RT1#show calendar 
 10:24:33 JST Sun Jan 21 2018
 ```
-ソフトウェアクロックをハードウェアクロックに同期
+
+**ソフトウェアクロックをハードウェアクロックに同期**
+
 ```
 RT1#clock update-calendar 
 ```
@@ -1355,6 +1455,7 @@ RT1#show version
 
 Configuration register is 0x0
 ```
+
 Cisco IOSファイルシステム（IFS）のファイルシステムの表示
 ```
 RT1#show file systems 
@@ -1373,7 +1474,8 @@ File Systems:
 
 ### 10-3.IOSの命名規則
 
-IOSのバージョン表記
+**IOSのバージョン表記**
+
 ```
 Version 15.6(3)M2
 バージョン番号:15.6
@@ -1381,7 +1483,9 @@ Version 15.6(3)M2
 トレイン：M（M:拡張メンテナンスリリース、Tは標準メンテナンスリリース）
 リビルト番号：2（機能追加なしでBugfixを行った回数）
 ```
-IOSイメージの命名規則
+
+**IOSイメージの命名規則**
+
 ```
 vios-adventerprisek9-m
 プラットフォーム：vios
@@ -1398,6 +1502,7 @@ RT1#show flash:
 267  147988420 Mar 29 2017 09:00:00 +09:00 vios-adventerprisek9-m
 （割愛）
 ```
+
 tftpサーバへのIOSイメージのバックアップ
 ```
 RT1#copy flash: tftp:
@@ -1468,13 +1573,14 @@ Time source is NTP
 
 ### 11-1.IPv6アドレス手動設定
 
-IPv6のIFの無効
+**IPv6のIFの無効**
+
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#no ipv6 address 2001:DB8:A:0:1:1:0:A/126
 ```
 
-IPv6アドレスの手動設定（インターフェイスIDは手動設定）
+**IPv6アドレスの手動設定(インターフェイスIDは手動設定)**
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0:A/126
@@ -1485,7 +1591,8 @@ GigabitEthernet0/2     [up/up]
     2001:DB8:A:0:1:1:0:A
 ```
 
-IPv6アドレスの手動設定（インターフェイスIDはeui-64で自動生成）
+**IPv6アドレスの手動設定（インターフェイスIDはeui-64で自動生成）**
+
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address 2001:DB8:A:0:1:1:0::/126 eui-64
@@ -1496,7 +1603,8 @@ GigabitEthernet0/2     [up/up]
     2001:DB8:A:0:1:1:0:3
 ```
 
-リンクローカルアドレスの設定
+**リンクローカルアドレスの設定**
+
 ```
 RT1(config)#int gi 0/2
 RT1(config-if)#ipv6 address FE80::F816:3EFF:FE8B:C0F7 link-local
@@ -1504,10 +1612,14 @@ RT1(config-if)#ipv6 address FE80::F816:3EFF:FE8B:C0F7 link-local
 
 ### 11-2.IPv6アドレスの自動設定
 
+**RAの設定**
+
 RT1にRA（ルータ広告）の設定
 ```
 RT1(config)#ipv6 unicast-routing 
 ```
+
+**RAを受信してIPv6の自動設定**
 
 RT2のgi0/1はRAを受信してIPv6の自動設定をするよう設定
 ```
@@ -1537,6 +1649,8 @@ RT2#
 
 ### 11-4.RIPngの設定
 
+**RIPngの設定**
+
 RT1にRIPngの設定（RT2も同様に設定する）
 ```
 RT1(config)#ipv6 router rip RIPng
@@ -1545,6 +1659,8 @@ RT1(config-if)#ipv6 rip RIPng enable
 RT1(config-if)#int gi 0/2
 RT1(config-if)#ipv6 rip RIPng enable
 ```
+
+**RIPngの確認**
 
 IPv6のRIPngの確認
 ```
@@ -1564,7 +1680,8 @@ RIP process "RIPng", port 521, multicast-group FF02::9, pid 48
     None
 ```
 
-IPv6ルーティングの確認
+**IPv6ルーティングの確認**
+
 ```
 RT1#show ipv6 route rip
 IPv6 Routing Table - default - 7 entries
@@ -1581,14 +1698,16 @@ R   2001:DB8:A:0:1:1:0:C/126 [120/2]
      via FE80::F816:3EFF:FE5B:AD6D, GigabitEthernet0/2
 ```
 
-IPv6のネクストホップの確認
+**IPv6のネクストホップの確認**
+
 ```
 RT1#show ipv6 rip next-hops 
  RIP process "RIPng", Next Hops
   FE80::F816:3EFF:FE5B:AD6D/GigabitEthernet0/2 [2 paths]
 ```
 
-RIPngの経路情報の確認
+**RIPngの経路情報の確認**
+
 ```
 RT1#show ipv6 rip database 
 RIP process "RIPng", local RIB
