@@ -1473,6 +1473,8 @@ RIP process "RIPng", local RIB
 
 ## 12.EIGRP
 
+### 12-1.EIGRPの設定
+
 **インタフェースの設定**
 
 RT1のインタフェース設定
@@ -1518,6 +1520,8 @@ RT3(config-router)#network 172.16.3.0 0.0.0.255
 RT3(config-router)#network 172.16.4.0 0.0.0.255
 ```
 
+### 12-2.EIGRPの確認
+
 **eigrpのルーティングプロトコル情報の確認**
 
 IPルーティングプロトコルに関するパラメータ確認
@@ -1540,6 +1544,16 @@ Routing Protocol is "eigrp 1"
       Maximum path: 4
       Maximum hopcount 100
       Maximum metric variance 1
+
+  Automatic Summarization: disabled
+  Maximum path: 4
+  Routing for Networks:
+    172.16.1.0/24
+    172.16.0.0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.2.2            90      00:12:32
+  Distance: internal 90 external 170
 ```
 
 **eigrpの各ネイバーの情報を確認**
@@ -1754,4 +1768,95 @@ EIGRP-IPv4 Topology Entry for AS(1)/ID(192.168.0.2) for 172.16.4.0/24
         Minimum MTU is 1500
         Hop count is 2
         Originating router is 192.168.0.5
+```
+
+**eigrpの送受信パケット数の確認**
+
+RT1
+```
+RT1#show ip eigrp traffic 
+EIGRP-IPv4 Traffic Statistics for AS(1)
+  Hellos sent/received: 1002/493
+  Updates sent/received: 5/7
+  Queries sent/received: 0/0
+  Replies sent/received: 0/0
+  Acks sent/received: 4/4
+  SIA-Queries sent/received: 0/0
+  SIA-Replies sent/received: 0/0
+  Hello Process ID: 119
+  PDM Process ID: 99
+  Socket Queue: 0/10000/1/0 (current/max/highest/drops)
+  Input Queue: 0/10000/1/0 (current/max/highest/drops)
+```
+
+### 12-3.EIGRPのオプション設定
+
+**パッシブインタフェース**
+
+パッシブインタフェースの設定
+```
+RT1(config)#router eigrp 1
+RT1(config-router)#passive-interface gi 0/1
+```
+
+パッシブインタフェースの確認
+```
+RT1#show ip protocols 
+（割愛）
+Routing Protocol is "eigrp 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Default networks flagged in outgoing updates
+  Default networks accepted from incoming updates
+  EIGRP-IPv4 Protocol for AS(1)
+    Metric weight K1=1, K2=0, K3=1, K4=0, K5=0
+    Soft SIA disabled
+    NSF-aware route hold timer is 240
+    Router-ID: 192.168.0.2
+    Topology : 0 (base) 
+      Active Timer: 3 min
+      Distance: internal 90 external 170
+      Maximum path: 4
+      Maximum hopcount 100
+      Maximum metric variance 1
+
+  Automatic Summarization: disabled
+  Maximum path: 4
+  Routing for Networks:
+    172.16.1.0/24
+    172.16.0.0
+  Passive Interface(s):
+    GigabitEthernet0/1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    172.16.2.2            90      00:50:06
+  Distance: internal 90 external 170
+```
+
+**自動経路集約**
+
+自動経路集約の設定
+```
+RT1(config-router)#auto-summary 
+```
+
+### 12-4.EIGRPのトラブルシューティング
+
+**eigrpのパケット**
+
+eigrpのパケット確認
+```
+RT1#debug eigrp packets 
+    (UPDATE, REQUEST, QUERY, REPLY, HELLO, UNKNOWN, PROBE, ACK, STUB, SIAQUERY, SIAREPLY)
+EIGRP Packet debugging is on
+RT1#
+*Feb 20 00:03:20.749: EIGRP: Received HELLO on Gi0/2 - paklen 20 nbr 172.16.2.2
+*Feb 20 00:03:20.750:   AS 1, Flags 0x0:(NULL), Seq 0/0 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/0
+*Feb 20 00:03:21.330: EIGRP: Sending HELLO on Gi0/1 - paklen 20
+*Feb 20 00:03:21.330:   AS 1, Flags 0x0:(NULL), Seq 0/0 interfaceQ 0/0 iidbQ un/rely 0/0
+RT1#
+*Feb 20 00:03:24.736: EIGRP: Sending HELLO on Gi0/2 - paklen 20
+*Feb 20 00:03:24.736:   AS 1, Flags 0x0:(NULL), Seq 0/0 interfaceQ 0/0 iidbQ un/rely 0/0
+*Feb 20 00:03:25.260: EIGRP: Received HELLO on Gi0/2 - paklen 20 nbr 172.16.2.2
+*Feb 20 00:03:25.260:   AS 1, Flags 0x0:(NULL), Seq 0/0 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/0
 ```
