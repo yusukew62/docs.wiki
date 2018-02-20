@@ -4,20 +4,27 @@
 
 ### 1-1.管理アクセス共通設定
 
-ホスト名変更
+**ホスト名変更**
+
 ```
 Router(config)#hostname RT1
 ```
-割り込みメッセージのコマンド再表示
+
+**割り込みメッセージのコマンド再表示**
+
 ```
 RT1(config)#line con 0
 RT1(config-line)#logging synchronous 
 ```
-セッションタイムアウト時間の変更
+
+**セッションタイムアウト時間の変更**
+
 ```
 RT1(config-line)#exec-timeout 720
 ```
-コンソール接続のパスワード設定
+
+**コンソール接続のパスワード設定**
+
 ```
 RT1(config-line)#password cisco_con    
 RT1(config-line)#login
@@ -25,14 +32,18 @@ RT1(config-line)#login
 
 ### 1-2.パスワード設定
 
-イネーブルパスワードの設定
+**イネーブルパスワードの設定**
+
 ```
 RT1(config)#enable password cisco_enable
 ```
-イネーブルシークレットパスワードの設定
+
+**イネーブルシークレットパスワードの設定**
+
 ```
 RT1(config)#enable secret cisco_enable_secret
 ```
+
 イネーブルシークレットパスワードは暗号化されて保存される  
 イネーブルシークレットとイネーブルを同時に設定した場合イネーブルシークレットが優先
 ```
@@ -40,6 +51,7 @@ RT1#show run | sec enable
 enable secret 5 $1$pF.7$2rr.iWh5uspggJCXFnRqs/
 enable password cisco_enable
 ```
+
 既存の平文パスワードを暗号化する場合は下記のとおり
 ```
 RT1(config)#enable password cisco_enable
@@ -47,10 +59,17 @@ RT1(config)#service password-encryption
 RT1(config)#do show run | sec enable    
 enable password 7 094F471A1A0A2817050D06262E
 ```
-特権レベルの確認
+
+**特権レベルの確認**
+
+ユーザモードの特権レベルの確認
 ```
 RT1>show privilege
 Current privilege level is 1
+```
+
+enableモードの特権レベルの確認
+```
 RT1>en
 RT1#show privilege
 Current privilege level is 15
@@ -65,10 +84,12 @@ RT1(config-line)#password cisco_vty
 RT1(config-line)#login
 RT1(config-line)#transport input telnet
 ```
+
 ユーザアカウントを作成
 ```
 RT1(config)#username permit password permit
 ```
+
 ローカル認証の有効化
 ```
 RT1(config)#line con 0
@@ -79,13 +100,17 @@ RT1(config-line)#login local
 
 ### 1-4.ssh接続設定
 
-ホスト名の設定、ユーザアカウントの設定、ドメインの設定
+**ホスト名/ユーザアカウント/ドメイン名の設定**
+
 ```
 iosv-1(config)#hostname RT1
 RT1(config)#username permit password permit
 RT1(config)#ip domain-name yusukew62.net
 ```
-秘密鍵の作成（ここではkey-sizeは1024bitで作成）
+
+**秘密鍵の作成**
+
+ここではkey-sizeは1024bitで作成
 ```
 RT1(config)#crypto key generate rsa 
 % You already have RSA keys defined named RT1.yusukew62.net.
@@ -94,16 +119,23 @@ How many bits in the modulus [512]: 1024
 % Generating 1024 bit RSA keys, keys will be non-exportable...
 [OK] (elapsed time was 1 seconds)
 ```
-SSHバージョンの設定
+
+**SSHバージョンの設定**
+
 ```
 RT1(config)#ip ssh version 2
 ```
-vty接続時のssh許可、ローカル認証の設定
+
+**vty接続時のssh許可、ローカル認証の設定**
+
 ```
 RT1(config)#line vty 0 4
 RT1(config-line)#transport input ssh 
 RT1(config-line)#login local
 ```
+
+**設定確認**
+
 作成した秘密鍵・公開鍵の確認
 ```
 RT1#show crypto key mypubkey rsa
@@ -132,6 +164,7 @@ Temporary key
   123690BF 30F7B1FB 2B3EAAEE 90973CC4 9B34227E 4B2F3412 171D847B 6D0EE097 
   204E173C 308FC65B AEEB7397 BDF01AC2 CEE6A954 77EBFFC2 41020301 0001
 ```
+
 sshの設定情報の確認
 ```
 RT1#show ip ssh
@@ -148,6 +181,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAAgQCnJ0I06hI6K/CrwCw04bJ6OTiacqj7o4SBg7irHtWW
 3Xrf8AvjKBez/y0LPJ5Go8/4ZRTbnqYCkLeGL5wFmTje1EKmehUlxtPXMVutav6twrO8P8RrXEPsZOxH
 BxjYkz6p9TzrwF5A82Rs7pupohbLXZUI5O1wnLZcUOQsyED42w==                            
 ```
+
 ssh接続状態を確認（下記は対向のRT2からSSH接続している）
 ```
 RT1#show ssh
@@ -155,6 +189,9 @@ Connection Version Mode Encryption  Hmac         State                 Username
 0          1.99     IN   aes128-ctr  hmac-sha1    Session started       permit
 0          1.99     OUT  aes128-ctr  hmac-sha1    Session started       permit
 ```
+
+**動作確認**
+
 RT2からRT1(10.0.0.9)へのssh接続
 ```
 RT2#ssh -l permit 10.0.0.9
@@ -163,15 +200,19 @@ Password:
 （メッセージは割愛）
 RT1>  
 ```
+
 ACLを使用したvtyのアクセス制御  
 10.0.0.100からのアクセスのみ許可するACLを作成し、vtyにACL適用
 ```
+
 RT1(config)#access-list 1 permit 10.0.0.100
 RT1(config)#line vty 0 4
 RT1(config-line)#access-class 1 in 
 ```
+
 再度RT2(10.0.0.10）からssh接続すると接続拒否されることを確認
 ```
+
 RT2#ssh -l permit 10.0.0.9
 % Connection refused by remote host
 ```
@@ -207,7 +248,7 @@ RT1(config-if)#no shutdown
 ### 2-2.DHCPクライアント
 
 Fa1をDHCPクライアントとしてIPアドレス取得
-```text
+```
 RT1(config)#int fa 1
 RT1(config-if)#ip address dhcp
 RT1(config-if)#no shutdown
@@ -223,30 +264,43 @@ RT1(config-if)#speed auto
 
 ## 3.DHCPサーバ
 
-DHCPプールの作成
+**DHCPプールの作成**
+
 ```
 RT1(config)#ip dhcp pool LANUser
 ```
-ネットワークアドレスの指定
+
+**ネットワークアドレスの指定**
+
 ```
 RT1(dhcp-config)#network 172.16.20.0 255.255.255.0
 ```
-デフォルトゲートウェイの指定
+
+**デフォルトゲートウェイの指定**
+
 ```
 RT1(dhcp-config)#default-router 172.16.20.254
 ```
-DHCPオプションの設定
+
+**DHCPオプション設定**
+
+ドメイン名
 ```
 RT1(dhcp-config)#domain-name yusukew62.com
 ```
-リース期間の設定（オプション）
+
+リース期間の設定
 ```
 RT1(dhcp-config)#lease 0 12
 ```
+
 除外するIPアドレスの指定
 ```
 RT1(config)#ip dhcp excluded-address 172.16.20.101 172.16.20.254
 ```
+
+**動作確認**
+
 DHCPプールの表示、アドレスバインディング情報の表示、アドレス競合の表示
 ```
 RT1#show ip dhcp pool
@@ -258,26 +312,34 @@ RT1#show ip dhcp conflict
 
 ### 4-1.スタティックNAT
 
-Fa0.10をOutsideとして設定
+**Outside設定**
+
+fa0.10をOutsideとして設定
 ```text
 RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
-Fa0.20をInsideとして設定
+**Inside設定**
+
+fa0.20をInsideとして設定
 ```text
 RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
-Fa0.20の172.16.20.1をFa0.10の172.16.10.2へNAT変換
-```text
+**スタティックNAT変換設定**
+
+fa0.20の172.16.20.1をfa0.10の172.16.10.2へNAT変換
+```
 RT1(config)#ip nat inside source static 172.16.20.1 172.16.10.2
 ```
 
+**動作確認**
+
 PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
 NAT変換を確認
-```text
+```
 RT1#show ip nat translations
 Pro Inside global      Inside local       Outside local      Outside global
 icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
@@ -286,24 +348,44 @@ icmp 172.16.10.2:1     172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 
 ### 4-2.ダイナミックNAT
 
-Fa0.10をOutsideとして設定
-```text
+**Outside設定**
+
+fa0.10をOutsideとして設定
+```
 RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
-Fa0.20をInsideとして設定
-```text
+**Inside設定**
+
+fa0.20をInsideとして設定
+```
 RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
-172.16.10.4～172.16.10.7をPoolアドレスとして作成  
+**ACLリストの作成**
+
 変換対象となる内部ローカルアドレスをACLで指定  
-```text
+```
+RT1(config)#access-list 1 permit 172.16.10.0 0.0.0.255
+```
+
+**Poolアドレス作成**
+
+172.16.10.4～172.16.10.7をPoolアドレスとして作成  
+```
 RT1(config)#ip nat pool DNAT 172.16.10.4 172.16.10.7 netmask 255.255.255.248
+```
+
+**NAT対象のACLリストと適用するPoolアドレスの指定**
+
+変換対象となる内部ローカルアドレスをACLで指定  
+```
 RT1(config)#ip nat inside source list 1 pool DNAT
 ```
+
+**動作確認**
 
 PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
 NAT変換を確認
@@ -319,27 +401,47 @@ udp 172.16.10.4:53     172.16.10.254:53   172.16.10.1:63636  172.16.10.1:63636
 
 ### 5-1.プールに定義されたアドレスを使用して変換したPAT
 
-Fa0.10をOutsideとして設定
-```text
+**Outside設定**
+
+fa0.10をOutsideとして設定
+```
 RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
-Fa0.20をInsideとして設定
+**Inside設定**
+
+fa0.20をInsideとして設定
 ```text
 RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
+**ACLリストの作成**
+
+変換対象となる内部ローカルアドレスをACLで指定  
+```
+RT1(config)#access-list 1 permit 172.16.20.0 0.0.0.255
+```
+
+**Poolアドレス設定**
+
 Fa0.20の172.16.10.4をNATプールとして作成
-```text
+```
 RT1(config)#ip nat pool DPAT 172.16.20.4 172.16.20.4 netmask 255.255.255.248
+```
+
+**PAT対象のACLリストと適用するPoolアドレスの指定**
+
+```
 RT1(config)#ip nat inside source list 1 pool DPAT overload
 ```
 
+**動作確認**
+
 PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
 NAT変換を確認
-```text
+```
 RT1#show ip nat translations
 Pro Inside global      Inside local       Outside local      Outside global
 udp 172.16.20.4:1      172.16.10.254:53   172.16.10.1:57134  172.16.10.1:57134
@@ -349,28 +451,40 @@ udp 172.16.20.4:3      172.16.10.254:53   172.16.10.1:62835  172.16.10.1:62835
 
 ### 5-2.外部インターフェイスのアドレスを使用して変換したPAT
 
-Fa0.10をOutsideとして設定
-```text
+**Outside設定**
+
+fa0.10をOutsideとして設定
+```
 RT1(config)#int fa 0.10
 RT1(config-subif)#ip nat outside
 ```
 
-Fa0.20をInsideとして設定
-```text
+**Inside設定**
+
+fa0.20をInsideとして設定
+```
 RT1(config)#int fa 0.20
 RT1(config-subif)#ip nat inside
 ```
 
+**ACLリストの作成**
+
 変換対象となる内部ローカルアドレスをACLで指定  
-PATの定義  
-```text
+```
 RT1(config)#access-list 1 permit 172.16.20.0 0.0.0.255
+```
+
+**PAT対象のACLリストと適用するPoolアドレスの指定**
+
+```
 RT1(config)#ip nat inside source list 1 int fa 0.10 overload
 ```
 
+**動作確認**
+
 PCのIPを172.16.20.1へ設定し、対向機器172.16.10.1へping  
 NAT変換を確認
-```text
+```
 RT1#show ip nat translations
 Pro Inside global      Inside local       Outside local      Outside global
 icmp 172.16.10.254:1   172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
@@ -386,90 +500,103 @@ icmp 172.16.10.254:1   172.16.20.1:1      172.16.10.1:1      172.16.10.1:1
 
 ### 6-2.ルータの設定
 
-管理VLAN用サブインタフェースの作成
-```text
+**管理VLAN用サブインタフェースの作成**
+
+```
 RT1(config)#int fa 0.1
 RT1(config-subif)#encapsulation dot1q 1
 RT1(config-subif)#ip address 172.16.1.254 255.255.255.0
 ```
 
-VLAN10用サブインタフェースの作成
-```text
+**VLAN10用サブインタフェースの作成**
+
+```
 RT1(config)#int fa 0.10
 RT1(config-subif)#encapsulation dot1q 10
 RT1(config-subif)#ip address 172.16.10.254 255.255.255.0
 ```
 
-VLAN20用サブインタフェースの作成
-```text
+**VLAN20用サブインタフェースの作成**
+
+```
 RT1(config)#int fa 0.20
 RT1(config-subif)#encapsulation dot1q 20
 RT1(config-subif)#ip address 172.16.20.254 255.255.255.0
 ```
 
-ネイティブVLAN用サブインタフェースの作成
-```text
+**ネイティブVLAN用サブインタフェースの作成**
+
+```
 RT1(config)#int fa 0.99
 RT1(config-subif)#encapsulation dot1q 99 native
 ```
 
-インタフェースの有効化
-```text
+**インタフェースの有効化**
+
+```
 RT1(config)#int fa 0
 RT1(config-if)#no shutdown
 ```
 
 ### 6-3.スイッチの設定
 
-VLANの作成
-```text
+**VLANの作成**
+
+```
 SW1(config)#vlan 10,20,99
 ```
 
-Fa0/1-3はアクセスポート（Fa0/1は管理VLAN用、Fa0/2-3はVLAN用）  
-Fa0/4はトランクポート
-```text
+**アクセスポートの指定**
+
+fa0/1-3はアクセスポート（Fa0/1は管理VLAN用、Fa0/2-3はVLAN用）  
+fa0/4はトランクポート
+```
 SW1(config)#int range fa 0/1 - 3
 SW1(config-if-range)#switchport mode access
 ```
 
-Fa0/2-3のアクセスポートにVLANを割り当てる  
-Fa0/2
-```text
+**vlanメンバーシップ**
+
+fa0/2-3のアクセスポートにVLANを割り当てる  
+fa0/2
+```
 SW1(config)#int fa 0/2
 SW1(config-if)#switchport access vlan 10
 ```
 
-Fa0/3
-```text
+fa0/3
+```
 SW1(config)#int fa 0/3
 SW1(config-if)#switchport access vlan 20
 ```
 
-Fa0/4
-```text
+**トランクポートの設定**
+
+fa0/4
+```
 SW1(config)#int fa 0/4
 SW1(config-if)#switchport mode trunk
 SW1(config-if)#switchport nonegotiate
 SW1(config-if)#switchport trunk native vlan 99
 ```
 
-Fa0/1
-```text
+fa0/1
+```
 SW1(config)#int vlan 1
 SW1(config-if)#ip address 172.16.1.100 255.255.255.0
 SW1(config-if)#no shutdown
 ```
 
-デフォルトゲートウェイの設定
-```text
+**デフォルトゲートウェイの設定**
+
+```
 SW1(config)#ip default-gateway 172.16.1.254
 ```
 
 ### 6-4.PCの設定
 
 Windowsでの場合
-```text
+```
 1.PCへLANケーブルを刺す
 2.ネットワークアダプターの設定からIPアドレスを設定する
 3.WindowsファイアウォールでICMPv4を許可する
@@ -479,44 +606,44 @@ Windowsでの場合
 ### 6-5.ルータの確認
 
 IPアドレスの確認
-```text
+```
 RT1#show ip int bri
 ```
 
 ルーティングの確認
-```text
+```
 RT1#show ip route | inc 172
 ```
 
 サブインタフェースで受信されたパケット数の確認
-```text
+```
 RT1#show vlans
 ```
 
 ### 6-6.スイッチの確認
 
 トランクポートの確認
-```text
+```
 SW1#show int trunk
 ```
 
 アクセスポートの確認
-```text
+```
 SW1#show int switchport
 ```
 
 VLANとアクセスポートの確認
-```text
+```
 SW1#show vlan brief
 ```
 
 管理用VLANの確認
-```text
+```
 SW1#show int vlan 1
 ```
 
 デフォルトゲートウェイの確認
-```text
+```
 SW1#show run | inc default-gateway
 ```
 
