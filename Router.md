@@ -1682,3 +1682,76 @@ P 172.16.1.0/24, 1 successors, FD is 3328
 P 172.16.4.0/24, 1 successors, FD is 2816
         via Connected, GigabitEthernet0/2
 ```
+
+**特定ネットワークの詳細情報を表示**
+
+RT1で172.16.1.0/24
+```
+RT1#show ip eigrp topology 172.16.1.0 255.255.255.0
+EIGRP-IPv4 Topology Entry for AS(1)/ID(192.168.0.2) for 172.16.1.0/24
+  State is Passive, Query origin flag is 1, 1 Successor(s), FD is 2816
+  Descriptor Blocks:
+  0.0.0.0 (GigabitEthernet0/1), from Connected, Send flag is 0x0
+      Composite metric is (2816/0), route is Internal
+      Vector metric:
+        Minimum bandwidth is 1000000 Kbit
+        Total delay is 10 microseconds
+        Reliability is 255/255
+        Load is 1/255
+        Minimum MTU is 1500
+        Hop count is 0
+        Originating router is 192.168.0.2
+```
+
+RT1で172.16.2.0/24
+```
+RT1#show ip eigrp topology 172.16.2.0 255.255.255.0
+EIGRP-IPv4 Topology Entry for AS(1)/ID(192.168.0.2) for 172.16.2.0/24
+  State is Passive, Query origin flag is 1, 1 Successor(s), FD is 2816
+  Descriptor Blocks:
+  0.0.0.0 (GigabitEthernet0/2), from Connected, Send flag is 0x0
+      Composite metric is (2816/0), route is Internal
+      Vector metric:
+        Minimum bandwidth is 1000000 Kbit
+        Total delay is 10 microseconds
+        Reliability is 255/255
+        Load is 1/255
+        Minimum MTU is 1500
+        Hop count is 0
+        Originating router is 192.168.0.2
+```
+
+RT1で172.16.3.0/24
+```
+RT1#show ip eigrp topology 172.16.3.0 255.255.255.0
+EIGRP-IPv4 Topology Entry for AS(1)/ID(192.168.0.2) for 172.16.3.0/24
+  State is Passive, Query origin flag is 1, 1 Successor(s), FD is 3072
+  Descriptor Blocks:
+  172.16.2.2 (GigabitEthernet0/2), from 172.16.2.2, Send flag is 0x0
+      Composite metric is (3072/2816), route is Internal
+      Vector metric:
+        Minimum bandwidth is 1000000 Kbit
+        Total delay is 20 microseconds
+        Reliability is 253/255
+        Load is 1/255
+        Minimum MTU is 1500
+        Hop count is 1
+        Originating router is 192.168.0.4
+```
+
+RT1で172.16.4.0/24
+```
+EIGRP-IPv4 Topology Entry for AS(1)/ID(192.168.0.2) for 172.16.4.0/24
+  State is Passive, Query origin flag is 1, 1 Successor(s), FD is 3328
+  Descriptor Blocks:
+  172.16.2.2 (GigabitEthernet0/2), from 172.16.2.2, Send flag is 0x0
+      Composite metric is (3328/3072), route is Internal
+      Vector metric:
+        Minimum bandwidth is 1000000 Kbit
+        Total delay is 30 microseconds
+        Reliability is 251/255
+        Load is 1/255
+        Minimum MTU is 1500
+        Hop count is 2
+        Originating router is 192.168.0.5
+```
