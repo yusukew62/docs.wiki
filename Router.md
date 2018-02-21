@@ -2106,3 +2106,169 @@ RT1#
 *Feb 20 00:03:25.260: EIGRP: Received HELLO on Gi0/2 - paklen 20 nbr 172.16.2.2
 *Feb 20 00:03:25.260:   AS 1, Flags 0x0:(NULL), Seq 0/0 interfaceQ 0/0 iidbQ un/rely 0/0 peerQ un/rely 0/0
 ```
+
+## 13.OSPF
+
+### 13-1.OSPF設定
+
+**OSPF設定**
+
+```
+RT1(config)#router ospf 1
+RT1(config-router)#network 172.16.0.0 0.0.255.255 area 0
+```
+
+**OSPFオプション設定**
+
+ルータIDの設定
+```
+RT1(config-router)#router-id 1.1.1.1
+```
+
+### 13-2.OSPF設定確認
+
+**ルーティングプロトコルの確認**
+
+```
+RT1#show ip protocols 
+（割愛）
+Routing Protocol is "ospf 1"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  Router ID 1.1.1.1
+  Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+  Maximum path: 4
+  Routing for Networks:
+    172.16.0.0 0.0.255.255 area 0
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+    Gateway         Distance      Last Update
+    3.3.3.3              110      00:00:54
+    192.168.0.4          110      00:51:10
+    172.16.4.3           110      00:39:54
+  Distance: (default is 110)
+```
+
+**OSPFネイバー情報の確認**
+
+```
+RT1#show ip ospf neighbor 
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:38    172.16.2.2      GigabitEthernet0/2
+```
+
+**OSPFのルーティング確認**
+
+```
+RT1#show ip route ospf
+（割愛）
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+O        172.16.3.0/24 [110/2] via 172.16.2.2, 00:03:44, GigabitEthernet0/2
+O        172.16.4.0/24 [110/3] via 172.16.2.2, 00:03:34, GigabitEthernet0/2
+```
+
+**OSPFインタフェースの確認**
+
+RT1
+```
+RT1#show ip ospf int bri
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi0/2        1     0               172.16.2.1/24      1     BDR   1/1
+Gi0/1        1     0               172.16.1.1/24      1     DR    0/0
+```
+
+RT2
+```
+RT2#show ip ospf int bri
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi0/2        2     0               172.16.3.2/24      1     BDR   1/1
+Gi0/1        2     0               172.16.2.2/24      1     DR    1/1
+```
+
+RT3
+```
+RT3#show ip ospf int bri
+Interface    PID   Area            IP Address/Mask    Cost  State Nbrs F/C
+Gi0/2        3     0               172.16.4.3/24      1     DR    0/0
+Gi0/1        3     0               172.16.3.3/24      1     DR    1/1
+```
+
+**OSPFのデータベース情報確認**
+
+```
+RT1#show ip ospf database 
+
+            OSPF Router with ID (1.1.1.1) (Process ID 1)
+
+                Router Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum Link count
+1.1.1.1         1.1.1.1         444         0x8000000A 0x00F5DC 2
+2.2.2.2         2.2.2.2         423         0x8000000F 0x005F9F 2
+3.3.3.3         3.3.3.3         420         0x8000000A 0x0006B4 2
+172.16.4.3      172.16.4.3      790         0x80000005 0x004E03 2
+
+                Net Link States (Area 0)
+
+Link ID         ADV Router      Age         Seq#       Checksum
+172.16.2.2      2.2.2.2         450         0x80000001 0x002A3B
+172.16.3.3      3.3.3.3         431         0x80000001 0x004B0C
+```
+
+**OSPF情報の確認**
+
+```
+RT1#show ip ospf
+ Routing Process "ospf 1" with ID 1.1.1.1
+ Start time: 00:09:48.545, Time elapsed: 01:05:01.107
+ Supports only single TOS(TOS0) routes
+ Supports opaque LSA
+ Supports Link-local Signaling (LLS)
+ Supports area transit capability
+ Supports NSSA (compatible with RFC 3101)
+ Supports Database Exchange Summary List Optimization (RFC 5243)
+ Event-log enabled, Maximum number of events: 1000, Mode: cyclic
+ Router is not originating router-LSAs with maximum metric
+ Initial SPF schedule delay 5000 msecs
+ Minimum hold time between two consecutive SPFs 10000 msecs
+ Maximum wait time between two consecutive SPFs 10000 msecs
+ Incremental-SPF disabled
+ Minimum LSA interval 5 secs
+ Minimum LSA arrival 1000 msecs
+ LSA group pacing timer 240 secs
+ Interface flood pacing timer 33 msecs
+ Retransmission pacing timer 66 msecs
+ EXCHANGE/LOADING adjacency limit: initial 300, process maximum 300
+ Number of external LSA 0. Checksum Sum 0x000000
+ Number of opaque AS LSA 0. Checksum Sum 0x000000
+ Number of DCbitless external and opaque AS LSA 0
+ Number of DoNotAge external and opaque AS LSA 0
+ Number of areas in this router is 1. 1 normal 0 stub 0 nssa
+ Number of areas transit capable is 0
+ External flood list length 0
+ IETF NSF helper support enabled
+ Cisco NSF helper support enabled
+ Reference bandwidth unit is 100 mbps
+    Area BACKBONE(0)
+        Number of interfaces in this area is 2
+        Area has no authentication
+        SPF algorithm last executed 00:07:48.278 ago
+        SPF algorithm executed 7 times
+        Area ranges are
+        Number of LSA 6. Checksum Sum 0x021F79
+        Number of opaque link LSA 0. Checksum Sum 0x000000
+        Number of DCbitless LSA 0
+        Number of indication LSA 0
+        Number of DoNotAge LSA 0
+        Flood list length 0
+```
+
+### 13-3.OSPFトラブルシュート
+
+**helloパケット**
+
+```
+*Feb 21 03:12:42.775: OSPF-2 HELLO Gi0/1: Send hello to 224.0.0.5 area 0 from 172.16.2.2
+*Feb 21 03:12:42.778: OSPF-2 HELLO Gi0/2: Send hello to 224.0.0.5 area 0 from 172.16.3.2
+```
