@@ -2515,3 +2515,219 @@ Tunnel0 is up, line protocol is up
      0 unknown protocol drops
      0 output buffer failures, 0 output buffers swapped out
 ```
+
+## 15.eBGP
+
+### 15-1.eBGP設定
+
+**インタフェースの設定**
+
+RT1
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#ip addr 172.16.1.1 255.255.255.0
+```
+
+RT2
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ip addr 172.16.1.2 255.255.255.0
+RT2(config)#int gi 0/2
+RT2(config-if)#ip addr 172.16.2.2 255.255.255.0
+```
+
+RT3
+```
+RT3(config)#int gi 0/1
+RT3(config-if)#ip addr 172.16.2.3 255.255.255.0
+```
+
+**eBGP設定**
+
+RT1
+```
+RT1(config)#router bgp 10
+RT1(config-router)#neighbor 172.16.1.2 remote-as 20
+```
+
+RT2
+```
+RT2(config)#router bgp 20
+RT2(config-router)#neighbor 172.16.1.1 remote-as 10
+RT2(config-router)#neighbor 172.16.2.3 remote-as 30
+```
+
+RT3
+```
+RT3(config)#router bgp 30
+RT3(config-router)#neighbor 172.16.2.2 remote-as 20
+```
+
+**eBGP設定確認**
+
+RT1
+```
+RT1#show ip bgp summary 
+BGP router identifier 192.168.0.1, local AS number 10
+BGP table version is 1, main routing table version 1
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+172.16.1.2      4           20       7       7        1    0    0 00:02:47        0
+```
+
+RT2
+```
+RT2#show ip bgp summary 
+BGP router identifier 192.168.0.2, local AS number 20
+BGP table version is 1, main routing table version 1
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+172.16.1.1      4           10       7       7        1    0    0 00:02:56        0
+172.16.2.3      4           30       5       3        1    0    0 00:01:20        0
+```
+
+RT3
+```
+RT3#show ip bgp summary 
+BGP router identifier 192.168.0.3, local AS number 30
+BGP table version is 1, main routing table version 1
+
+Neighbor        V           AS MsgRcvd MsgSent   TblVer  InQ OutQ Up/Down  State/PfxRcd
+172.16.2.2      4           20       3       5        1    0    0 00:01:27        0
+```
+
+**ネイバーの詳細情報を確認**
+
+```
+RT1#show ip bgp neighbors 172.16.1.2
+BGP neighbor is 172.16.1.2,  remote AS 20, external link
+  BGP version 4, remote router ID 192.168.0.2
+  BGP state = Established, up for 00:10:04
+  Last read 00:00:21, last write 00:00:19, hold time is 180, keepalive interval is 60 seconds
+  Neighbor sessions:
+    1 active, is not multisession capable (disabled)
+  Neighbor capabilities:
+    Route refresh: advertised and received(new)
+    Four-octets ASN Capability: advertised and received
+    Address family IPv4 Unicast: advertised and received
+    Enhanced Refresh Capability: advertised and received
+    Multisession Capability: 
+    Stateful switchover support enabled: NO for session 1
+  Message statistics:
+    InQ depth is 0
+    OutQ depth is 0
+    
+                         Sent       Rcvd
+    Opens:                  1          1
+    Notifications:          0          0
+    Updates:                1          1
+    Keepalives:            13         13
+    Route Refresh:          0          0
+    Total:                 15         15
+  Do log neighbor state changes (via global configuration)
+  Default minimum time between advertisement runs is 30 seconds
+
+ For address family: IPv4 Unicast
+  Session: 172.16.1.2
+  BGP table version 1, neighbor version 1/0
+  Output queue size : 0
+  Index 1, Advertise bit 0
+  1 update-group member
+  Slow-peer detection is disabled
+  Slow-peer split-update-group dynamic is disabled
+                                 Sent       Rcvd
+  Prefix activity:               ----       ----
+    Prefixes Current:               0          0
+    Prefixes Total:                 0          0
+    Implicit Withdraw:              0          0
+    Explicit Withdraw:              0          0
+    Used as bestpath:             n/a          0
+    Used as multipath:            n/a          0
+    Used as secondary:            n/a          0
+          
+                                   Outbound    Inbound
+  Local Policy Denied Prefixes:    --------    -------
+    Total:                                0          0
+  Number of NLRIs in the update sent: max 0, min 0
+  Last detected as dynamic slow peer: never
+  Dynamic slow peer recovered: never
+  Refresh Epoch: 1
+  Last Sent Refresh Start-of-rib: never
+  Last Sent Refresh End-of-rib: never
+  Last Received Refresh Start-of-rib: never
+  Last Received Refresh End-of-rib: never
+                                       Sent       Rcvd
+        Refresh activity:              ----       ----
+          Refresh Start-of-RIB          0          0
+          Refresh End-of-RIB            0          0
+
+  Address tracking is enabled, the RIB does have a route to 172.16.1.2
+  Connections established 1; dropped 0
+  Last reset never
+  External BGP neighbor configured for connected checks (single-hop no-disable-connected-check)
+  Interface associated: GigabitEthernet0/1 (peering address in same link)
+  Transport(tcp) path-mtu-discovery is enabled
+  Graceful-Restart is disabled
+  SSO is disabled
+Connection state is ESTAB, I/O status: 1, unread input bytes: 0            
+Connection is ECN Disabled, Mininum incoming TTL 0, Outgoing TTL 1
+Local host: 172.16.1.1, Local port: 179
+Foreign host: 172.16.1.2, Foreign port: 33380
+Connection tableid (VRF): 0
+Maximum output segment queue size: 50
+
+Enqueued packets for retransmit: 0, input: 0  mis-ordered: 0 (0 bytes)
+
+Event Timers (current time is 0x1269AA):
+Timer          Starts    Wakeups            Next
+Retrans            14          0             0x0
+TimeWait            0          0             0x0
+AckHold            14         11             0x0
+SendWnd             0          0             0x0
+KeepAlive           0          0             0x0
+GiveUp              0          0             0x0
+PmtuAger            0          0             0x0
+DeadWait            0          0             0x0
+Linger              0          0             0x0
+ProcessQ            0          0             0x0
+
+iss: 3081074458  snduna: 3081074786  sndnxt: 3081074786
+irs: 1470156664  rcvnxt: 1470156992
+
+sndwnd:  16057  scale:      0  maxrcvwnd:  16384
+rcvwnd:  16057  scale:      0  delrcvwnd:    327
+
+SRTT: 846 ms, RTTO: 1975 ms, RTV: 1129 ms, KRTT: 0 ms
+minRTT: 4 ms, maxRTT: 1000 ms, ACK hold: 200 ms
+uptime: 604226 ms, Sent idletime: 19518 ms, Receive idletime: 19316 ms 
+Status Flags: passive open, gen tcbs
+Option Flags: nagle, path mtu capable
+IP Precedence value : 6
+
+Datagrams (max data segment is 1460 bytes):
+Rcvd: 30 (out of order: 0), with data: 15, total data bytes: 327
+Sent: 29 (retransmit: 0, fastretransmit: 0, partialack: 0, Second Congestion: 0), with data: 15, total data bytes: 327
+
+ Packets received in fast path: 0, fast processed: 0, slow path: 0
+ fast lock acquisition failures: 0, slow path: 0
+TCP Semaphore      0x0C5BBEAC  FREE 
+```
+
+**プロトコル情報の確認**
+
+```
+RT1#show ip protocols 
+（割愛）
+Routing Protocol is "bgp 10"
+  Outgoing update filter list for all interfaces is not set
+  Incoming update filter list for all interfaces is not set
+  IGP synchronization is disabled
+  Automatic route summarization is disabled
+  Neighbor(s):
+    Address          FiltIn FiltOut DistIn DistOut Weight RouteMap
+    172.16.1.2                                           
+  Maximum path: 1
+  Routing Information Sources:
+    Gateway         Distance      Last Update
+  Distance: external 20 internal 200 local 200
+```
