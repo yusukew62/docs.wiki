@@ -2118,14 +2118,36 @@ RT1(config)#router ospf 1
 RT1(config-router)#network 172.16.0.0 0.0.255.255 area 0
 ```
 
-**OSPFオプション設定**
+## 13-2.OSPFオプション設定
 
-ルータIDの設定
+**ルータIDの設定**
+
+ルータIDの設定後はospfプロセスのクリアが必要
 ```
 RT1(config-router)#router-id 1.1.1.1
+% OSPF: Reload or use "clear ip ospf process" command, for this to take effect
 ```
 
-### 13-2.OSPF設定確認
+ospfプロセスのクリア
+```
+RT1#clear ip ospf process 
+Reset ALL OSPF processes? [no]: yes
+```
+
+**パッシブインタフェース**
+
+```
+RT1(config-router)#passive-interface gi 0/1
+```
+
+**プライオリティの変更**
+
+```
+RT1(config)#int gi 0/2
+RT1(config-if)#ip ospf priority 10
+```
+
+### 13-3.OSPF設定確認
 
 **ルーティングプロトコルの確認**
 
@@ -2140,12 +2162,13 @@ Routing Protocol is "ospf 1"
   Maximum path: 4
   Routing for Networks:
     172.16.0.0 0.0.255.255 area 0
+  Passive Interface(s):
+    GigabitEthernet0/1
   Routing Information Sources:
     Gateway         Distance      Last Update
-    Gateway         Distance      Last Update
-    3.3.3.3              110      00:00:54
-    192.168.0.4          110      00:51:10
-    172.16.4.3           110      00:39:54
+    3.3.3.3              110      00:17:25
+    192.168.0.4          110      01:07:41
+    172.16.4.3           110      00:56:24
   Distance: (default is 110)
 ```
 
@@ -2264,7 +2287,34 @@ RT1#show ip ospf
         Flood list length 0
 ```
 
-### 13-3.OSPFトラブルシュート
+**ospfインタフェースの確認**
+
+```
+RT1#show ip ospf int gi 0/2
+GigabitEthernet0/2 is up, line protocol is up 
+  Internet Address 172.16.2.1/24, Area 0, Attached via Network Statement
+  Process ID 1, Router ID 1.1.1.1, Network Type BROADCAST, Cost: 1
+  Topology-MTID    Cost    Disabled    Shutdown      Topology Name
+        0           1         no          no            Base
+  Transmit Delay is 1 sec, State BDR, Priority 1
+  Designated Router (ID) 2.2.2.2, Interface address 172.16.2.2
+  Backup Designated router (ID) 1.1.1.1, Interface address 172.16.2.1
+  Timer intervals configured, Hello 10, Dead 40, Wait 40, Retransmit 5
+    oob-resync timeout 40
+    Hello due in 00:00:08
+  Supports Link-local Signaling (LLS)
+  Cisco NSF helper support enabled
+  IETF NSF helper support enabled
+  Index 1/2/2, flood queue length 0
+  Next 0x0(0)/0x0(0)/0x0(0)
+  Last flood scan length is 1, maximum is 2
+  Last flood scan time is 0 msec, maximum is 1 msec
+  Neighbor Count is 1, Adjacent neighbor count is 1 
+    Adjacent with neighbor 2.2.2.2  (Designated Router)
+  Suppress hello for 0 neighbor(s)
+```
+
+### 13-4.OSPFトラブルシュート
 
 **helloパケット**
 
