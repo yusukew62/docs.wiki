@@ -2322,3 +2322,196 @@ GigabitEthernet0/2 is up, line protocol is up
 *Feb 21 03:12:42.775: OSPF-2 HELLO Gi0/1: Send hello to 224.0.0.5 area 0 from 172.16.2.2
 *Feb 21 03:12:42.778: OSPF-2 HELLO Gi0/2: Send hello to 224.0.0.5 area 0 from 172.16.3.2
 ```
+
+## 14.GRE
+
+### 14-1.GRE設定
+
+**インタフェース設定**
+
+RT1
+```
+RT1(config)#int gi 0/1
+RT1(config-if)#ip addr 172.16.1.1 255.255.255.0
+RT1(config)#int gi 0/2
+RT1(config-if)#ip addr 172.16.2.1 255.255.255.0
+```
+
+RT2
+```
+RT2(config)#int gi 0/1
+RT2(config-if)#ip addr 172.16.2.2 255.255.255.0
+RT2(config)#int gi 0/2
+RT2(config-if)#ip addr 172.16.3.2 255.255.255.0
+```
+
+RT3
+```
+RT3(config)#int gi 0/1
+RT3(config-if)#ip addr 172.16.3.3 255.255.255.0
+RT3(config)#int gi 0/2
+RT3(config-if)#ip addr 172.16.4.3 255.255.255.0
+```
+
+**ospf設定***
+
+RT1
+```
+RT1(config)#router ospf 1
+RT1(config-router)#router-id 1.1.1.1
+RT1(config-router)#network 172.16.0.0 0.0.255.255 area 0
+RT1(config-router)#passive-interface gi 0/1
+```
+
+RT2
+```
+RT2(config)#router ospf 2
+RT2(config-router)#router-id 2.2.2.2
+RT2(config-router)#network 172.16.0.0 0.0.255.255 area 0
+```
+
+RT3
+```
+RT3(config)#router ospf 3
+RT3(config-router)#router-id 3.3.3.3
+RT3(config-router)#network 172.16.0.0 0.0.255.255 area 0
+RT3(config-router)#passive-interface gi 0/2
+```
+
+**GRE Tunnel設定**
+
+RT1
+```
+RT1(config)#int tun 0
+RT1(config-if)#tun mode gre ip
+RT1(config-if)#tun source 172.16.2.1
+RT1(config-if)#tun destination 172.16.3.3
+RT1(config-if)#ip addr 10.0.0.1 255.255.255.0
+```
+
+RT3
+```
+RT3(config)#int tun 0
+RT3(config-if)#tun mode gre ip
+RT3(config-if)#tun source 172.16.3.3
+RT3(config-if)#tun destination 172.16.2.1
+RT3(config-if)#ip addr 10.0.0.3 255.255.255.0
+```
+
+**ospf neighborの確認**
+
+RT1
+```
+RT1#show ip ospf neighbor 
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/DR         00:00:36    172.16.2.2      GigabitEthernet0/2
+```
+
+RT2
+```
+RT2#show ip ospf neighbor 
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+3.3.3.3           1   FULL/DR         00:00:34    172.16.3.3      GigabitEthernet0/2
+1.1.1.1           1   FULL/BDR        00:00:30    172.16.2.1      GigabitEthernet0/1
+```
+
+RT3
+```
+RT3#show ip ospf neighbor 
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+2.2.2.2           1   FULL/BDR        00:00:35    172.16.3.2      GigabitEthernet0/1
+```
+
+**ルーティングの確認**
+
+RT1
+```
+RT1#show ip route
+（割愛）
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.0.0.0/24 is directly connected, Tunnel0　★
+L        10.0.0.1/32 is directly connected, Tunnel0　★
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+C        172.16.1.0/24 is directly connected, GigabitEthernet0/1
+L        172.16.1.1/32 is directly connected, GigabitEthernet0/1
+C        172.16.2.0/24 is directly connected, GigabitEthernet0/2
+L        172.16.2.1/32 is directly connected, GigabitEthernet0/2
+O        172.16.3.0/24 [110/2] via 172.16.2.2, 00:31:27, GigabitEthernet0/2
+O        172.16.4.0/24 [110/3] via 172.16.2.2, 00:31:17, GigabitEthernet0/2
+      192.168.0.0/32 is subnetted, 1 subnets
+C        192.168.0.1 is directly connected, Loopback0
+```
+
+RT2
+```
+RT2#show ip route
+（割愛）
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+O        172.16.1.0/24 [110/2] via 172.16.2.1, 00:34:01, GigabitEthernet0/1
+C        172.16.2.0/24 is directly connected, GigabitEthernet0/1
+L        172.16.2.2/32 is directly connected, GigabitEthernet0/1
+C        172.16.3.0/24 is directly connected, GigabitEthernet0/2
+L        172.16.3.2/32 is directly connected, GigabitEthernet0/2
+O        172.16.4.0/24 [110/2] via 172.16.3.3, 00:33:33, GigabitEthernet0/2
+      192.168.0.0/32 is subnetted, 1 subnets
+C        192.168.0.5 is directly connected, Loopback0
+```
+
+RT3
+```
+RT3#show ip route
+（割愛）
+      10.0.0.0/8 is variably subnetted, 2 subnets, 2 masks
+C        10.0.0.0/24 is directly connected, Tunnel0　★
+L        10.0.0.3/32 is directly connected, Tunnel0　★
+      172.16.0.0/16 is variably subnetted, 6 subnets, 2 masks
+O        172.16.1.0/24 [110/3] via 172.16.3.2, 00:35:25, GigabitEthernet0/1
+O        172.16.2.0/24 [110/2] via 172.16.3.2, 00:35:25, GigabitEthernet0/1
+C        172.16.3.0/24 is directly connected, GigabitEthernet0/1
+L        172.16.3.3/32 is directly connected, GigabitEthernet0/1
+C        172.16.4.0/24 is directly connected, GigabitEthernet0/2
+L        172.16.4.3/32 is directly connected, GigabitEthernet0/2
+      192.168.0.0/32 is subnetted, 1 subnets
+C        192.168.0.4 is directly connected, Loopback0
+```
+
+**tunnelインタフェースの確認**
+
+RT1
+```
+RT1#show int tun 0
+Tunnel0 is up, line protocol is up 
+  Hardware is Tunnel
+  Internet address is 10.0.0.1/24
+  MTU 17916 bytes, BW 100 Kbit/sec, DLY 50000 usec, 
+     reliability 255/255, txload 1/255, rxload 1/255
+  Encapsulation TUNNEL, loopback not set
+  Keepalive not set
+  Tunnel linestate evaluation up
+  Tunnel source 172.16.2.1, destination 172.16.3.3
+  Tunnel protocol/transport GRE/IP
+    Key disabled, sequencing disabled
+    Checksumming of packets disabled
+  Tunnel TTL 255, Fast tunneling enabled
+  Tunnel transport MTU 1476 bytes
+  Tunnel transmit bandwidth 8000 (kbps)
+  Tunnel receive bandwidth 8000 (kbps)
+  Last input never, output never, output hang never
+  Last clearing of "show interface" counters 00:36:23
+  Input queue: 0/75/0/0 (size/max/drops/flushes); Total output drops: 0
+  Queueing strategy: fifo
+  Output queue: 0/0 (size/max)
+  5 minute input rate 0 bits/sec, 0 packets/sec
+  5 minute output rate 0 bits/sec, 0 packets/sec
+     0 packets input, 0 bytes, 0 no buffer
+     Received 0 broadcasts (0 IP multicasts)
+     0 runts, 0 giants, 0 throttles 
+     0 input errors, 0 CRC, 0 frame, 0 overrun, 0 ignored, 0 abort
+     0 packets output, 0 bytes, 0 underruns
+     0 output errors, 0 collisions, 0 interface resets
+     0 unknown protocol drops
+     0 output buffer failures, 0 output buffers swapped out
+```
