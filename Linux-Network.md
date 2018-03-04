@@ -2,6 +2,8 @@
 
 ## Socket
 
+### File Descriptor
+
 sample code
 ```c
 #include <stdio.h>
@@ -94,4 +96,40 @@ Access: (0777/srwxrwxrwx)  Uid: (    0/    root)   Gid: (    0/    root)
 Access: 1970-01-01 09:00:00.000000000 +0900
 Modify: 1970-01-01 09:00:00.000000000 +0900
 Change: 1970-01-01 09:00:00.000000000 +0900
+```
+
+### インターネットプロトコル(INET)
+
+以下のヘッダファイルに定義されている
+```
+/usr/include/linux/in.h
+```
+
+sockaddr_in構造体
+```c
+/* Structure describing an Internet (IP) socket address. */
+#define __SOCK_SIZE__   16              /* sizeof(struct sockaddr)      */
+struct sockaddr_in {
+  sa_family_t           sin_family;     /* Address family               */
+  __be16                sin_port;       /* Port number                  */
+  struct in_addr        sin_addr;       /* Internet address             */
+
+  /* Pad to size of `struct sockaddr'. */
+  unsigned char         __pad[__SOCK_SIZE__ - sizeof(short int) -
+                        sizeof(unsigned short int) - sizeof(struct in_addr)];
+};
+```
+
+in_addr構造体
+```c
+/* Internet address. */
+struct in_addr {
+        __be32  s_addr;
+};
+```
+
+INADDR_ANY
+```c
+/* Address to accept any incoming messages. */
+#define INADDR_ANY              ((unsigned long int) 0x00000000)
 ```
