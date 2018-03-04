@@ -2,9 +2,33 @@
 
 ## Socket
 
+sample code
+```c
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <errno.h>
+#include <string.h>
 
-```
-# aout=$(ps -ef| grep -v grep | grep a.out| awk '{print $2}'); cd /proc/${aout}
+int main()
+{
+  int sock[10000];
+  int i,j;
+
+  scanf("%d", &j);
+
+  for(i=1; i<1025; i++){
+    sock[i] = socket(AF_INET, SOCK_STREAM, 0);
+    printf("%d: %d\n", i, sock[i]);
+    if(sock[i]<0){
+      printf("%d:%s\n", errno, strerror(errno));
+    }
+  }
+  scanf("%d", &j);
+
+  return 0;
+}
 ```
 
 pidを確認
@@ -16,6 +40,12 @@ pidのprocへ移動
 ```
 # cd /proc/21364/fd
 ```
+
+上記のワンライナー
+```
+# aout=$(ps -ef| grep -v grep | grep a.out| awk '{print $2}'); cd /proc/${aout}
+```
+
 ソケット作成前のFDは0-2の3つ(0:stdin, 1:stdout, 2:stderr)
 ```
 # ll
