@@ -140,19 +140,25 @@ int main()
 
   sock0=socket(AF_INET, SOCK_STREAM, 0);
   if(sock0 < 0){
-    printf("%d: %s\n", errno, strerror(errno));
+    perror("socket");
   }
 
   server.sin_family = AF_INET;
   server.sin_port = htons(12345);
   server.sin_addr.s_addr = INADDR_ANY;
-  if(bind(sock0, (struct sockaddr *) &server, sizeof(server))<0) {
-    printf("%d: %s\n", errno, strerror(errno));
+  if(bind(sock0, (struct sockaddr *) &server, sizeof(server))!=0) {
+    perror("bind");
   }
-  listen(sock0, 5);
+
+  if(listen(sock0, 5)!=0) {
+    perror("listen");
+  }
 
   len = sizeof(client);
   sock = accept(sock0, (struct sockaddr *) &client, &len);
+  if(sock < 0) {
+    perror("socket");
+  }
 
   write(sock, "Hello", 5);
 
@@ -184,7 +190,7 @@ int main()
 
   sock=socket(AF_INET, SOCK_STREAM, 0);
   if(sock < 0) {
-    printf("%d: %s\n", errno, strerror(errno));
+    perror("socket");
   }
 
   client.sin_family = AF_INET;
@@ -192,11 +198,13 @@ int main()
   client.sin_addr.s_addr = inet_addr("127.0.0.1");
 
   if(connect(sock, (struct sockaddr *) &client, sizeof(client))<0) {
-    printf("%d: %s\n", errno, strerror(errno));
+    perror("connect");
   }
 
   memset(buf, 0, sizeof(buf));
   n = read(sock, buf, sizeof(buf));
+
+  printf("%d, %s\n", n, buf);
 
   close(sock);
 
