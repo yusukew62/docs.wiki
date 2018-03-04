@@ -98,6 +98,24 @@ Modify: 1970-01-01 09:00:00.000000000 +0900
 Change: 1970-01-01 09:00:00.000000000 +0900
 ```
 
+straceでシステムコールを確認すると下記のようになっている
+```bash
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 1022
+write(1, "1020: 1022\n", 111020: 1022
+)            = 11
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 1023
+write(1, "1021: 1023\n", 111021: 1023
+)            = 11
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = -1 EMFILE (Too many open files)
+write(1, "1022: -1\n", 91022: -1
+)               = 9
+write(1, "24:Too many open files\n", 2324:Too many open files
+) = 23
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = -1 EMFILE (Too many open files)
+write(1, "1023: -1\n", 91023: -1
+)               = 9
+```
+
 ### インターネットプロトコル(INET)
 
 以下のヘッダファイルに定義されている
@@ -132,4 +150,51 @@ INADDR_ANY
 ```c
 /* Address to accept any incoming messages. */
 #define INADDR_ANY              ((unsigned long int) 0x00000000)
+```
+
+## Server
+
+sample code
+```c
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <errno.h>
+#include <string.h>
+
+int main()
+{
+  int sock0;
+  int len;
+  int sock;
+
+  struct sockaddr_in server;
+  struct sockaddr_in client;
+
+  sock0=socket(AF_INET, SOCK_STREAM, 0);
+  if(sock0 < 0){
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+
+  server.sin_family = AF_INET;
+  server.sin_port = htons(12345);
+  server.sin_addr.s_addr = INADDR_ANY;
+  if(bind(sock0, (struct sockaddr *) &server, sizeof(server))<0) {
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+  printf("%d\n", sizeof(server));
+  listen(sock0, 5);
+
+  len = sizeof(client);
+  sock = accept(sock0, (struct sockaddr *) &client, &len);
+
+  write(sock, "Hello", 5);
+
+  close(sock);
+
+  close(sock0);
+
+  return 0;
+}
 ```
