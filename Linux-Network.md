@@ -2,21 +2,29 @@
 
 ## Socket
 
+
 ```
 # aout=$(ps -ef| grep -v grep | grep a.out| awk '{print $2}'); cd /proc/${aout}
 ```
 
+pidを確認
 ```
 # ps -ef| grep -v grep | grep a.out
 root      21364   1428  0 09:47 pts/0    00:00:00 ./a.out
+```
+pidのprocへ移動
+```
 # cd /proc/21364/fd
+```
+ソケット作成前のFDは0-2の3つ(0:stdin, 1:stdout, 2:stderr)
+```
 # ll
 合計 0
 lrwx------. 1 root root 64  3月  4 09:49 2018 0 -> /dev/pts/0
 lrwx------. 1 root root 64  3月  4 09:49 2018 1 -> /dev/pts/0
 lrwx------. 1 root root 64  3月  4 09:47 2018 2 -> /dev/pts/0
 ```
-
+ソケットはFD番号3から作成され、標準では1023までのため1024を作成する際にエラーが出る
 ```
 # ./a.out
 1: 3
@@ -30,10 +38,13 @@ lrwx------. 1 root root 64  3月  4 09:47 2018 2 -> /dev/pts/0
 1023: -1
 24:Too many open files
 ```
-
+作成されたソケットのファイルを確認
 ```
 # ll | grep 1023
 lrwx------. 1 root root 64  3月  4 09:49 2018 1023 -> socket:[64416]
+```
+FDの1023はシンボリックリンク
+```
 # stat 1023
   File: `1023' -> `socket:[64416]'
   Size: 64              Blocks: 0          IO Block: 1024   シンボリックリンク
@@ -42,6 +53,9 @@ Access: (0700/lrwx------)  Uid: (    0/    root)   Gid: (    0/    root)
 Access: 2018-03-04 09:49:28.151503039 +0900
 Modify: 2018-03-04 09:49:28.134503015 +0900
 Change: 2018-03-04 09:49:28.134503015 +0900
+```
+実体はソケットファイル
+```
 # stat -L 1023
   File: `1023'
   Size: 0               Blocks: 0          IO Block: 4096   ソケット
