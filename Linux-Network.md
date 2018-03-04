@@ -116,7 +116,79 @@ write(1, "1023: -1\n", 91023: -1
 )               = 9
 ```
 
-### インターネットプロトコル(INET)
+## Server
+
+sample code
+```c
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <errno.h>
+#include <string.h>
+
+int main()
+{
+  int sock0;
+  int len;
+  int sock;
+
+  struct sockaddr_in server;
+  struct sockaddr_in client;
+
+  sock0=socket(AF_INET, SOCK_STREAM, 0);
+  if(sock0 < 0){
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+
+  server.sin_family = AF_INET;
+  server.sin_port = htons(12345);
+  server.sin_addr.s_addr = INADDR_ANY;
+  if(bind(sock0, (struct sockaddr *) &server, sizeof(server))<0) {
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+  listen(sock0, 5);
+
+  len = sizeof(client);
+  sock = accept(sock0, (struct sockaddr *) &client, &len);
+
+  write(sock, "Hello", 5);
+
+  close(sock);
+
+  close(sock0);
+
+  return 0;
+}
+```
+
+呼んでいるシステムコールの確認
+```
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 3
+bind(3, {sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("0.0.0.0")}, 16) = 0
+listen(3, 5)
+```
+
+backlogは保留中の接続のキューの最大長を指定する
+```
+int listen(int sockfd, int backlog);
+```
+
+不完全なソケットのキューの最大長は /proc/sys/net/ipv4/tcp_max_syn_backlog を用いて設定できる
+```
+# cat /proc/sys/net/ipv4/tcp_max_syn_backlog
+512
+```
+
+backlog 引き数が /proc/sys/net/core/somaxconn の値よりも大きければ、 backlog の値は暗黙のうちにこの値に切り詰められる
+```
+# cat /proc/sys/net/core/somaxconn
+128
+```
+
+### ライブラリ
+
+#### インターネットプロトコル(INET)
 
 以下のヘッダファイルに定義されている
 ```
@@ -152,49 +224,23 @@ INADDR_ANY
 #define INADDR_ANY              ((unsigned long int) 0x00000000)
 ```
 
-## Server
+#### ソケット
 
-sample code
+listen()が含まれているヘッダファイル
+```
+/usr/include/sys/socket.h
+```
+
+listen()の中身
 ```c
-#include <stdio.h>
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <errno.h>
-#include <string.h>
+extern int listen (int __fd, int __n) __THROW;
 
-int main()
-{
-  int sock0;
-  int len;
-  int sock;
+/* Await a connection on socket FD.
+   When a connection arrives, open a new socket to communicate with it,
+   set *ADDR (which is *ADDR_LEN bytes long) to the address of the connecting
+   peer and *ADDR_LEN to the address's actual length, and return the
+   new socket's descriptor, or -1 for errors.
 
-  struct sockaddr_in server;
-  struct sockaddr_in client;
-
-  sock0=socket(AF_INET, SOCK_STREAM, 0);
-  if(sock0 < 0){
-    printf("%d: %s\n", errno, strerror(errno));
-  }
-
-  server.sin_family = AF_INET;
-  server.sin_port = htons(12345);
-  server.sin_addr.s_addr = INADDR_ANY;
-  if(bind(sock0, (struct sockaddr *) &server, sizeof(server))<0) {
-    printf("%d: %s\n", errno, strerror(errno));
-  }
-  printf("%d\n", sizeof(server));
-  listen(sock0, 5);
-
-  len = sizeof(client);
-  sock = accept(sock0, (struct sockaddr *) &client, &len);
-
-  write(sock, "Hello", 5);
-
-  close(sock);
-
-  close(sock0);
-
-  return 0;
-}
+   This function is a cancellation point and therefore not marked with
+   __THROW.  */
 ```
