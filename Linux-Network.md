@@ -116,7 +116,9 @@ write(1, "1023: -1\n", 91023: -1
 )               = 9
 ```
 
-## Server
+## Server/Client
+
+### Server
 
 sample code
 ```c
@@ -162,12 +164,82 @@ int main()
 }
 ```
 
-呼んでいるシステムコールの確認
+### Client
+
+sample code
+```c
+#include <stdio.h>
+#include <sys/types.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <errno.h>
+#include <string.h>
+
+int main()
+{
+  int sock;
+  struct sockaddr_in client;
+  char buf[32];
+  int n;
+
+  sock=socket(AF_INET, SOCK_STREAM, 0);
+  if(sock < 0) {
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+
+  client.sin_family = AF_INET;
+  client.sin_port = htons(12345);
+  client.sin_addr.s_addr = inet_addr("127.0.0.1");
+
+  if(connect(sock, (struct sockaddr *) &client, sizeof(client))<0) {
+    printf("%d: %s\n", errno, strerror(errno));
+  }
+
+  memset(buf, 0, sizeof(buf));
+  n = read(sock, buf, sizeof(buf));
+
+  close(sock);
+
+  return 0;
+}
 ```
+
+### 動作確認
+
+クライアント側のシステムコール
+```
+# strace ./cl
+socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 3
+connect(3, {sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+read(3, "Hello", 32)                    = 5
+close(3)                                = 0
+```
+
+サーバ側のシステムコール
+```
+# strace ./sv
 socket(PF_INET, SOCK_STREAM, IPPROTO_IP) = 3
 bind(3, {sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("0.0.0.0")}, 16) = 0
-listen(3, 5)
+listen(3, 5)                            = 0
+accept(3, {sa_family=AF_INET, sin_port=htons(37286), sin_addr=inet_addr("127.0.0.1")}, [16]) = 4
+write(4, "Hello", 5)                    = 5
+close(4)                                = 0
+close(3)                                = 0
 ```
+
+クライアント接続前はLISTEN状態
+```
+# netstat -aeen | grep 12345
+tcp        0      0 0.0.0.0:12345               0.0.0.0:*                   LISTEN      0          138406
+```
+
+クライアント接続後はTIME_WAIT状態
+```
+# netstat -aeen | grep 12345
+tcp        0      0 127.0.0.1:12345             127.0.0.1:37286             TIME_WAIT   0          0
+```
+
+**備考**
 
 backlogは保留中の接続のキューの最大長を指定する
 ```
