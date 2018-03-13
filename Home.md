@@ -38,7 +38,7 @@ Note to self
 
 ### 8.Working
 
-[[ITIL]], [[Project Management]], [[Work-Style]], [[System Administration]]
+[[Work-Style]], [[System Administration]], [[Troubleshooting]], [[Project Management]], [[ITIL]]
 
 ### 9.Other
 
