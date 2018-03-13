@@ -36,9 +36,9 @@ Note to self
 
 [[objdump]], [[openssl]], [[readelf]], [[gdb]], [[hexdump]]
 
-### 8.Management
+### 8.Working
 
-[[ITIL]], [[Project Management]], [[Work-Style]]
+[[ITIL]], [[Project Management]], [[Work-Style]], [[System Administration]]
 
 ### 9.Other
 
