@@ -26,7 +26,7 @@ Note to self
 
 ### 5.System-Tool
 
-[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Mercurial]], [[Piwik]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+[[Ansible]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Mercurial]], [[O365]], [[Piwik]], [[RPMBuild]], [[Serverspec]], [[Yum]]
 
 ### 6.Language / Framework
 
