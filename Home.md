@@ -10,7 +10,7 @@ Note to self
 
 ### 1.OS
 
-[[CentOS6]], [[CentOS7]], [[WinSvr2012]], [[VyOS]]
+[[CentOS6]], [[CentOS7]], [[WinSvr2012]], [[WinSvr2016]], [[VyOS]]
 
 ### 2.Virtualization
 
