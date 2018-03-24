@@ -165,3 +165,28 @@ PS C:\Users\Yusuke> Sqrt 2
 2の平方根
 1.4142135623731
 ```
+
+functionの戻り値と型タイプ
+
+```powershell
+PS C:\Users\Yusuke> $result = Sqrt 3
+
+PS C:\Users\Yusuke> $result.Count
+2
+
+PS C:\Users\Yusuke> $result[0]
+3の平方根
+
+PS C:\Users\Yusuke> $result[0].GetType().FullName
+System.String
+
+PS C:\Users\Yusuke> $result[1]
+1.73205080756888
+
+PS C:\Users\Yusuke> $result[1].GetType().FullName
+System.Double
+
+PS C:\Users\Yusuke> $result[2]
+
+PS C:\Users\Yusuke> 
+```
