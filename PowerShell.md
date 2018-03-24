@@ -7,7 +7,7 @@
 * [GitHub - Lerning-PowerShell](https://github.com/PowerShell/PowerShell/tree/master/docs/learning-powershell)
 * [GitHub - PowerShell Beginner’s Guide](https://github.com/PowerShell/PowerShell/blob/master/docs/learning-powershell/powershell-beginners-guide.md)
 
-## 基本操作
+## 1.基本操作
 
 **オブジェクト・変数**
 
@@ -83,4 +83,67 @@ Name                           Value
 Account                        yusukew62                                                                                    
 Name                           Yusuke                                                                                       
 Address                        Tokorozawa    
+```
+
+**if/elseif/else**
+
+```powershell
+PS C:\Users\Yusuke> $grade = 85
+
+PS C:\Users\Yusuke> if ($grade -ge 90) { "Grade: A" } elseif ($grade -ge 65) { "Grade: B" } else { "Grade: C " }
+Grade: B
+```
+
+**for**
+
+```powershell
+PS C:\Users\Yusuke> for ($i = 0; $i -lt 5; $i++) { Write-Output $i }
+0
+1
+2
+3
+4
+```
+
+**foreach**
+
+```powershell
+PS C:\Users\Yusuke> foreach ($i in 0..4) { Write-Output $i }
+0
+1
+2
+3
+4
+```
+
+**while**
+
+```powershell
+PS C:\Users\Yusuke> $i = 0; while ($i -lt 5) { Write-Output $i; $i++ }
+0
+1
+2
+3
+4
+```
+
+**do**
+
+```powershell
+PS C:\Users\Yusuke> $i = 0; do { Write-Output $i; $i++ } while ($i -lt 5)
+0
+1
+2
+3
+4
+```
+
+**switch**
+
+```powershell
+PS C:\Users\Yusuke> $myos = "Win"; switch ($myos) { "MacOS" { $os = "MacOS"} "Win" { $os = "Win" } Default { $os = "Other" }}; Write-Output $os
+Win
+
+PS C:\Users\Yusuke> $myos = "Linux"; switch ($myos) { "MacOS" { $os = "MacOS"} "Win" { $os = "Win" } Default { $os = "Other" }}; Write-Output $os
+Other
 ```
