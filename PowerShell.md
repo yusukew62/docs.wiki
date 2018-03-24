@@ -147,3 +147,21 @@ Win
 PS C:\Users\Yusuke> $myos = "Linux"; switch ($myos) { "MacOS" { $os = "MacOS"} "Win" { $os = "Win" } Default { $os = "Other" }}; Write-Output $os
 Other
 ```
+
+**function**
+
+```powershell
+PS C:\Users\Yusuke> function Sqrt([int]$Value) { Write-Output "${Value}の平方根"; return [Math]::Sqrt($Value)}
+
+PS C:\Users\Yusuke> Sqrt
+0の平方根
+0
+
+PS C:\Users\Yusuke> Sqrt 1
+1の平方根
+1
+
+PS C:\Users\Yusuke> Sqrt 2
+2の平方根
+1.4142135623731
+```
