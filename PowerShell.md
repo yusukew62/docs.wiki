@@ -326,7 +326,25 @@ yusukew62  30 Tokorozawa
 
 ## 2.コマンドレット
 
-エイリアスの確認
+**コマンドレットの検索**
+
+```powershell
+PS C:\Users\Yusuke> Get-Command Get-MsolUser*
+
+CommandType     Name                                               Version    Source                             
+-----------     ----                                               -------    ------                             
+Cmdlet          Get-MsolUser                                       1.1.166.0  MSOnline                           
+Cmdlet          Get-MsolUserByStrongAuthentication                 1.1.166.0  MSOnline                           
+Cmdlet          Get-MsolUserRole                                   1.1.166.0  MSOnline   
+```
+
+**コマンドレットのヘルプ表示**
+
+```powershell
+PS C:\Users\Yusuke> Get-Help Get-Content
+```
+
+**エイリアス表示**
 
 ```powershell
 PS C:\Users\Yusuke> Get-Alias
@@ -342,7 +360,7 @@ Alias           cd -> Set-Location
 （省略）
 ```
 
-オブジェクトのメンバー情報
+**オブジェクトのメンバー情報表示**
 
 ```powershell
 PS C:\Users\Yusuke> Get-ChildItem | Get-Member
@@ -370,16 +388,4 @@ Target                    CodeProperty   System.Collections.Generic.IEnumerable`
 （省略）                                   
 Length                    Property       long Length {get;}                                                      
 Name                      Property       string Name {get;}    
-```
-
-コマンドレットの検索
-
-```powershell
-PS C:\Users\Yusuke> Get-Command Get-MsolUser*
-
-CommandType     Name                                               Version    Source                             
------------     ----                                               -------    ------                             
-Cmdlet          Get-MsolUser                                       1.1.166.0  MSOnline                           
-Cmdlet          Get-MsolUserByStrongAuthentication                 1.1.166.0  MSOnline                           
-Cmdlet          Get-MsolUserRole                                   1.1.166.0  MSOnline   
 ```
