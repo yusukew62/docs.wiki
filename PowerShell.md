@@ -374,18 +374,4 @@ LinkType                  CodeProperty   System.String LinkType{get=GetLinkType;
 Mode                      CodeProperty   System.String Mode{get=Mode;}                                           
 Target                    CodeProperty   System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Ve...
 （省略）                              
-Root                      Property       System.IO.DirectoryInfo Root {get;}                                     
-BaseName                  ScriptProperty System.Object BaseName {get=$this.Name;}                                
-
-
-   TypeName: System.IO.FileInfo
-
-Name                      MemberType     Definition                                                              
-----                      ----------     ----------                                                              
-LinkType                  CodeProperty   System.String LinkType{get=GetLinkType;}                                
-Mode                      CodeProperty   System.String Mode{get=Mode;}                                           
-Target                    CodeProperty   System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Ve...
-（省略）                                   
-Length                    Property       long Length {get;}                                                      
-Name                      Property       string Name {get;}    
 ```
