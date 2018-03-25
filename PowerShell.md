@@ -247,3 +247,12 @@ name yusuke
 age  30        
 addr Tokorozawa
 ```
+
+**フィルター**
+
+```powershell
+PS C:\Users\Yusuke> Write-Output "Hello" | Where-Object { $_ -eq "Hello" }
+Hello
+
+PS C:\Users\Yusuke> Write-Output "Hello" | Where-Object { $_ -eq "Bello" }
+```
