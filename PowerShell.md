@@ -404,3 +404,37 @@ PS C:\Users\Yusuke> Get-Content .\.gitconfig | sls "name"
 
 	name = yusukew62
 ```
+
+**反復処理**
+
+```powershell
+PS C:\Users\Yusuke> Get-Content .\.bash_history | foreach { $_.ToUpper() }
+GIT LOG
+GIT STATUS
+（省略）
+```
+
+**オブジェクトの特定のプロパティを表示**
+
+```powershell
+PS C:\Users\Yusuke> Get-ChildItem | select Mode, Name
+
+Mode   Name         
+----   ----         
+d----- .VirtualBox  
+d-r--- Contacts     
+d-r--- Desktop      
+（省略）
+```
+
+存在しないプロパティを指定
+
+```powershell
+PS C:\Users\Yusuke> Get-ChildItem | select Mode, Name, Hoge
+
+Mode   Name          Hoge
+----   ----          ----
+d----- .VirtualBox       
+d-r--- Contacts          
+d-r--- Desktop           
+```
