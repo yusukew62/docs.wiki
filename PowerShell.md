@@ -1,6 +1,6 @@
 # PowerShell
 
-## Link
+## 参考リンク
 
 * [Microsoft - PowerShell Documentation](https://docs.microsoft.com/ja-jp/powershell/)
 * [Microsoft - PowerShell Scripting](https://docs.microsoft.com/ja-jp/powershell/scripting/powershell-scripting?view=powershell-6)
@@ -322,4 +322,64 @@ PS C:\Users\Yusuke> $obj
 name      age address   
 ----      --- -------   
 yusukew62  30 Tokorozawa
+```
+
+## 2.コマンドレット
+
+エイリアスの確認
+
+```powershell
+PS C:\Users\Yusuke> Get-Alias
+
+CommandType     Name                                               Version    Source                             
+-----------     ----                                               -------    ------                             
+Alias           % -> ForEach-Object                                                                              
+Alias           ? -> Where-Object                                                                                
+Alias           ac -> Add-Content                                                                                
+Alias           asnp -> Add-PSSnapin                                                                             
+Alias           cat -> Get-Content                                                                               
+Alias           cd -> Set-Location 
+（省略）
+```
+
+オブジェクトのメンバー情報
+
+```powershell
+PS C:\Users\Yusuke> Get-ChildItem | Get-Member
+
+
+   TypeName: System.IO.DirectoryInfo
+
+Name                      MemberType     Definition                                                              
+----                      ----------     ----------                                                              
+LinkType                  CodeProperty   System.String LinkType{get=GetLinkType;}                                
+Mode                      CodeProperty   System.String Mode{get=Mode;}                                           
+Target                    CodeProperty   System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Ve...
+（省略）                              
+Root                      Property       System.IO.DirectoryInfo Root {get;}                                     
+BaseName                  ScriptProperty System.Object BaseName {get=$this.Name;}                                
+
+
+   TypeName: System.IO.FileInfo
+
+Name                      MemberType     Definition                                                              
+----                      ----------     ----------                                                              
+LinkType                  CodeProperty   System.String LinkType{get=GetLinkType;}                                
+Mode                      CodeProperty   System.String Mode{get=Mode;}                                           
+Target                    CodeProperty   System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Ve...
+（省略）                                   
+Length                    Property       long Length {get;}                                                      
+Name                      Property       string Name {get;}    
+```
+
+コマンドレットの検索
+
+```powershell
+PS C:\Users\Yusuke> Get-Command Get-MsolUser*
+
+CommandType     Name                                               Version    Source                             
+-----------     ----                                               -------    ------                             
+Cmdlet          Get-MsolUser                                       1.1.166.0  MSOnline                           
+Cmdlet          Get-MsolUserByStrongAuthentication                 1.1.166.0  MSOnline                           
+Cmdlet          Get-MsolUserRole                                   1.1.166.0  MSOnline   
 ```
