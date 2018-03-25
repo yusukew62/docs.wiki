@@ -276,3 +276,50 @@ try {
 }
 Catch
 ```
+**class**
+
+classの作成
+
+```powershell
+PS C:\Users\Yusuke> 
+class Sample {
+  [string] $name
+  [int] $age
+  [string] $address
+
+  [void]SetMyInfo([string]$name, [int]$age, [string]$address) {
+      $this.name = $name
+      $this.age = $age
+      $this.address = $address
+  }
+
+  [string]GetMyInfo() {
+      return ("Name: {0}, Age: {1}, Address: {2}" -f $this.name, $this.age, $this.address)
+  }
+}
+```
+
+classのインスタンス化
+
+```powershell
+PS C:\Users\Yusuke> $obj = New-Object Sample
+
+もしくは
+
+PS C:\Users\Yusuke> $obj = [Sample]::new()
+```
+
+メソッド実行、オブジェクトの確認
+
+```powershell
+PS C:\Users\Yusuke> $obj.SetMyInfo("yusukew62", 30, "Tokorozawa")
+
+PS C:\Users\Yusuke> $obj.GetMyInfo()
+Name: yusukew62, Age: 30, Address: Tokorozawa
+
+PS C:\Users\Yusuke> $obj
+
+name      age address   
+----      --- -------   
+yusukew62  30 Tokorozawa
+```
