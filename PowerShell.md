@@ -375,3 +375,32 @@ Mode                      CodeProperty   System.String Mode{get=Mode;}
 Target                    CodeProperty   System.Collections.Generic.IEnumerable`1[[System.String, mscorlib, Ve...
 （省略）                              
 ```
+
+**オブジェクトからデータ抽出**
+
+Where-Object(where)を使う
+
+```powershell
+PS C:\Users\Yusuke> Get-ChildItem | where { $_.Name -like "D*" }
+
+
+    Directory: C:\Users\Yusuke
+
+
+Mode                LastWriteTime         Length Name                                                            
+----                -------------         ------ ----                                                            
+d-r---       2018/03/25      8:55                Desktop                                                         
+d-r---       2018/03/21     13:17                Documents                                                       
+d-r---       2018/03/24      0:26                Downloads                                                       
+d-r---       2018/03/21     15:14                Dropbox      
+```
+
+**ファイルやオブジェクトの中身の検索**
+
+Select-String(sls)を使う
+
+```powershell
+PS C:\Users\Yusuke> Get-Content .\.gitconfig | sls "name"
+
+	name = yusukew62
+```
