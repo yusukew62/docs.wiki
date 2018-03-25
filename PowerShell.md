@@ -256,3 +256,23 @@ Hello
 
 PS C:\Users\Yusuke> Write-Output "Hello" | Where-Object { $_ -eq "Bello" }
 ```
+
+**try/catch**
+
+```powershell
+PS C:\Users\Yusuke> 
+try {
+  10 / 1
+} catch {
+  Write-Output "Catch"
+}
+10
+
+PS C:\Users\Yusuke> 
+try {
+  10 / 0
+} catch {
+  Write-Output "Catch"
+}
+Catch
+```
