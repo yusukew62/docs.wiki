@@ -91,14 +91,20 @@ Address                        Tokorozawa
 ```powershell
 PS C:\Users\Yusuke> $grade = 85
 
-PS C:\Users\Yusuke> if ($grade -ge 90) { "Grade: A" } elseif ($grade -ge 65) { "Grade: B" } else { "Grade: C " }
+PS C:\Users\Yusuke> 
+if ($grade -ge 90) { "Grade: A" } 
+elseif ($grade -ge 65) {"Grade: B" }
+else { "Grade: C " }
 Grade: B
 ```
 
 **for**
 
 ```powershell
-PS C:\Users\Yusuke> for ($i = 0; $i -lt 5; $i++) { Write-Output $i }
+PS C:\Users\Yusuke> 
+for ($i = 0; $i -lt 5; $i++) {
+  Write-Output $i
+}
 0
 1
 2
@@ -109,7 +115,10 @@ PS C:\Users\Yusuke> for ($i = 0; $i -lt 5; $i++) { Write-Output $i }
 **foreach**
 
 ```powershell
-PS C:\Users\Yusuke> foreach ($i in 0..4) { Write-Output $i }
+PS C:\Users\Yusuke> 
+foreach ($i in 0..4) {
+  Write-Output $i
+}
 0
 1
 2
@@ -120,7 +129,12 @@ PS C:\Users\Yusuke> foreach ($i in 0..4) { Write-Output $i }
 **while**
 
 ```powershell
-PS C:\Users\Yusuke> $i = 0; while ($i -lt 5) { Write-Output $i; $i++ }
+PS C:\Users\Yusuke> 
+$i = 0
+while ($i -lt 5) {
+  Write-Output $i
+  $i++
+}
 0
 1
 2
@@ -131,7 +145,12 @@ PS C:\Users\Yusuke> $i = 0; while ($i -lt 5) { Write-Output $i; $i++ }
 **do**
 
 ```powershell
-PS C:\Users\Yusuke> $i = 0; do { Write-Output $i; $i++ } while ($i -lt 5)
+PS C:\Users\Yusuke> 
+$i = 0
+do {
+  Write-Output $i
+  $i++
+} while ($i -lt 5)
 0
 1
 2
@@ -142,17 +161,35 @@ PS C:\Users\Yusuke> $i = 0; do { Write-Output $i; $i++ } while ($i -lt 5)
 **switch**
 
 ```powershell
-PS C:\Users\Yusuke> $myos = "Win"; switch ($myos) { "MacOS" { $os = "MacOS"} "Win" { $os = "Win" } Default { $os = "Other" }}; Write-Output $os
+PS C:\Users\Yusuke> 
+$myos = "Win"
+switch ($myos) {
+  "MacOS" { $os = "MacOS"}
+  "Win" { $os = "Win" }
+  Default { $os = "Other" }
+}
+Write-Output $os
 Win
 
-PS C:\Users\Yusuke> $myos = "Linux"; switch ($myos) { "MacOS" { $os = "MacOS"} "Win" { $os = "Win" } Default { $os = "Other" }}; Write-Output $os
+PS C:\Users\Yusuke> 
+$myos = "Linux"
+switch ($myos) {
+  "MacOS" { $os = "MacOS"}
+  "Win" { $os = "Win" }
+  Default { $os = "Other" }
+}
+Write-Output $os
 Other
 ```
 
 **function**
 
 ```powershell
-PS C:\Users\Yusuke> function Sqrt([int]$Value) { Write-Output "${Value}の平方根"; return [Math]::Sqrt($Value)}
+PS C:\Users\Yusuke> 
+function Sqrt([int]$Value) {
+  Write-Output "${Value}の平方根"
+  return [Math]::Sqrt($Value)
+}
 
 PS C:\Users\Yusuke> Sqrt
 0の平方根
@@ -190,4 +227,23 @@ System.Double
 PS C:\Users\Yusuke> $result[2]
 
 PS C:\Users\Yusuke> 
+```
+
+**高度な関数**
+
+```powershell
+PS C:\Users\Yusuke> 
+function test-func {
+    [CmdletBinding()]
+    param($name, $age, $addr)
+    $PSCmdlet.MyInvocation.BoundParameters
+}
+
+PS C:\Users\Yusuke> test-func -name "yusuke" -age 30 -addr "Tokorozawa"
+
+Key  Value     
+---  -----     
+name yusuke    
+age  30        
+addr Tokorozawa
 ```
