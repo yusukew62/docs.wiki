@@ -454,3 +454,52 @@ int: 2
 System.Object[]: 3 4
 int: 5
 ```
+
+**begin/process/end**
+
+```powershell
+PS C:\WINDOWS\system32> 
+function test-func {
+  begin {
+    echo "begin"
+  }
+  process {
+    echo "process"
+  }
+  end {
+    echo "end"
+  }
+}
+
+PS C:\WINDOWS\system32> test-func
+begin
+process
+end
+
+PS C:\WINDOWS\system32> 1..3 | test-func
+begin
+process
+process
+process
+end
+
+PS C:\WINDOWS\system32> 1..3 | test-func | test-func
+begin
+process
+process
+process
+process
+process
+end
+
+PS C:\WINDOWS\system32> 1..3 | foreach { test-func }
+begin
+process
+end
+begin
+process
+end
+begin
+process
+end
+```
