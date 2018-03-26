@@ -232,6 +232,8 @@ PS C:\Users\Yusuke>
 
 **高度な関数**
 
+高度な関数のパラメータは[about_Functions_Advanced_Parameters](https://technet.microsoft.com/ja-jp/library/hh847743.aspx)を参照
+
 ```powershell
 PS C:\Users\Yusuke> 
 function test-func {
