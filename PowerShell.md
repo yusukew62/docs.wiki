@@ -443,6 +443,8 @@ d-r--- Desktop
 
 **オブジェクトパイプライン**
 
+powershellはunix/linuxのshellと異なりオブジェクトをパイプする
+
 ```powershell
 PS C:\WINDOWS\system32> @(1, 2, @(3, 4), 5) | foreach { "$($_.GetType()): $_" }
 int: 1
