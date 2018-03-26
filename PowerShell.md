@@ -114,6 +114,7 @@ for ($i = 0; $i -lt 5; $i++) {
 
 **foreach**
 
+foreachもしくは%指定可能
 ```powershell
 PS C:\Users\Yusuke> 
 foreach ($i in 0..4) {
@@ -250,6 +251,7 @@ addr Tokorozawa
 
 **フィルター**
 
+whereもしくは?指定も可能
 ```powershell
 PS C:\Users\Yusuke> Write-Output "Hello" | Where-Object { $_ -eq "Hello" }
 Hello
@@ -437,4 +439,14 @@ Mode   Name          Hoge
 d----- .VirtualBox       
 d-r--- Contacts          
 d-r--- Desktop           
+```
+
+**オブジェクトパイプライン**
+
+```powershell
+PS C:\WINDOWS\system32> @(1, 2, @(3, 4), 5) | foreach { "$($_.GetType()): $_" }
+int: 1
+int: 2
+System.Object[]: 3 4
+int: 5
 ```
