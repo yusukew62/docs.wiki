@@ -503,3 +503,11 @@ begin
 process
 end
 ```
+
+## 3.モジュール
+
+* [Pester](https://github.com/pester/Pester): Powershell用テストフレームワーク
+
+## 4.参考
+
+* [Slideshare - オープンソースになったPowershellを学ぼう](https://www.slideshare.net/stknohg/powershell-77893763)
