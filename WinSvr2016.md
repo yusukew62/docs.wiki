@@ -111,5 +111,6 @@ SYSVOLフォルダパス: C:\Windows\SYSVOL
 インストール後に再起動される
 
 ```
+サインイン画面のIDが NetBIOSドメイン名\ID名(LOCALAD\Administrator) であることを確認
 サーバマネージャに「AD DS」と「DNS」が追加されていることを確認
 ```
