@@ -86,6 +86,8 @@ PS> Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.1.14, 192.168.
 
 サーバーマネージャーから以下の順に実行
 
+役割と機能の追加ウィザード
+
 ```
 役割と機能の追加
 役割ベースまたは機能ベースのインストール
@@ -95,6 +97,8 @@ Active Directory ドメイン サービス をチェック
 ```
 
 このサーバをドメインコントローラへ昇格する のリンクから以下の順でダイアログを進める
+
+Active Directory ドメイン サービス構成ウィザード
 
 ```
 新しいフォレストを追加する
@@ -113,4 +117,18 @@ SYSVOLフォルダパス: C:\Windows\SYSVOL
 ```
 サインイン画面のIDが NetBIOSドメイン名\ID名(LOCALAD\Administrator) であることを確認
 サーバマネージャに「AD DS」と「DNS」が追加されていることを確認
+```
+
+### 2-2.Active Directory ドメインサービスのインストール（２台目以降のAD追加）
+
+2-1と同様の手順で Active Directory をインストール
+
+2台目以降の手順は下記
+
+Active Directory ドメイン サービス構成ウィザード
+
+```
+既存のドメインにドメイン コントローラーを追加する
+ドメイン: yusukew62.local（１台目のドメインを入力）
+資格情報: LOCALAD\Administrator（１台目の NetBIOSドメイン名\ID名）
 ```
