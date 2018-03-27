@@ -119,7 +119,7 @@ SYSVOLフォルダパス: C:\Windows\SYSVOL
 サーバマネージャに「AD DS」と「DNS」が追加されていることを確認
 ```
 
-### 2-2.Active Directory ドメインサービスのインストール（２台目以降のAD追加）
+### 2-2.２台目以降のAD追加
 
 2-1と同様の手順で Active Directory をインストール
 
