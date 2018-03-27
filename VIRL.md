@@ -6,6 +6,11 @@ ESXi 6.0.0 (Build 3620759)上に構築
 構築する環境は外部ネットワークとの接続は不要のため物理NICが１つのものを使う  
 OVAファイルは1ギガバイトを超えるため、tarを使用してOVFファイルとVMDKファイルを抽出  
 VM作成時にOVFファイルとVMDKファイルからVMを作成する  
+VIRLはubuntuで出来ておりログイン情報は下記の通り（[Cisco VIRL のログイン情報まとめ](http://sig9.hatenablog.com/entry/2015/06/07/020001)を参考)
+
+* SSH アクセス: virl/VIRL
+* HTTP アクセス: uwmadmin/password
+* VM Maestro アクセス: guest/guest
 
 ## 2.構築手順
 
