@@ -8,9 +8,9 @@
 PS> Update-Help
 ```
 
-## 3.管理ツール
+## 2.管理ツール
 
-### 3-1.サーバマネージャ
+### 2-1.サーバマネージャ
 
 Windows Serverはサーバマネージャから設定を行う
 ```text
@@ -28,7 +28,7 @@ Windows Serverはサーバマネージャから設定を行う
 > sconfig
 ```
 
-### 3-2.WMI(Windows ManagementInstrumentation)
+### 2-2.WMI(Windows ManagementInstrumentation)
 
 [wmic](https://msdn.microsoft.com/en-us/library/bb742610.aspx)をインタラクティブモードで起動、"/?"でコマンドヘルプを表示
 ```
@@ -43,7 +43,7 @@ wmic:root\cli> /?
 >wmic /node:192.168.1.24 /user:Administrator /password:Admin process
 ```
 
-## 4.ローカル環境の初期構成
+## 3.ローカル環境の初期構成
 
 ネットワークの設定  
 コンピュータ名の設定  
@@ -51,7 +51,7 @@ wmic:root\cli> /?
 リモートデスクトップ接続：無効（デフォルト） -> 有効
 Windows Update：更新する
 
-## 5.Active Directory
+## 4.Active Directory
 
 ServerManagerから以下を実行  
 1. 役割と機能の追加
