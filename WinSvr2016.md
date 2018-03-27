@@ -5,6 +5,7 @@
 ## 1.初期設定
 
 ※手順は可能なものはGUIとCLIを両方載せている
+※コマンドプロンプトとPowerShellも同上
 
 ### コマンドレットのヘルプ更新
 
@@ -69,4 +70,12 @@ ADに参加していないノードはIPアドレスベースで登録
 ダッシュボード -> 管理するサーバーの追加 -> [DNS]タブ -> IPアドレスで検索して追加
 ```
 
-TrustedHostsに追加
+TrustedHostsに管理対象サーバのIPを追加
+
+```
+> winrm set winrm/config/client @{TrustedHosts="192.168.1.14, 192.168.1.27"}
+```
+
+```powershell
+PS> Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.1.14, 192.168.1.27" -Force
+```
