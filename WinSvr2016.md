@@ -34,14 +34,11 @@ PS> Configure-SMRemoting.exe -enable
 
 リモートサーバ側のファイアウォールを無効にする
 
-GUI
-
 ```
 コントロールパネル\システムとセキュリティ\Windows ファイアウォール\設定のカスタマイズ
  -> プライベート ネットワークの設定 で Windows ファイアウォールを無効にする
  -> パブリック ネットワークの設定 で Windows ファイアウォールを無効にする
 ```
-powershell
 
 ```powershell
 PS> Set-NetFirewallProfile -Enabled False
