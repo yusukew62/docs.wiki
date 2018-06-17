@@ -112,3 +112,4 @@ L2SWの細かい設定はコンソール接続後に行う
 * [ESXi6 Update2 に Cisco VIRL をインストールする](http://sig9.hatenablog.com/entry/2016/10/06/120000#List-of-Cisco-salt-masters)  
 上記サイトは外部ネットワーク接続環境として構築しているため、NICを５つ使用する設定方法となっている
 * [VIRLグループページ](https://learningnetwork.cisco.com/groups/virl)
+* [MASTERING VIRL](https://the-packet-thrower.com/using-virl/)
