@@ -54,7 +54,7 @@ IPを固定割り当てに設定 (DHCP は "auto"に変更)
 
 設定確認
 ```
-# nmcli d show eth0
+# nmcli d show ens*****
 # ip addr
 ```
 
