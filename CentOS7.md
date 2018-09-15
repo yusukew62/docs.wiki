@@ -12,14 +12,74 @@
 
 ### ネットワーク
 
-NICの設定
+デバイスを確認
 ```
+# nmcli d
 ```
 
-### DNS
+インターフェイスを有効化
+```
+# nmcli c m ens***** connection.autoconnect yes
+```
+
+IPアドレス、サブネットマスクを変更
+```
+# nmcli c modify ens***** ipv4.addresses 192.168.1.101/24 
+```
+
+デフォルトゲートウェイを設定
+```
+# nmcli c modify ens***** ipv4.gateway 192.168.1.1
+```
 
 DNS設定
 ```
+# nmcli c modify ens***** ipv4.dns 192.168.1.1
+```
+
+IPを固定割り当てに設定 (DHCP は "auto"に変更)
+```
+# nmcli c modify ens***** ipv4.method manual
+```
+
+インターフェースを再起動して設定を反映
+```
+# nmcli c down ens*****
+# nmcli c up ens*****
+```
+
+設定確認
+```
+# nmcli d show eth0
+# ip addr
+```
+
+ネットワーク再起動
+```
+# systemctl restart network
+```
+
+ファイル確認
+```
+cat /etc/sysconfig/network-scripts/ifcfg-ens*****
+TYPE=Ethernet
+BOOTPROTO=none
+DEFROUTE=yes
+IPV4_FAILURE_FATAL=no
+IPV6INIT=yes
+IPV6_AUTOCONF=yes
+IPV6_DEFROUTE=yes
+IPV6_FAILURE_FATAL=no
+NAME=eno16777984
+UUID=9fa2df33-838f-4e91-93a3-d99685747229
+DEVICE=eno16777984
+ONBOOT=yes
+DNS1=192.168.1.1
+IPADDR=192.168.1.101
+PREFIX=32
+GATEWAY=192.168.1.1
+IPV6_PEERDNS=yes
+IPV6_PEERROUTES=yes
 ```
 
 ### パッケージ更新
