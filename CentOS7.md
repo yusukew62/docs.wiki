@@ -5,9 +5,13 @@
 ### ホスト名
 
 ホスト名の設定
-```bash
-# vi /etc/hostname
-<ホスト名>
+```
+# nmcli general hostname ホスト名
+```
+
+ホスト名の確認
+```
+# nmcli general hostname
 ```
 
 ### ネットワーク
