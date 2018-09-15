@@ -19,42 +19,43 @@
 デバイスを確認
 ```
 # nmcli d
+※ eno16777984として以下は記載
 ```
 
 インターフェイスを有効化
 ```
-# nmcli c m ens***** connection.autoconnect yes
+# nmcli c m eno16777984 connection.autoconnect yes
 ```
 
 IPアドレス、サブネットマスクを変更
 ```
-# nmcli c modify ens***** ipv4.addresses 192.168.1.101/24 
+# nmcli c modify eno16777984 ipv4.addresses 192.168.1.101/24 
 ```
 
 デフォルトゲートウェイを設定
 ```
-# nmcli c modify ens***** ipv4.gateway 192.168.1.1
+# nmcli c modify eno16777984 ipv4.gateway 192.168.1.1
 ```
 
 DNS設定
 ```
-# nmcli c modify ens***** ipv4.dns 192.168.1.1
+# nmcli c modify eno16777984 ipv4.dns 192.168.1.1
 ```
 
 IPを固定割り当てに設定 (DHCP は "auto"に変更)
 ```
-# nmcli c modify ens***** ipv4.method manual
+# nmcli c modify eno16777984 ipv4.method manual
 ```
 
 インターフェースを再起動して設定を反映
 ```
-# nmcli c down ens*****
-# nmcli c up ens*****
+# nmcli c down eno16777984
+# nmcli c up eno16777984
 ```
 
 設定確認
 ```
-# nmcli d show ens*****
+# nmcli d show eno16777984
 # ip addr
 ```
 
@@ -65,7 +66,7 @@ IPを固定割り当てに設定 (DHCP は "auto"に変更)
 
 ファイル確認
 ```
-cat /etc/sysconfig/network-scripts/ifcfg-ens*****
+cat /etc/sysconfig/network-scripts/eno16777984
 TYPE=Ethernet
 BOOTPROTO=none
 DEFROUTE=yes
