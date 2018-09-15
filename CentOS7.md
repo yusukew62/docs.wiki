@@ -18,44 +18,44 @@
 
 デバイスを確認
 ```
-# nmcli d
+# nmcli dev
 ※ eno16777984として以下は記載
 ```
 
 インターフェイスを有効化
 ```
-# nmcli c m eno16777984 connection.autoconnect yes
+# nmcli con mod eno16777984 connection.autoconnect yes
 ```
 
 IPアドレス、サブネットマスクを変更
 ```
-# nmcli c modify eno16777984 ipv4.addresses 192.168.1.101/24 
+# nmcli con mod eno16777984 ipv4.addresses 192.168.1.101/24 
 ```
 
 デフォルトゲートウェイを設定
 ```
-# nmcli c modify eno16777984 ipv4.gateway 192.168.1.1
+# nmcli con mod eno16777984 ipv4.gateway 192.168.1.1
 ```
 
 DNS設定
 ```
-# nmcli c modify eno16777984 ipv4.dns 192.168.1.1
+# nmcli con mod eno16777984 ipv4.dns 192.168.1.1
 ```
 
 IPを固定割り当てに設定 (DHCP は "auto"に変更)
 ```
-# nmcli c modify eno16777984 ipv4.method manual
+# nmcli con mod eno16777984 ipv4.method manual
 ```
 
 インターフェースを再起動して設定を反映
 ```
-# nmcli c down eno16777984
-# nmcli c up eno16777984
+# nmcli con down eno16777984
+# nmcli con up eno16777984
 ```
 
 設定確認
 ```
-# nmcli d show eno16777984
+# nmcli dev show eno16777984
 # ip addr
 ```
 
