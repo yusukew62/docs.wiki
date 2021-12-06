@@ -228,6 +228,10 @@ net.ipv4.tcp_keepalive_time = 60
 zscaler用repoの作成
 ```
 # vi /etc/yum.repos.d/zscaler.repo
+```
+
+zpa-connectorのインストール
+```
 # yum install zpa-connector
 読み込んだプラグイン:fastestmirror
 Loading mirror speeds from cached hostfile
@@ -277,4 +281,50 @@ Running transaction
   zpa-connector.x86_64 0:21.224.1-1.el7
 
 完了しました!
+```
+
+zpa-connectorのステータス確認
+```
+# systemctl status zpa-connector
+● zpa-connector.service - Zscaler Private Access Connector
+   Loaded: loaded (/usr/lib/systemd/system/zpa-connector.service; enabled; vendor preset: enabled)
+   Active: active (running) since 火 2021-12-07 03:21:58 JST; 1min 50s ago
+ Main PID: 24589 (zpa-connector)
+   CGroup: /system.slice/zpa-connector.service
+           mq24589 /opt/zscaler/bin/zpa-connector
+
+12月 07 03:22:10 zac01 zpa-connector-child[24676]: FOHH creating thread pool fohh_log with threads 4->4
+12月 07 03:22:10 zac01 zpa-connector-child[24676]: Connector version: 21.172.1
+12月 07 03:22:10 zac01 zpa-connector-child[24676]: memory_arena_count=14
+12月 07 03:22:10 zac01 zpa-connector-child[24676]: Checking Enrollment
+12月 07 03:22:10 zac01 zpa-connector-child[24676]: Cannot get provisioning key, please check if provision_key exist...ctory
+12月 07 03:22:12 zac01 zpa-connector[24589]: zscaler-update: zpa-connector-child exited too fast, was running for 2 seconds
+12月 07 03:22:12 zac01 zpa-connector[24589]: zscaler-update: zpa-connector-child failed too many times in a row- re...tware
+12月 07 03:22:12 zac01 zpa-connector[24589]: zscaler-update: zpa-connector-child Default software failing; waiting ...clear
+12月 07 03:22:58 zac01 zpa-connector[24589]: collection call stats event_log: (0: 0, 0, 0, 0), (1: 0, 0, 0, 0), (2:..., 44)
+12月 07 03:22:59 zac01 zpa-connector[24589]: collection call stats statistics_log: (0: 0, 0, 0, 0), (1: 0, 0, 0, 0)...0, 0)
+Hint: Some lines were ellipsized, use -l to show in full.
+```
+
+zpa-connectorの停止
+```
+# systemctl stop zpa-connector
+```
+
+provision_keyの作成
+```
+# touch /opt/zscaler/var/provision_key
+# chmod 644 /opt/zscaler/var/provision_key
+# vi /opt/zscaler/var/provision_key
+```
+
+provision_keyの確認
+```
+# cat /opt/zscaler/var/provision_key
+3|api.private.zscaler.com|sn3pUz2Sb(省略)+49639STl1
+```
+
+zpa-connectorの起動
+```
+# systemctl start zpa-connector
 ```
