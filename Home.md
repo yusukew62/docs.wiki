@@ -18,7 +18,7 @@ Note to self
 
 ### 3.Network
 
-[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[Linux Network]], [[vThunder]], [[NSS]], [[ZAC]]
+[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[Linux Network]], [[vThunder]], [[NSS]], [[ZAC]], [[ZIA]]
 
 ### 4.Middleware
 
