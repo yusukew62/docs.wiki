@@ -2,6 +2,19 @@
 
 ## End User Notification
 
+### phpインストール
+
+```
+# yum install epel-release
+# yum install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+# yum install yum-utils
+# yum-config-manager --disable 'remi-php*'
+# yum-config-manager --enable remi-php80
+# yum repolist
+# yum update
+# yum install php
+```
+
 ### ブロック画面
 
 ブロック画面イメージ
