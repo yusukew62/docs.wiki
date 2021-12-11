@@ -125,9 +125,39 @@ A view-only password is not used
 Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:1.service to /etc/systemd/system/vncserver@.service.
 ```
 
+自動起動有効化(レンジで指定)
+```bash
+# for i in {1..10}; do systemctl enable vncserver@:${i}.service; done
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:1.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:2.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:3.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:4.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:5.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:6.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:7.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:8.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:9.service to /etc/systemd/system/vncserver@.service.
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:10.service to /etc/systemd/system/vncserver@.service.
+```
+
 自動起動設定確認
 ```bash
 # systemctl is-enabled vncserver@:1.service
+enabled
+```
+
+自動起動設定確認(レンジで指定)
+```bash
+# for i in {1..10}; do systemctl is-enabled vncserver@:${i}.service; done
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
+enabled
 enabled
 ```
 
