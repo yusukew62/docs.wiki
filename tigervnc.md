@@ -61,11 +61,14 @@ tigervncインストール
 通常          /usr/share/man/man1/x0vncserver.1.gz
 ```
 
-ファイアウォール設定
+## ファイアウォール設定
+
 vncサーバのセッション1を開放する場合は、5900+1で 5901/tcpを開放する
 ```bash
 # firewall-cmd --add-port=5901/tcp --permanent
 ```
+
+## ユーザ設定
 
 ユーザ作成
 ```bash
