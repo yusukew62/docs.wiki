@@ -38,6 +38,7 @@ Note to self
 * Media: [[minidlna]]
 * Monitor: [[Zabbix]]
 * Proxy: [[Squid]]
+* VNC: [[tigervnc]]
 * Web: [[httpd]]
 
 ### 5.System-Tool
