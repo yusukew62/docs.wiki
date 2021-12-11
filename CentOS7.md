@@ -94,6 +94,13 @@ IPV6_PEERROUTES=yes
 # yum -y update
 ```
 
+### パッケージ追加
+
+パッケージ追加
+```bash
+# yum -y install bash-completion
+```
+
 ### セキュリティ
 
 selinux無効化
