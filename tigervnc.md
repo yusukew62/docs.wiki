@@ -161,9 +161,36 @@ X DISPLAY #     PROCESS ID
 :1              11569
 ```
 
-vncサーバのプロセス停止
+vncサーバのプロセス停止  
 ```
 # vncserver -kill :1
 Killing Xvnc process ID 11569
 ```
 
+※起動したユーザでないとvncセッションをkillできない点に注意  
+rootユーザでセッション1をkillするが失敗
+```bash
+# vncserver -kill :1
+
+Can't find file /root/.vnc/vnc01:1.pid
+You'll have to kill the Xvnc process manually
+```
+
+vncのプロセス確認  
+セッション1は permitユーザで稼働中
+```
+# ps -ef| grep vnc
+avahi      678     1  0 04:44 ?        00:00:00 avahi-daemon: running [vnc01.local]
+root     12460     1  0 05:05 ?        00:00:00 /bin/sh /usr/bin/vncserver_wrapper permit :1
+permit   12490     1  0 05:05 ?        00:00:00 /usr/bin/Xvnc :1 -auth /home/permit/.Xauthority -desktop vnc01:1 (permit) -fp catalogue:/etc/X11/fontpath.d -geometry 1024x768 -pn -rfbauth /home/permit/.vnc/passwd -rfbport 5901 -rfbwait 30000
+permit   12495     1  0 05:05 ?        00:00:00 /bin/sh /home/permit/.vnc/xstartup
+root     13446  3578  0 05:08 pts/0    00:00:00 grep --color=auto vnc
+```
+
+permitユーザへスイッチしセッション1を削除
+```
+# su - permit
+最終ログイン: 2021/12/12 (日) 04:11:53 JST日時 pts/0
+$ vncserver -kill :1
+Killing Xvnc process ID 12490
+```
