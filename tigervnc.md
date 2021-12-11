@@ -65,7 +65,27 @@ tigervncインストール
 
 vncサーバのセッション1を開放する場合は、5900+1で 5901/tcpを開放する
 ```bash
-# firewall-cmd --add-port=5901/tcp --permanent
+# firewall-cmd --add-port=5900-5910/tcp --permanent
+```
+
+ファイアウォール設定反映
+```bash
+# firewall-cmd --reload
+success
+# firewall-cmd --list-all
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: ens192
+  sources:
+  services: dhcpv6-client ssh
+  ports: 5900-5910/tcp
+  protocols:
+  masquerade: no
+  forward-ports:
+  source-ports:
+  icmp-blocks:
+  rich rules:
 ```
 
 ## ユーザ設定
