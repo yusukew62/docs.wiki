@@ -97,6 +97,25 @@ Would you like to enter a view-only password (y/n)? n
 A view-only password is not used
 ```
 
+## サービス設定
+
+自動起動有効化
+```bash
+# systemctl enable vncserver@:1.service
+Created symlink from /etc/systemd/system/multi-user.target.wants/vncserver@:1.service to /etc/systemd/system/vncserver@.service.
+```
+
+自動起動設定確認
+```bash
+# systemctl is-enabled vncserver@:1.service
+enabled
+```
+
+サービス起動
+```bash
+# systemctl start vncserver@:1.service
+```
+
 ## vncクライアント
 
 UltraVNCをインストール
