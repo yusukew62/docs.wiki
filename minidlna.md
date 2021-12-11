@@ -93,3 +93,60 @@ minidlnaパッケージインストール
 通常          /var/log/minidlna
 ```
 
+minidlna.conf設定後の差分確認
+```diff
+# diff -wu /etc/minidlna.conf.org /etc/minidlna.conf
+--- /etc/minidlna.conf.org      2017-04-07 20:14:34.000000000 +0900
++++ /etc/minidlna.conf  2021-12-12 01:37:26.781990480 +0900
+@@ -15,14 +15,17 @@
+ #   + "V" for video  (eg. media_dir=V,/home/jmaggard/Videos)
+ #   + "P" for images (eg. media_dir=P,/home/jmaggard/Pictures)
+ #   + "PV" for pictures and video (eg. media_dir=PV,/home/jmaggard/digital_camera)
+-media_dir=/opt
++#media_dir=/opt
++media_dir=A,/home/jmaggard/Music
++media_dir=V,/home/jmaggard/Videos
++media_dir=P,/home/jmaggard/Pictures
+
+ # set this to merge all media_dir base contents into the root container
+ # note: the default is no
+ #merge_media_dirs=no
+
+ # set this if you want to customize the name that shows up on your clients
+-#friendly_name=My DLNA Server
++friendly_name=My DLNA Server
+
+ # set this if you would like to specify the directory where you want MiniDLNA to store its database and album art cache
+ #db_dir=/var/cache/minidlna
+```
+
+minidlna.conf設定後
+```
+# grep -v -e '^\s*#' -e '^\s*$' /etc/minidlna.conf
+port=8200
+media_dir=A,/home/jmaggard/Music
+media_dir=V,/home/jmaggard/Videos
+media_dir=P,/home/jmaggard/Pictures
+friendly_name=My DLNA Server
+album_art_names=Cover.jpg/cover.jpg/AlbumArtSmall.jpg/albumartsmall.jpg/AlbumArt.jpg/albumart.jpg/Album.jpg/album.jpg/Folder.jpg/folder.jpg/Thumb.jpg/thumb.jpg
+inotify=yes
+enable_tivo=no
+strict_dlna=no
+notify_interval=900
+serial=12345678
+model_number=1
+```
+
+ファイアウォール設定
+```
+# firewall-cmd --add-port=8200/tcp --permanent
+# firewall-cmd --reload
+```
+
+minidlnaサービス設定
+```
+# systemctl enable minidlna
+# systemctl is-enabled minidlna
+# systemctl start minidlna
+```
+
