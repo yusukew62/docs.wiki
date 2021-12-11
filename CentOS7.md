@@ -98,7 +98,7 @@ IPV6_PEERROUTES=yes
 
 パッケージ追加
 ```bash
-# yum -y install bash-completion
+# yum -y install bash-completion tcpdump vim
 ```
 
 ### セキュリティ
