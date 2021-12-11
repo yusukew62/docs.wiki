@@ -40,8 +40,6 @@ graphical.target
 lrwxrwxrwx 1 root root 40 12月 12 04:43 /etc/systemd/system/default.target -> /usr/lib/systemd/system/graphical.target
 ```
 
-
-
 ## tigervncインストール
 
 tigervncインストール
@@ -61,6 +59,12 @@ tigervncインストール
 通常          /usr/lib/systemd/system/xvnc@.service
 通常          /usr/share/man/man1/vncserver.1.gz
 通常          /usr/share/man/man1/x0vncserver.1.gz
+```
+
+ファイアウォール設定
+vncサーバのセッション1を開放する場合は、5900+1で 5901/tcpを開放する
+```bash
+# firewall-cmd --add-port=5901/tcp --permanent
 ```
 
 ユーザ作成
