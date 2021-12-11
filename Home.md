@@ -22,7 +22,9 @@ Note to self
 
 ### 4.Middleware
 
-[[BIND]], [[BIND(Full Resolver)]], [[dhcpd]], [[Fluentd]], [[httpd]], [[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]]
+[[BIND]], [[BIND(Full Resolver)]], [[dhcpd]], [[Fluentd]], [[httpd]], 
+[[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]],
+[[minidlna]]
 
 ### 5.System-Tool
 
