@@ -60,4 +60,4 @@ Note to self
 * Working: [[Work-Style]], [[System Administration]], [[Troubleshooting]], [[Project Management]], [[ITIL]]
 * Exam:[[Exam]]
 * English: [[Grammar]]
-* Note: [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]], [[Trade]]
+* Note: [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]]
