@@ -140,6 +140,7 @@ model_number=1
 ファイアウォール設定
 ```
 # firewall-cmd --add-port=8200/tcp --permanent
+# firewall-cmd --add-port=1900/udp --permanent
 # firewall-cmd --reload
 ```
 
@@ -150,3 +151,8 @@ minidlnaサービス設定
 # systemctl start minidlna
 ```
 
+## 動作確認
+
+* Windowsのネットワークからminidlnaサーバが見つかることを確認
+* minidlnaサーバをダブルクリックするとWebブラウザでminidlnaサーバの情報が表示されることを確認
+* minidlnaサーバをWindows Media Playerで開くとminidlnaサーバが見つかることを確認
