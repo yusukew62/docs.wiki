@@ -10,7 +10,7 @@ Note to self
 
 ### 1.OS
 
-* CentOS: [[CentOS6]], [[CentOS7]]
+* Linux: [[CentOS6]], [[CentOS7]]
 * Windows: [[WinSvr2012]], [[WinSvr2016]]
 * VyOS: [[VyOS]]
 
@@ -23,41 +23,41 @@ Note to self
 ### 3.Network
 
 * Cisco: [[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]]
+* Cloud: [[NSS]], [[ZAC]], [[ZIA]], [[O365]]
 * Linux: [[Linux Network]]
 * SLB: [[vThunder]]
-* Cloud: [[NSS]], [[ZAC]], [[ZIA]], [[O365]]
 
 ### 4.Middleware
 
-* DNS: [[BIND]], [[BIND(Full Resolver)]], [[Unbound]]
 * DHCP: [[dhcpd]]
-* Log:  [[Elasticsearch]], [[Fluentd]], [[Kibana]]
-* Web: [[httpd]]
+* DNS: [[BIND]], [[BIND(Full Resolver)]], [[Unbound]]
 * FTP: [[ftp]]
-* LDAP: [[OpenLDAP]]
 * FS: [[Samba]]
-* Proxy: [[Squid]]
-* Monitor: [[Zabbix]]
+* LDAP: [[OpenLDAP]]
+* Log:  [[Elasticsearch]], [[Fluentd]], [[Kibana]]
 * Media: [[minidlna]]
+* Monitor: [[Zabbix]]
+* Proxy: [[Squid]]
+* Web: [[httpd]]
 
 ### 5.System-Tool
 
 * Infra: [[Ansible]], [[Serverspec]], [[Yum]]
-* User: [[cmd]],[[PowerShell]], [[Piwik]] 
-* Code-MGMT: [[GitLab]], [[Jenkins]], [[Mercurial]], [[RPMBuild]]
+* Code: [[GitLab]], [[Jenkins]], [[Mercurial]], [[RPMBuild]], [[Piwik]]
 
 ### 6.Language / Framework
 
-[[C]], [[Django]], [[Node.js]], [[Perl]], [[Pelican]], [[Python]]
+* Language: [[C]], [[Perl]], [[Python]]
+* Framework: [[Django]], [[Node.js]], [[Pelican]]
 
 ### 7.Command
 
-[[objdump]], [[openssl]], [[readelf]], [[gdb]], [[hexdump]]
+* Windows:  [[cmd]],[[PowerShell]]
+* Linux: [[objdump]], [[openssl]], [[readelf]], [[gdb]], [[hexdump]]
 
-### 8.Working
+### 8.Other
 
-[[Work-Style]], [[System Administration]], [[Troubleshooting]], [[Project Management]], [[ITIL]]
-
-### 9.Other
-
-[[Exam]], [[Grammar]], [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]], [[Trade]]
+* Working: [[Work-Style]], [[System Administration]], [[Troubleshooting]], [[Project Management]], [[ITIL]]
+* Exam:[[Exam]]
+* English: [[Grammar]]
+* Note: [[Lab]], [[Regexp]], [[Sublime Text]], [[Translation]], [[Trade]]
