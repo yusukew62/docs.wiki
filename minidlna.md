@@ -95,18 +95,18 @@ minidlnaパッケージインストール
 
 minidlna.conf設定後の差分確認
 ```diff
-# diff -wu /etc/minidlna.conf.org /etc/minidlna.conf
+diff -wu /etc/minidlna.conf.org /etc/minidlna.conf
 --- /etc/minidlna.conf.org      2017-04-07 20:14:34.000000000 +0900
-+++ /etc/minidlna.conf  2021-12-12 01:37:26.781990480 +0900
++++ /etc/minidlna.conf  2021-12-12 02:07:22.289783810 +0900
 @@ -15,14 +15,17 @@
  #   + "V" for video  (eg. media_dir=V,/home/jmaggard/Videos)
  #   + "P" for images (eg. media_dir=P,/home/jmaggard/Pictures)
  #   + "PV" for pictures and video (eg. media_dir=PV,/home/jmaggard/digital_camera)
 -media_dir=/opt
 +#media_dir=/opt
-+media_dir=A,/home/jmaggard/Music
-+media_dir=V,/home/jmaggard/Videos
-+media_dir=P,/home/jmaggard/Pictures
++media_dir=A,/var/lib/minidlna/Music
++media_dir=V,/var/lib/minidlna/Videos
++media_dir=P,/var/lib/minidlna/Pictures
 
  # set this to merge all media_dir base contents into the root container
  # note: the default is no
@@ -124,9 +124,9 @@ minidlna.conf設定後
 ```
 # grep -v -e '^\s*#' -e '^\s*$' /etc/minidlna.conf
 port=8200
-media_dir=A,/home/jmaggard/Music
-media_dir=V,/home/jmaggard/Videos
-media_dir=P,/home/jmaggard/Pictures
+media_dir=A,/var/lib/minidlna/Music
+media_dir=V,/var/lib/minidlna/Videos
+media_dir=P,/var/lib/minidlna/Pictures
 friendly_name=My DLNA Server
 album_art_names=Cover.jpg/cover.jpg/AlbumArtSmall.jpg/albumartsmall.jpg/AlbumArt.jpg/albumart.jpg/Album.jpg/album.jpg/Folder.jpg/folder.jpg/Thumb.jpg/thumb.jpg
 inotify=yes
