@@ -18,17 +18,19 @@ Note to self
 
 ### 3.Network
 
-[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[Linux Network]], [[vThunder]], [[NSS]], [[ZAC]], [[ZIA]]
+[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[Linux Network]],   
+[[vThunder]], [[NSS]], [[ZAC]], [[ZIA]]
 
 ### 4.Middleware
 
-[[BIND]], [[BIND(Full Resolver)]], [[dhcpd]], [[Fluentd]], [[httpd]], 
-[[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]],
+[[BIND]], [[BIND(Full Resolver)]], [[dhcpd]], [[Fluentd]], [[httpd]],   
+[[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]],  
 [[minidlna]]
 
 ### 5.System-Tool
 
-[[Ansible]], [[cmd]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]], [[Mercurial]], [[O365]], [[Piwik]], [[PowerShell]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+[[Ansible]], [[cmd]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]],   
+[[Mercurial]], [[O365]], [[Piwik]], [[PowerShell]], [[RPMBuild]], [[Serverspec]], [[Yum]]
 
 ### 6.Language / Framework
 
