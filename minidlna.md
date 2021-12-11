@@ -156,3 +156,5 @@ minidlnaサービス設定
 * Windowsのネットワークからminidlnaサーバが見つかることを確認
 * minidlnaサーバをダブルクリックするとWebブラウザでminidlnaサーバの情報が表示されることを確認
 * minidlnaサーバをWindows Media Playerで開くとminidlnaサーバが見つかることを確認
+* 動画(mp4)を/var/lib/minidlna/Videosにアップロード
+* 動作素材はフリー素材の[pixabay](https://pixabay.com/ja/videos/)から拝借
