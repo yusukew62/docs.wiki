@@ -90,3 +90,54 @@ Would you like to enter a view-only password (y/n)? n
 A view-only password is not used
 ```
 
+## vncクライアント
+
+UltraVNCをインストール
+
+
+## 動作確認
+
+vncサーバを起動
+```
+# vncserver :1
+
+You will require a password to access your desktops.
+
+Password:
+Verify:
+Would you like to enter a view-only password (y/n)? n
+A view-only password is not used
+
+New 'vnc01:1 (root)' desktop is vnc01:1
+
+Creating default startup script /root/.vnc/xstartup
+Creating default config /root/.vnc/config
+Starting applications specified in /root/.vnc/xstartup
+Log file is /root/.vnc/vnc01:1.log
+```
+
+プロセス確認
+```
+# ps -ef| grep vnc
+avahi      678     1  0 04:44 ?        00:00:00 avahi-daemon: running [vnc01.local]
+root     11569     1  1 04:56 pts/0    00:00:00 /usr/bin/Xvnc :1 -auth /root/.Xauthority -desktop vnc01:1 (root) -fp catalogue:/etc/X11/fontpath.d -geometry 1024x768 -pn -rfbauth /root/.vnc/passwd -rfbport 5901 -rfbwait 30000
+root     11574     1  0 04:56 pts/0    00:00:00 /bin/sh /root/.vnc/xstartup
+root     12280  3578  0 04:57 pts/0    00:00:00 grep --color=auto vnc
+```
+
+プロセス確認
+```
+# vncserver -list
+
+TigerVNC server sessions:
+
+X DISPLAY #     PROCESS ID
+:1              11569
+```
+
+vncサーバのプロセス停止
+```
+# vncserver -kill :1
+Killing Xvnc process ID 11569
+```
+
