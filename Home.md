@@ -10,27 +10,41 @@ Note to self
 
 ### 1.OS
 
-[[CentOS6]], [[CentOS7]], [[WinSvr2012]], [[WinSvr2016]], [[VyOS]]
+* CentOS: [[CentOS6]], [[CentOS7]]
+* Windows: [[WinSvr2012]], [[WinSvr2016]]
+* VyOS: [[VyOS]]
 
 ### 2.Virtualization
 
-[[Docker]], [[OpenStack]], [[Vagrant]]
+* Container: [[Docker]]
+* HyperVisor: [[OpenStack]]
+* VirtualTools:[[Vagrant]]
 
 ### 3.Network
 
-[[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]], [[Linux Network]],   
-[[vThunder]], [[NSS]], [[ZAC]], [[ZIA]]
+* Cisco: [[VIRL]], [[L2Switch]], [[Router]], [[L3Switch]]
+* Linux: [[Linux Network]]
+* SLB: [[vThunder]]
+* Cloud: [[NSS]], [[ZAC]], [[ZIA]], [[O365]]
 
 ### 4.Middleware
 
-[[BIND]], [[BIND(Full Resolver)]], [[dhcpd]], [[Fluentd]], [[httpd]],   
-[[Unbound]], [[ftp]], [[OpenLDAP]], [[Samba]], [[Squid]], [[Zabbix]],  
-[[minidlna]]
+* DNS: [[BIND]], [[BIND(Full Resolver)]], [[Unbound]]
+* DHCP: [[dhcpd]]
+* Log:  [[Elasticsearch]], [[Fluentd]], [[Kibana]]
+* Web: [[httpd]]
+* FTP: [[ftp]]
+* LDAP: [[OpenLDAP]]
+* FS: [[Samba]]
+* Proxy: [[Squid]]
+* Monitor: [[Zabbix]]
+* Media: [[minidlna]]
 
 ### 5.System-Tool
 
-[[Ansible]], [[cmd]], [[Elasticsearch]], [[GitLab]], [[Jenkins]], [[Kibana]],   
-[[Mercurial]], [[O365]], [[Piwik]], [[PowerShell]], [[RPMBuild]], [[Serverspec]], [[Yum]]
+* Infra: [[Ansible]], [[Serverspec]], [[Yum]]
+* User: [[cmd]],[[PowerShell]], [[Piwik]] 
+* Code-MGMT: [[GitLab]], [[Jenkins]], [[Mercurial]], [[RPMBuild]]
 
 ### 6.Language / Framework
 
